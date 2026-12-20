@@ -1,6 +1,6 @@
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 body{margin:0;overflow:hidden;display:grid;place-items:center;height:100vh;background:#623b37;color:#532e29;font-family:'Trebuchet MS',sans-serif;font-weight:700;touch-action:none}
-#stage{--u:min(1vw,2vh);font-size:calc(var(--u)*1.85);position:relative;width:calc(100 * var(--u));height:calc(50 * var(--u));overflow:hidden;isolation:isolate}
+#stage{--u:min(1vw,2vh);font-size:calc(var(--u)*1.85);position:relative;width:100vw;height:100vh;overflow:hidden;isolation:isolate}
 #scene,#objects,#shade,#tools{position:absolute;inset:0}
 #scene{background-size:100% 100%;transition:filter .45s}
 .night #scene{filter:brightness(.61) saturate(.78)}
@@ -8,7 +8,7 @@ body{margin:0;overflow:hidden;display:grid;place-items:center;height:100vh;backg
 #tools,#objects{pointer-events:none}
 button{font:inherit;color:inherit;border:none;margin:0;padding:0;cursor:pointer;background:none;touch-action:none;pointer-events:auto}
 svg{width:100%;height:100%;display:block;pointer-events:none}
-#tools{z-index:200}
+#tools{z-index:200;left:env(safe-area-inset-left,0px);right:env(safe-area-inset-right,0px);top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px)}
 .round,#location,#toast,.pill{border:.14em solid #683828;background:#fff8e3;box-shadow:0 .17em #894b2d,0 .3em .35em #71351238;border-radius:5em}
 .round{width:3.42em;height:3.42em;padding:.42em;position:absolute;top:3%}
 .round:active,.pill:active,.tile:active{transform:translateY(.15em) scale(.94)}
@@ -28,7 +28,7 @@ svg{width:100%;height:100%;display:block;pointer-events:none}
 .entity{transform:translate(-50%,-100%);filter:drop-shadow(0 .3em .13em #76391752)}
 .entity svg{overflow:visible}
 .entity:before{content:"";position:absolute;bottom:-3%;left:9%;width:82%;height:10%;border-radius:50%;background:#63351945;z-index:-1}
-.actor>svg{animation:breathe 3.4s infinite;transform-origin:bottom}
+.actor>svg{transform-origin:bottom}.actor:not(.target){filter:none}
 .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.1s infinite}
 .sleep>svg{transform-origin:center;transform:rotate(-84deg);animation:none}
 .sleep:not(.drag):before{bottom:31%;height:12%;width:140%;left:-20%}
@@ -62,9 +62,9 @@ p{line-height:1.4;margin:.8em auto}
 @keyframes dance{to{transform:translateX(13%) rotate(-12deg)}}
 @keyframes pop{from{transform:scale(.9);opacity:.45}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-#world,#neighbor{position:absolute;inset:0;background-size:100% 100%}
+#world,#neighbor{position:absolute;left:0;top:0;background-size:100% 100%}
 #world{z-index:2}
-#neighbor{transform:translateX(100%)}
+#neighbor{visibility:hidden;pointer-events:none;overflow:hidden}
 .actor{width:15%;height:42%}
 .gear{position:absolute;width:48%;height:36%;top:57%;pointer-events:auto;filter:drop-shadow(0 1px 1px #59292261)}
 .gear.left{left:-6%}
@@ -134,3 +134,52 @@ p{line-height:1.4;margin:.8em auto}
 .bubble{background:#87edfcad;border:2px solid white;border-radius:50%;width:1.3em;height:1.3em}
 .bitefood{width:8%;animation:eating .44s both}
 @keyframes eating{from{transform:translate(-50%,0)}to{transform:translate(-50%,-55%) scale(.05)}}
+@supports(height:100dvh){
+ body,#stage{height:100dvh;width:100dvw}
+}
+#world,#neighbor{will-change:transform;overflow:hidden}
+#neighbor *{pointer-events:none!important}
+.night #neighbor{filter:brightness(.61) saturate(.78)}
+#panel{width:min(72%,138vh)}
+#zoom{right:16.5%;background:#c4f2ea}
+#prev,#next{opacity:.82;top:42%}
+#location{top:2.5%;font-size:.93em}
+#cabinet{width:min(24%,44vh);top:18%}
+#cabinet.snacks{left:auto;right:9%}
+#cursor *{pointer-events:none}
+.lifted{visibility:hidden}
+@media(max-aspect-ratio: 3/2){
+ #panel{width:88%;font-size:1.12em}
+ #tray{height:auto;padding:.75em}
+ #tools{font-size:1.08em}
+}
+.leg{transform-origin:80px 172px}
+.arm.left{transform-origin:36px 137px}
+.arm.right{transform-origin:124px 137px}
+.head{transform-origin:80px 120px}
+.walking .leg.left,.walking .arm.right:not(.full),.dancing .leg.left{animation:step .42s infinite alternate}
+.walking .leg.right,.walking .arm.left:not(.full),.dancing .leg.right{animation:step .42s infinite alternate-reverse}
+.walking .head,.dancing .head{animation:nod .21s infinite alternate}
+.dancing .arm.left:not(.full),.greet .arm.left:not(.full){animation:wave .34s alternate infinite}
+.dancing .arm.right:not(.full),.greet .arm.right:not(.full){animation:wave .34s alternate-reverse infinite;animation-name:waveRight}
+.actor.active:before{border:.12em solid #ffed96;background:#ffc76580}
+.actor.sleep.active:before{border:none;background:#63351945}
+#cursor .leg.left{transform:rotate(13deg)}
+#cursor .leg.right{transform:rotate(-13deg)}
+#cursor .arm.left:not(.full){transform:rotate(40deg)}
+#cursor .arm.right:not(.full){transform:rotate(-40deg)}
+#cursor .gear{pointer-events:none}
+.actor .eye{translate:var(--look,0px) 0;transition:translate .13s}
+@keyframes step{0%{transform:rotate(-19deg)}50%{transform:rotate(0) translateY(-9px)}100%{transform:rotate(19deg)}}
+@keyframes nod{to{transform:translateY(-4px) rotate(3deg)}}
+@keyframes wave{from{transform:rotate(65deg)}to{transform:rotate(125deg)}}
+@keyframes waveRight{from{transform:rotate(-65deg)}to{transform:rotate(-125deg)}}
+@keyframes plop{0%{transform:translateY(-25%)}60%{transform:translateY(0) scaleY(.95)}85%{transform:translateY(-7%)}}
+.land>svg{transform-origin:bottom;animation:plop .32s ease-out}
+#tray .pair{background:#ffc1ae;padding:.45em}
+.toss{position:absolute;pointer-events:none;z-index:186;width:7.6%;height:15.2%;transform:translate(-50%,-50%)}
+.maps button:nth-child(4){grid-column:span 2}
+#tray #more{background:#94dfca;width:3em;height:3em}
+.item[data-kind="couch"],.item[data-kind="cot"]{clip-path:inset(37% 0 0)}
+.item[data-kind="mat"]{clip-path:ellipse(49% 24% at 50% 73%)}
+.item[style*="--hue:"] svg{filter:hue-rotate(var(--hue))}

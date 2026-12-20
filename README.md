@@ -1,8 +1,15 @@
 # Kira World
 
-Game rumah boneka offline bertema Indonesia untuk Android 8.0 ke atas dengan Android System WebView yang mutakhir. Versi 0.2.0 menghadirkan enam teman, kucing Oyen, tiga ruangan rumah, pasar pagi, dan pantai. Tidak ada pembayaran uang sungguhan.
+Game rumah boneka offline bertema Indonesia untuk Android 8.0 ke atas dengan Android System WebView yang mutakhir. Versi 0.3.0 menghadirkan enam teman, kucing Oyen, tiga ruangan rumah, pasar pagi, pantai, dan Studio Kira. Tidak ada pembayaran uang sungguhan.
+
+## Layar dan kamera
+
+Permainan mengisi layar mendatar. Kamera mempertahankan proporsi ruangan. Sebagian sisi ruangan bisa berada di luar layar. Geser latar untuk melihatnya. Gunakan kaca pembesar untuk memperbesar atau mengembalikan tampilan. Tombol panah selalu bisa dipakai untuk pindah lokasi.
 
 ## Cara bermain
+
+- Ketuk lantai untuk menggerakkan karakter aktif. Seret karakter ke temannya untuk menyapa. Ketuk bola yang sedang dipegang untuk melemparkannya ke teman yang tangannya kosong.
+- Di Studio Kira, buka ikon rumah di bawah dan gunakan panah di daftar perabot untuk melihat pilihan berikutnya. Tarik sofa, karpet, rak, tempat tidur, atau lukisan ke ruangan. Ketuk untuk mengubah warna. Seret teman ke sofa atau kasur. Barang yang ditempatkan di rak ikut berpindah bersama rak.
 
 - Geser latar atau gunakan peta. Untuk membawa teman atau barang, tahan di tepi kiri atau kanan di bagian tengah layar sampai lokasi berganti, lalu lepaskan di tujuan.
 - Ketuk tombol teman dan seret wajahnya ke lokasi. Ketuk karakter untuk memilih ekspresi, menari, atau mengubah penampilan. Seret ke sofa, bangku, atau tempat tidur. Ketuk lagi untuk berdiri.
@@ -33,6 +40,7 @@ Jalankan dari direktori proyek dengan Node.js 20, JDK 17, Android SDK 35, dan Gr
 npm install --no-save playwright@1.56.1
 npx playwright install chromium
 node tests/play.cjs
+node tests/screen.cjs
 gradle --no-daemon :app:assembleDebug :app:lintDebug
 ```
 

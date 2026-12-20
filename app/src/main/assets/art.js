@@ -67,7 +67,23 @@ function avatar(a,faceOnly=false){
  (asleep||a.mood===2?e(80,101,5,6,'#ac4745'):a.mood===1?p('M69 98H91Q89 117 80 114Q71 117 69 98','#f16c6c'):smile(80,99))+
  (hair===0||hair===2?flower(123,49,1.22,white):'');
  if(faceOnly)return svg(face,'0 0 160 155');
- let legs=[-1,1].map(s=>g('translate('+(80+19*s)+' 0)',r(-11,175,22,38,10,skin)+
- r(-14,199,28,19,9,white)+r(-16,a.pose==='sit'?189:203,32,17,8,a.pose==='sit'?gold:fabrics[a.dress])+p('M-9 211H8','none',white,3))).join('');
- return svg(legs+c(32,168,12,skin)+c(128,168,12,skin)+g('translate(20 99) scale(1.2 1)',shirt(a.dress))+face,'0 0 160 225');
+ const limbs=[-1,1].map(dir=>{
+  const side=dir<0?'left':'right';
+  const x=80+19*dir,hand=80+48*dir;
+  const knee=198;
+  const leg=r(x-11,166,22,knee-158,10,skin)+r(x-14,knee-2,28,19,9,white)+
+    r(x-16,knee+3,32,17,8,fabrics[a.dress])+p('M'+(x-9)+' '+(knee+11)+'h17','none',white,3);
+  const arm=p('M'+(80+dir*40)+' 137l'+dir*8+' 30','none',ink,20)+
+    p('M'+(80+dir*40)+' 137l'+dir*8+' 30','none',skin,12)+c(hand,168,12,skin);
+  return '<g class="leg '+side+'">'+(a.pose==='sit'?'':leg)+'</g><g class="arm '+side+(a[side]?' full':'')+'">'+arm+'</g>';
+ }).join('');
+ const head='<g class="head">'+face+'</g>';
+ const feet=a.pose==='sit'?[-1,1].map(dir=>{
+  const x=80+dir*23;
+  return e(x,193,16,21,skin)+e(x,200,18,20,fabrics[a.dress])+e(x,202,14,15,white,ink,2)+
+    p('M'+(x-7)+' 198h14m-12 6h10','none','#d9ba94',3);
+ }).join(''):'';
+ return svg(limbs+g('translate(20 99) scale(1.2 1)',shirt(a.dress))+feet+head,'0 0 160 225');
 }
+icons.plus=c(40,40,30,white)+p('M62 62L90 90M40 24V56M24 40H56','none',ink,7);
+icons.minus=c(40,40,30,white)+p('M62 62L90 90M24 40H56','none',ink,7);

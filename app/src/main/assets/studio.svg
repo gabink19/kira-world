@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" width="1600" height="800">
+<defs>
+ <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#ffe8ab"/><stop offset="1" stop-color="#fff6d4"/></linearGradient>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#69d2ec"/><stop offset="1" stop-color="#fff6ca"/></linearGradient>
+ <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#ffdb93"/><stop offset="1" stop-color="#f4ac69"/></linearGradient>
+ <pattern id="batik" width="94" height="94" patternUnits="userSpaceOnUse">
+  <path d="M47 47Q-15 43 7 7Q43 -15 47 47Q51 -15 87 7Q109 43 47 47Q109 51 87 87Q51 109 47 47Q43 109 7 87Q-15 51 47 47" fill="none" stroke="#e8a860" stroke-width="3"/>
+  <circle cx="47" cy="47" r="5" fill="#e89c54"/><circle cx="21" cy="21" r="6" fill="#e89c54"/><circle cx="72" cy="72" r="6" fill="#e89c54"/>
+ </pattern>
+ <pattern id="panel" width="88" height="130" patternUnits="userSpaceOnUse">
+  <rect width="88" height="130" fill="#83d6bc"/><path d="M3 0V130" stroke="#408c82" stroke-width="5"/><path d="M8 0V130" stroke="#b7f4ce" stroke-width="4"/>
+ </pattern>
+ <pattern id="floor" width="840" height="116" patternUnits="userSpaceOnUse">
+  <rect width="840" height="116" fill="#fac688"/><path d="M0 5H840M0 63H840" stroke="#ffe09e" stroke-width="5"/>
+  <path d="M0 0H840M0 58H840M0 116H840M310 0V58M742 58V116" stroke="#d98d52" stroke-width="3"/>
+  <path d="M50 19h132m-75 15h60m189-5h130m32 14h187M286 84h176m-44 14h124M48 92h174m433-12h39" stroke="#edac6d" stroke-linecap="round" stroke-width="5"/>
+ </pattern>
+ <g id="curtain" stroke="#8a4531" stroke-width="6" stroke-linejoin="round">
+  <path fill="#ff8875" d="M512 113Q531 90 553 110Q576 91 600 111Q625 92 652 112Q652 206 580 296L621 423Q602 442 574 426Q545 447 521 426Q492 442 467 424L513 293Z"/>
+  <path d="M552 123Q560 221 541 287M601 125Q589 221 558 287M536 314L514 409M554 320L573 413" stroke="#d75552" fill="none"/>
+  <path d="M523 123L525 260M618 125Q602 219 572 259M528 315L497 410" stroke="#ffbc8e" stroke-width="10" fill="none"/>
+  <rect x="503" y="285" width="86" height="27" rx="13" fill="#ffcb54"/>
+ </g>
+ <g id="lamp" stroke="#784336" stroke-width="6" stroke-linejoin="round">
+  <path d="M0 0V117"/><circle cy="196" r="27" fill="#fff5af"/>
+  <path d="M-89 191Q-73 107 0 107T89 191Q0 216 -89 191" fill="#ffae46"/>
+  <path d="M-75 160Q0 185 75 160M-59 137Q0 156 59 137M-50 192Q-34 133 -12 116M50 192Q34 133 12 116M0 111V199" fill="none" stroke="#bb582b" stroke-width="5"/>
+  <path d="M-81 183Q0 199 81 183" stroke="#ffe086" stroke-width="10" fill="none"/>
+ </g>
+</defs>
+<rect width="1600" height="800" fill="url(#wall)"/>
+<rect width="1600" height="455" fill="url(#batik)" opacity=".3"/>
+<rect y="435" width="1600" height="130" fill="url(#panel)"/>
+<rect y="560" width="1600" height="240" fill="url(#floor)"/>
+<g stroke="#743e2b" stroke-width="6" fill="url(#wood)">
+ <rect x="-8" y="420" width="1616" height="24" rx="8"/>
+ <rect x="-8" y="532" width="1616" height="32" rx="8"/>
+ <rect x="-8" y="-5" width="1616" height="36"/>
+ <rect x="524" y="112" width="552" height="312" rx="16"/>
+ <rect x="547" y="130" width="506" height="266" fill="url(#sky)"/>
+</g>
+<circle cx="900" cy="204" r="42" fill="#fff393"/>
+<path d="M557 210Q544 182 590 185Q619 139 662 181Q700 170 704 210M882 241Q890 210 929 226Q969 169 1004 218Q1030 212 1044 241" fill="#fffdf0"/>
+<path fill="#71bfb3" d="M550 333Q656 312 732 212Q750 187 768 215Q834 305 1050 342V387H550Z"/>
+<path fill="#56a385" d="M550 315Q705 230 869 345Q970 249 1050 290V395H550Z"/>
+<path fill="#bbdc61" d="M550 316Q706 337 813 358Q907 307 1050 315V395H550Z"/>
+<path d="M560 345Q688 335 807 377M797 389Q920 341 1042 345" stroke="#fff072" stroke-width="12" fill="none"/>
+<path d="M800 123V402M540 264H1060" stroke="#874934" stroke-width="22"/>
+<path d="M800 123V402M540 264H1060" stroke="#ffc176" stroke-width="12"/>
+<rect x="465" y="90" width="670" height="18" rx="9" stroke="#733422" stroke-width="6" fill="#d67e42"/>
+<rect x="474" y="393" width="652" height="30" rx="12" stroke="#733422" stroke-width="6" fill="url(#wood)"/>
+<use href="#curtain"/><use href="#curtain" transform="translate(1600 0) scale(-1 1)"/>
+<use href="#lamp" x="278"/><use href="#lamp" x="1322"/>
+<path fill="#fff6c4" opacity=".34" d="M575 566H990L1270 800H639Z"/>
+</svg>

@@ -102,7 +102,26 @@ async function run(){
   assert.equal(await page.locator(loose('nasiikan')).count(),1);
   await drag(loose('nasiikan'),40,65);
   await go(4);
-  await drag('#sea',5,49);assert.equal((await state()).room,0);
+  await drag('#sea',5,49);assert.equal((await state()).room,5);
+  await page.waitForTimeout(270);
+  const furnish=async(i,x,y)=>{
+   if(!await page.locator('#tray.decor').count())await tap('#decor');
+   await drag(pick('decor:'+i),x,y);
+  };
+  await furnish(7,48,81);
+  await furnish(5,48,60);
+  await furnish(6,81,61);
+  await furnish(8,17,63);
+  await furnish(9,83,34);
+  await tap(loose('couch'));assert.equal((await state()).items.find(i=>i.k==='couch').tint,1);
+  await tap('#people');await drag(pick('friend:2'),49,63);
+  assert.equal((await actor(2)).pose,'sit');
+  await tap('#people');await drag(pick('friend:1'),81,65);
+  assert.equal((await actor(1)).pose,'sleep');
+  await capture('studio');
+  await page.reload();assert.equal((await state()).items.filter(o=>o.room===5).length,5);
+  await tap('#next');assert.equal((await state()).room,0);
+  console.log('OK studio, seat, sleep, colors and save');
   console.log('OK fishing, trading, shells, swipe');
   await page.setViewportSize({width:740,height:330});
   await tap('#help');await capture('howto');await cmd('reset');await cmd('confirm');

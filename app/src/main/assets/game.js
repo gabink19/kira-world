@@ -1,14 +1,16 @@
 'use strict';
 const el=id=>document.getElementById(id);
-const rooms=['Ruang keluarga','Dapur','Kamar tidur','Pasar pagi','Pantai'];
-const backgrounds=['ruang','dapur','kamar','pasar','pantai'];
+const rooms=['Ruang keluarga','Dapur','Kamar tidur','Pasar pagi','Pantai','Studio Kira'];
+const backgrounds=['ruang','dapur','kamar','pasar','pantai','studio'];
+const backdrop=n=>backgrounds[n]+(n===5?'.svg':'.png');
 // Coordinates are percentages of the original 2:1 scenes.
 const spots=[
  [['tv','Televisi',9,38,13,18],['sofa','Sofa',31,45,38,27],['music','Gitar',69,38,7,33],['shelf','Rak mainan',77,12,21,58],['story','Wayang',2,8,25,29]],
  [['fridge','Kulkas',0,16,16,60],['sink','Cuci tangan',24,33,14,21],['pan','Wajan',56,36,14,19],['rice','Penanak nasi',81,35,11,18],['cake','Kukusan',92,35,8,18]],
  [['bed','Tempat tidur',9,42,29,34],['light','Lampu',1,33,8,19],['mirror','Cermin',57,24,16,27],['closet','Lemari',76,10,23,61]],
  [['sell','Kasir',89,42,8,17],['fruit','Buah segar',2,24,30,45],['cloth','Batik',34,24,30,45],['snacks','Jajanan',67,24,22,45]],
- [['tree','Kelapa',6,12,12,14],['bench','Saung',5,37,22,30],['sea','Laut',26,35,50,31],['deck','Kursi pantai',79,49,17,22]]
+ [['tree','Kelapa',6,12,12,14],['bench','Saung',5,37,22,30],['sea','Laut',26,35,50,31],['deck','Kursi pantai',79,49,17,22]],
+ [['light','Lampu kiri',12,9,11,20],['light','Lampu kanan',77,9,11,20]]
 ];
 const saveKey='kira-world-1';
 function initial(){
@@ -21,6 +23,7 @@ try{const raw=localStorage.getItem(saveKey);if(raw)state=JSON.parse(raw)}catch{}
 const current=()=>state.actors[state.active];
 const here=a=>a.room===state.room;
 const stage=el('stage'),tools=el('tools'),scene=el('scene'),objects=el('objects'),shade=el('shade'),panel=el('panel');
+let decorPage=0;
 let player,timeout,drag,tray='',rack='',edgeTimer,castTimer;
 const world=el('world'),cursor=el('cursor');
 const clamp=(n,lo,hi)=>Math.min(hi,Math.max(lo,n));
@@ -64,27 +67,29 @@ function tone(notes=[523,659]){
 const place=(x,y)=>'left:'+x+'%;top:'+y+'%;';
 function burst(x,y,k='heart'){
  const b=document.createElement('div');b.className='burst';b.style.cssText=place(x,y);
- b.innerHTML=icon(k);stage.append(b);setTimeout(()=>b.remove(),1150);
+ b.innerHTML=icon(k);world.append(b);setTimeout(()=>b.remove(),1150);
 }
 function round(id,k,title,pos){
  return '<button class="round" id="'+id+'" aria-label="'+title+'" style="'+pos+'">'+icon(k)+'</button>';
 }
-const shape=k=>({seat:12,table:18,cat:11,pot:10,lamp:10,rod:11,pillow:10}[k]||8);
+const shape=k=>furnitureWidth[k]||({seat:12,table:18,cat:11,pot:10,lamp:10,rod:11,pillow:10}[k]||8);
 const face=a=>avatar({...a,pose:'stand'},true);
 const sprite=(a,ghost=false)=>avatar(ghost?{...a,pose:'stand'}:a)+
  ['left','right','hat','band'].map(side=>a[side]?'<span class="gear '+side+'" data-pick="hand:'+a.id+':'+side+'" aria-label="'+label(a[side])+'">'+picture(a[side])+'</span>':'').join('');
 function character(a){
- return '<button class="entity actor '+a.pose+'" data-pick="person:'+a.id+'" aria-label="'+a.name+'" style="'+place(a.x,a.y)+'z-index:'+Math.round(a.y)+'">'+sprite(a)+'</button>';
+ return '<button class="entity actor '+a.pose+(a.id===state.active?' active':'')+'" data-pick="person:'+a.id+'" aria-label="'+a.name+'" style="'+place(a.x,a.y)+'z-index:'+Math.round(a.y)+'">'+sprite(a)+'</button>';
 }
 function loose(o){
  const w=shape(o.k);
- return '<button data-pick="loose:'+o.id+'" data-kind="'+o.k+'" class="entity item '+(o.on?'glow':'')+'" aria-label="'+label(o.k)+'" style="'+place(o.x,o.y)+'width:'+w+'%;height:'+w*2+'%;z-index:'+Math.round(o.y+(['seat','table'].includes(o.k)?-12:65))+'">'+picture(o.k)+'</button>';
+ const layer={mat:4,view:5,cubby:9,cot:12,couch:13,seat:25,table:32}[o.k]||Math.round(o.y+65);
+ const style=place(o.x,o.y)+'width:'+w+'%;height:'+w*2+'%;z-index:'+layer+';--hue:'+palette[o.tint||0]+'deg';
+ return '<button data-pick="loose:'+o.id+'" data-kind="'+o.k+'" class="entity item '+(o.on?'glow':'')+'" aria-label="'+label(o.k)+'" style="'+style+'">'+picture(o.k)+'</button>';
 }
 const star=svg(p('M50 3Q55 44 97 50Q55 55 50 97Q45 55 3 50Q45 44 50 3',white,'#ef9b38',6));
 function render(){
  const n=state.room;
  stage.classList.toggle('night',state.night);
- scene.style.backgroundImage='url('+backgrounds[n]+'.png)';
+ scene.style.backgroundImage='url('+backdrop(n)+')';
  scene.innerHTML=spots[n].map(([id,title,x,y,w,h])=>
   '<button class="spot" id="'+id+'" aria-label="'+title+'" style="'+place(x,y)+'width:'+w+'%;height:'+h+'%"></button>'+
   '<div class="spark" style="'+place(x+w*.68,y+2)+'">'+star+'</div>').join('');
@@ -96,7 +101,7 @@ function render(){
  if(n===4&&state.cast)scene.innerHTML+='<button id="float" class="'+(state.cast<Date.now()?'bite':'')+'" aria-label="Tarik pancing">'+svg(p('M50 0V56')+c(50,60,22,pink)+p('M31 59H69','none',white,7)+e(50,85,43,6,'none',white))+'</button>';
  tools.innerHTML=round('map','map','Peta','left:1.4%')+round('time',state.night?'moon':'sun','Ganti waktu','left:9%')+
   '<button id="location">'+icon('house')+rooms[n]+'</button>'+
-  round('audio',state.sound?'sound':'mute','Suara','right:9%')+round('help','help','Cara bermain','right:1.4%')+
+  round('zoom',camera.zoom===1?'plus':'minus','Zoom','')+round('audio',state.sound?'sound':'mute','Suara','right:9%')+round('help','help','Cara bermain','right:1.4%')+
   round('prev','left','Sebelumnya','left:.6%')+round('next','right','Berikutnya','right:.6%')+
   round('people','people','Teman','left:1.5%')+round('bag','bag','Tas','right:1.5%')+
   round('decor','house','Perabot','left:10%;top:auto;bottom:3%')+
@@ -128,9 +133,11 @@ function drawTray(){
  if(tray==='people')body=state.actors.map(o=>pick('friend:'+o.id,o.name,face(o))).join('');
  if(tray==='bag'||tray==='decor'){
   const list=tray==='bag'?state.bag:furnishings;
-  body=list.map((k,i)=>pick(tray+':'+i,label(k),picture(k))).join('')||'<small>Seret benda ke tas</small>';
+  body=list.map((k,i)=>tray==='decor'&&Math.floor(i/5)!==decorPage?'':pick(tray+':'+i,label(k),picture(k))).join('')||'<small>Seret benda ke tas</small>';
  }
+ if(tray==='decor')body+='<button id="more" aria-label="Perabot lain">'+icon(decorPage?'left':'right')+'</button>';
  if(tray==='mood')body=many(4,i=>pick('mood:'+i,['Santai','Senang','Kaget','Suka'][i],face({...a,mood:i})))+
+  (closestFriend(a)?'<button id="pair" class="pair" aria-label="Sapa teman">'+icon('heart')+'</button>':'')+
   '<button id="dance" aria-label="Menari">♫</button><button id="edit" aria-label="Penampilan">'+svg(shirt(a.dress))+'</button>';
  box.innerHTML=body+'<button id="hide" aria-label="Tutup">'+icon('close')+'</button>';
 }
@@ -142,12 +149,15 @@ const pill=(cmd,title,iconName)=>'<button class="pill" data-cmd="'+cmd+'">'+(ico
 const tile=(cmd,title,img,sel=false)=>'<button class="tile '+(sel?'selected':'')+'" data-cmd="'+cmd+'">'+img+title+'</button>';
 const grid=(body,cls='')=>'<div class="grid '+cls+'">'+body+'</div>';
 function clearUI(){tray='';rack='';closePanel();say('')}
-function move(n){
+function move(n,dir=0){
  const old=state.room;
- state.room=circle(n);clearUI();
+ state.room=circle(n);clearUI();camera.enter(dir);
  const a=state.actors.find(here);if(a)state.active=a.id;
  render();tone([392,523]);
- if(old!==state.room)world.animate([{transform:'translateX('+(circle(old+1)===state.room?16:-16)+'%)'}, {transform:'none'}],{duration:170,easing:'ease-out'});
+ if(state.room===5&&!state.visitedStudio){
+  state.visitedStudio=true;save();decorPage=1;toggleTray('decor');say('Seret perabot ke studio. Ketuk untuk ganti warna.');
+ }
+ if(old!==state.room)world.animate([{opacity:.82},{opacity:1}],{duration:120});
 }
 window.goBack=()=>{
  if(!shade.hidden||tray||rack){clearUI();render();return true}
@@ -178,13 +188,18 @@ function create(k,pos=slot()){
 function put(k,pos=slot(),room=state.room){
  const o={id:++state.next,k,room,...pos};state.items.push(o);return o;
 }
-function remove(item){state.items=state.items.filter(o=>o!==item)}
+function remove(item){
+ state.items=state.items.filter(o=>o!==item);
+ for(const o of state.items)if(o.support===item.id){
+  delete o.support;o.y=clamp(item.y,75,96);
+ }
+}
 function stand(a,pos){Object.assign(a,pos,{room:state.room,pose:'stand',chair:null})}
 function seatAt(a,id,x,chair){
- const bed=id==='bed';
+ const bed=id==='bed'||chair?.k==='cot';
  let px={bed:23,sofa:x<50?42:58,bench:15,deck:x<87?84:92}[id];
  if(chair)px=chair.x;
- const py=chair?chair.y-3:bed?84:id==='sofa'?69:72;
+ const py=chair?chair.y-({couch:1,cot:1}[chair.k]||3):bed?84:72;
  stand(a,{x:px,y:py});a.pose=bed?'sleep':'sit';a.chair=chair?.id||null;
  for(const b of state.actors.filter(here))if(b!==a&&b.pose===a.pose&&b.x===px)stand(b,slot(true));
  tone(bed?[523,440,392]:[440,659]);
@@ -192,7 +207,7 @@ function seatAt(a,id,x,chair){
 function bubble(x,y){
  for(let i=0;i<7;i++){
   const b=document.createElement('span');b.className='bubble';b.style.cssText=place(x+i-3,y);
-  b.style.animationDelay=(i%3)*.1+'s';stage.append(b);setTimeout(()=>b.remove(),1200);
+  b.style.animationDelay=(i%3)*.1+'s';world.append(b);setTimeout(()=>b.remove(),1200);
  }
 }
 function react(a,kind,k){
@@ -201,8 +216,9 @@ function react(a,kind,k){
  if(kind==='eat'){
   burst(a.x,a.y-38);node.classList.add('yum');
   const bite=document.createElement('div');bite.className='bitefood';bite.innerHTML=picture(k);
-  bite.style.cssText=place(a.x,a.y-23);stage.append(bite);setTimeout(()=>bite.remove(),500);
+  bite.style.cssText=place(a.x,a.y-23);world.append(bite);setTimeout(()=>bite.remove(),500);
  }else if(kind==='dance'){
+  node.classList.add('dancing');setTimeout(()=>node.classList.remove('dancing'),1680);
   node.animate([{rotate:'-9deg',translate:'0 0'},{rotate:'8deg',translate:'0 -8%'},{rotate:'-9deg',translate:'0 0'}],{duration:420,iterations:4});
   burst(a.x,a.y-40,'sun');tone([392,523,587,659,784,659,523,392,523]);
  }
@@ -229,10 +245,12 @@ function act(id){
  if(racks[id])return openRack(id);
  if(['people','bag','decor'].includes(id))return toggleTray(id);
  switch(id){
+ case 'more':decorPage=1-decorPage;drawTray();return;
  case 'next':return move(state.room+1);
  case 'prev':return move(state.room-1);
  case 'map':case 'location':
-  show('Kampung Kira',grid(rooms.map((v,i)=>tile('room:'+i,v,'<img src="'+backgrounds[i]+'.png" alt="">',i===state.room)).join(''),'maps'));return;
+  show('Kampung Kira',grid(rooms.map((v,i)=>tile('room:'+i,v,'<img src="'+backdrop(i)+'" alt="">',i===state.room)).join(''),'maps'));return;
+ case 'zoom':camera.resize(camera.zoom===1?1.28:1);render();return;
  case 'audio':state.sound=!state.sound;break;
  case 'light':case 'time':state.night=!state.night;break;
  case 'tv':state.tv=!state.tv;break;
@@ -243,6 +261,7 @@ function act(id){
   state.stock[rack]=state.stock[rack].map((k,i)=>k||racks[rack][i]);break;
  case 'music':toggleTray('notes');tone([392,523,659]);return;
  case 'story':show('Kancil dan kendi','<div style="height:5em">'+icon('book')+'</div><p>Kancil menemukan kendi berisi sedikit air. Ia memasukkan kerikil satu per satu hingga air naik. Kini semua teman bisa minum!</p>'+pill('done','Tamat','heart'));return;
+ case 'pair':{const b=closestFriend(a);if(b)meet(a,b);return}
  case 'dance':tray='';render();react(a,'dance');return;
  case 'edit':case 'mirror':if(!here(a))return toggleTray('people');editor();return;
  case 'sofa':case 'bed':case 'bench':case 'deck':
@@ -254,7 +273,7 @@ function act(id){
  case 'sea':if(state.cast)return fishNow();say('Seret pancing ke laut, lalu ketuk pelampung saat bergerak.');return;
  case 'coins':case 'sell':say('Jual ikan, gelang, atau masakan dengan menyeretnya ke kasir.');return;
  case 'help':
-  show('Ayo main!','<p>Geser latar untuk bepergian. Tahan teman atau barang di tepi layar untuk membawanya pindah.</p><p>Seret benda ke tangan, makanan ke mulut, dan pakaian ke badan. Ketuk teman untuk berekspresi atau menari.</p><p>Seret pancing ke laut. Jual hasilnya ke kasir pasar atau masak dengan nasi di wajan.</p>'+pill('reset','Atur ulang')+pill('done','Main','heart'));return;
+  show('Ayo main!','<p>Ketuk lantai untuk berjalan. Geser latar atau tahan benda di tepi layar untuk pindah. Gunakan kaca pembesar untuk melihat lebih dekat.</p><p>Seret benda ke tangan, makanan ke mulut, dan pakaian ke badan. Ketuk bola di tangan untuk mengoper. Seret teman ke teman lain untuk menyapa.</p><p>Seret pancing ke laut. Jual hasilnya ke kasir pasar atau masak dengan nasi di wajan.</p>'+pill('reset','Atur ulang')+pill('done','Main','heart'));return;
  default:tray='';rack='';
  }
  render();tone();
@@ -273,7 +292,7 @@ function command(text){
   burst(72,45,+v%2?'heart':'sun');return;
  }
  case 'reset':show('Mulai dari awal?','<p>Semua isi rumah, teman, dan barang akan kembali seperti semula.</p>'+pill('done','Batal')+pill('confirm','Atur ulang'));return;
- case 'confirm':state=initial();upgrade();clearUI();break;
+ case 'confirm':state=initial();upgrade();clearUI();decorPage=0;camera.resize();break;
  case 'edit':{
   const field=['mood','hair','color','skin'][+v];
   a[field]=(a[field]+1)%(field==='skin'?skins.length:4);
@@ -329,22 +348,23 @@ function take(src,replacement=null){
  if(replacement)put(replacement);
 }
 function point(ev){
- const rect=stage.getBoundingClientRect();
- return [(ev.clientX-rect.left)*100/rect.width,(ev.clientY-rect.top)*100/rect.height];
+ return camera.point(ev);
 }
 function inside(node,x,y){
  if(!node||!node.getClientRects().length)return false;
- const r=node.getBoundingClientRect(),s=stage.getBoundingClientRect();
- return x*s.width/100+s.left>=r.left&&x*s.width/100+s.left<=r.right&&y*s.height/100+s.top>=r.top&&y*s.height/100+s.top<=r.bottom;
+ const r=node.getBoundingClientRect(),[sx,sy]=camera.screen(x,y);
+ return sx>=r.left&&sx<=r.right&&sy>=r.top&&sy<=r.bottom;
 }
 function hit(src,x,y){
  const {a,k}=src;
- if(!a&&x>=90&&y>79)return {type:'bag',node:el('bag')};
+ if(!a&&inside(el('bag'),x,y))return {type:'bag',node:el('bag')};
  if(!a&&inside(el('tidy'),x,y))return {type:'tidy',node:el('tidy')};
  const spot=spots[state.room].find(([id,,l,t,w,h])=>x>=l&&x<=l+w&&y>=t&&y<=t+h);
  const id=spot?.[0];
  if(a){
-  const chair=state.items.find(o=>here(o)&&o.k==='seat'&&Math.abs(x-o.x)<7&&Math.abs(y-o.y+10)<12);
+  const buddy=state.actors.find(b=>b!==a&&here(b)&&Math.abs(b.x-x)<5&&Math.abs(y-(b.y-26))<10);
+  if(buddy)return {type:'greet',b:buddy,node:actorNode(buddy)};
+  const chair=state.items.find(o=>here(o)&&['seat','couch','cot'].includes(o.k)&&Math.abs(x-o.x)<shape(o.k)*.47&&Math.abs(y-o.y+shape(o.k)*.52)<shape(o.k)*.61);
   if(chair)return {type:'seat',chair,node:objects.querySelector('[data-pick="loose:'+chair.id+'"]')};
   if(['bed','sofa','bench','deck'].includes(id))return {type:id,node:el(id)};
   return {};
@@ -356,7 +376,7 @@ function hit(src,x,y){
  if(k==='rod'&&id==='sea'||id==='sell'||id==='pan'&&recipes.some(pair=>pair.slice(0,2).includes(k)))return {type:id,node:el(id)};
  if(id==='sink'&&state.water)return {type:'wash',node:el(id)};
  const near=state.items.filter(here).find(o=>o!==src.item&&Math.abs(x-o.x)<shape(o.k)/2&&Math.abs(y-o.y+shape(o.k))<shape(o.k)&&
-   (o.k==='shell'&&k==='shell'||o.k==='cat'&&(k==='fish'||readyFood.includes(k))||o.k==='table'&&!furnishings.includes(k)));
+   (o.k==='shell'&&k==='shell'||o.k==='cat'&&(k==='fish'||readyFood.includes(k))||['table','cubby'].includes(o.k)&&!furnishings.includes(k)));
  if(near)return {type:near.k,other:near,node:objects.querySelector('[data-pick="loose:'+near.id+'"]')};
  const b=state.actors.filter(here).sort((l,r)=>r.y-l.y).find(o=>Math.abs(x-o.x)<9&&y>=o.y-45&&y<=o.y);
  if(b&&!furnishings.includes(k)){
@@ -373,12 +393,13 @@ function drop(src,x,y,t){
  const {a,k,kind}=src,{type,b,other}=t;
  if(a){
   state.active=a.id;
+  if(type==='greet')return meet(a,b);
   if(type)seatAt(a,type,x,t.chair);
   else stand(a,{x:clamp(x,9,91),y:clamp(y+21,68,96)});
   return;
  }
  if(kind==='stock'&&inMarket(src.ref)&&state.coins<1)return say('Koin habis. Jual ikan di kasir dulu.');
- if(kind==='loose'&&k==='seat'){
+ if(kind==='loose'&&['seat','cot','couch'].includes(k)){
   for(const sitter of state.actors)if(sitter.chair===src.item.id)Object.assign(sitter,{chair:null,pose:'stand'});
  }
  switch(type){
@@ -411,10 +432,13 @@ function drop(src,x,y,t){
  }
  case 'cat':take(src);burst(other.x,other.y-18);tone([659,880,659]);return;
  case 'shell':take(src);other.k='beads';burst(other.x,other.y-13,'sun');tone();return;
- case 'table':take(src);put(k,{x:other.x+clamp(x-other.x,-5,5),y:other.y-22});return;
+ case 'table':case 'cubby':{
+  const base=type==='table'?22:y<other.y-18?19:7;
+  take(src);put(k,{x:other.x+clamp(x-other.x,-5,5),y:other.y-base,support:other.id});return;
+ }
  case 'wash':
   state.water=false;
-  if(kind==='loose')Object.assign(src.item,{room:1,x:30,y:52});
+  if(kind==='loose'){delete src.item.support;Object.assign(src.item,{room:1,x:30,y:52})}
   else if(create(k,{x:30,y:52}))take(src);
   bubble(30,44);tone();return;
  case 'eat':
@@ -430,28 +454,29 @@ function drop(src,x,y,t){
   tone([523]);return;
  }
  }
- const w=shape(k),pos={x:clamp(x,w/2+1,99-w/2),y:clamp(y+w,w*2+3,97)};
- if(furnishings.includes(k))pos.y=Math.max(pos.y,70);
- else if(state.room===1&&x>16&&y>30&&y<54)pos.y=52;
- else if(state.room===3&&y>40&&y<64)pos.y=59;
+ const pos=restAt(k,x,y);
  if(kind==='loose'){
-  if(k==='table')for(const o of state.items){
-   if(o.room===src.item.room&&Math.abs(o.x-src.item.x)<8&&o.y===src.item.y-22)
-    Object.assign(o,{room:state.room,x:pos.x+o.x-src.item.x,y:pos.y-22});
+  if(['table','cubby'].includes(k))for(const o of state.items){
+   if(o.support===src.item.id)
+    Object.assign(o,{room:state.room,x:pos.x+o.x-src.item.x,y:pos.y+o.y-src.item.y});
   }
-  Object.assign(src.item,pos,{room:state.room});
- }else if(create(k,pos))take(src);
+  delete src.item.support;Object.assign(src.item,pos,{room:state.room});return src.item;
+ }else if(create(k,pos)){
+  const placed=state.items[state.items.length-1];take(src);return placed;
+ }
 }
 function tapSource(src,node){
  const {kind,ref,a,item,k}=src;
+ if(kind==='hand'&&k==='ball'&&passBall(src))return;
  if(kind==='mood'){current().mood=+ref;tray='';burst(current().x,current().y-39);render();return}
- if(kind==='friend'){state.active=a.id;if(!here(a))stand(a,slot(true));tray='';render();return}
+ if(kind==='friend'){state.active=a.id;if(!here(a))stand(a,slot(true));camera.center(a.x,a.y-20);tray='';render();return}
  if(kind==='person'){
   if(a.pose!=='stand'){stand(a,{x:a.x,y:88});tray=''}
   else tray=tray==='mood'&&state.active===a.id?'':'mood';
   state.active=a.id;rack='';render();return;
  }
  if(kind==='loose'){
+  if(furnitureWidth[k]){item.tint=((item.tint||0)+1)%palette.length;render();tone();return}
   if(k==='lamp'){item.on=!item.on;render();return}
   if(k==='book')return act('story');
   if(k==='rod'&&here(item)&&state.room===4)return fishNow();
@@ -485,47 +510,58 @@ function activate(target){
 }
 function hover(x,y){
  const {src}=drag;
- cursor.style.left=x+'%';cursor.style.top=y+'%';
+ const [sx,sy]=camera.screen(x,y);
+ cursor.style.left=sx+'px';cursor.style.top=sy+'px';
  drag.target?.classList.remove('target');
  const t=hit(src,x,y);drag.target=t.node;t.node?.classList.add('target');
- const hints={band:'Pakai',eat:'Suap',left:'Pegang',right:'Pegang',dress:'Pakai',hat:'Pakai',bag:'Simpan',pan:'Masak',sea:'Pancing',tidy:'Rapikan',sell:'Jual',shell:'Rangkai',wash:'Cuci',store:'Taruh',cat:'Beri makan'};
+ for(const f of state.actors.filter(here)){
+  if(f!==src.a)actorNode(f)?.style.setProperty('--look',clamp((x-f.x)*.5,-4,4)+'px');
+ }
+ const hints={cubby:'Taruh',seat:'Istirahat',greet:'Sapa',band:'Pakai',eat:'Suap',left:'Pegang',right:'Pegang',dress:'Pakai',hat:'Pakai',bag:'Simpan',pan:'Masak',sea:'Pancing',tidy:'Rapikan',sell:'Jual',shell:'Rangkai',wash:'Cuci',store:'Taruh',cat:'Beri makan'};
  cursor.dataset.tip=hints[t.type]||'';
- const dir=y>77||y<17?0:x>96?1:x<4?-1:0;
+ const dir=sy>stage.clientHeight*.79||sy<stage.clientHeight*.15?0:
+  sx>stage.clientWidth*.95?1:sx<stage.clientWidth*.05?-1:0;
  if(!dir)drag.locked=false;
  if(dir!==drag.dir){
   drag.dir=dir;clearTimeout(edgeTimer);
-  if(dir&&!drag.locked)edgeTimer=setTimeout(()=>{
-   if(!drag)return;
-   drag.locked=true;move(state.room+dir);
-   document.querySelectorAll('[data-pick]').forEach(node=>{if(node.dataset.pick===drag.code)node.classList.add('lifted')});
-  },440);
+  if(dir&&!drag.locked)followEdge(dir);
  }
+}
+function followEdge(dir){
+ if(!drag||drag.dir!==dir)return;
+ const left=dir<0?camera.x:camera.limitX-camera.x;
+ if(left>.1){
+  camera.x+=dir*Math.min(left,stage.clientWidth/42);camera.paint();
+  edgeTimer=setTimeout(()=>followEdge(dir),16);return;
+ }
+ edgeTimer=setTimeout(()=>{
+  if(!drag||drag.dir!==dir)return;
+  drag.locked=true;move(state.room+dir,dir);
+  world.querySelectorAll('[data-pick]').forEach(node=>{if(node.dataset.pick===drag.code)node.classList.add('lifted')});
+ },400);
 }
 stage.addEventListener('pointerdown',ev=>{
  if(drag||ev.button!==0||!ev.isPrimary)return;
  const [x,y]=point(ev),node=ev.target.closest('[data-pick]');
  stage.setPointerCapture(ev.pointerId);
- drag={x,y,id:ev.pointerId,node,origin:ev.target,code:node?.dataset.pick,
+ drag={x,y,clientX:ev.clientX,clientY:ev.clientY,panX:camera.x,panY:camera.y,id:ev.pointerId,node,origin:ev.target,code:node?.dataset.pick,
   src:node?source(node):null,swipe:shade.hidden&&!node&&world.contains(ev.target)};
 });
 stage.addEventListener('pointermove',ev=>{
  if(!drag||drag.id!==ev.pointerId)return;
- const [x,y]=point(ev),{node,src}=drag,dx=x-drag.x;
- if(!drag.moved&&Math.hypot(dx,(y-drag.y)/2)<1.1)return;
+ const [x,y]=point(ev),{node,src}=drag;
+ if(!drag.moved&&Math.hypot(ev.clientX-drag.clientX,ev.clientY-drag.clientY)<6)return;
  if(!drag.moved&&node&&src.kind!=='mood'){
   const w=src.a?15:shape(src.k);
   cursor.innerHTML=src.a?sprite(src.a,true):picture(src.k);
-  cursor.style.width=w+'%';cursor.style.height=(src.a?42:w*2)+'%';
+  cursor.style.width=w*camera.width/100+'px';cursor.style.height=(src.a?42:w*2)*camera.height/100+'px';
   stage.classList.add('moving');node.classList.add('lifted');
   if(!src.a)stage.classList.add('carrying');
   if(node.closest('#tray')){tray='';drawTray()}
  }
  drag.moved=true;
  if(drag.swipe){
-  const adj=circle(state.room+(dx<0?1:-1));
-  el('neighbor').style.backgroundImage='url('+backgrounds[adj]+'.png)';
-  el('neighbor').style.transform='translateX('+(dx+(dx<0?100:-100))+'%)';
-  world.style.transform='translateX('+dx+'%)';
+  camera.pan(drag,ev);
  }else if(node&&src.kind!=='mood')hover(x,y);
 });
 function finish(ev){
@@ -534,16 +570,23 @@ function finish(ev){
  const t=d.moved&&d.src?hit(d.src,x,y):{};
  clearTimeout(edgeTimer);
  stage.classList.remove('moving','carrying');cursor.innerHTML='';
- d.target?.classList.remove('target');world.style.transform='';el('neighbor').style.transform='';
+ d.target?.classList.remove('target');camera.paint();
  if(ev.type!=='pointerup'){render();return}
- if(!d.moved){activate(d.origin);return}
+ if(!d.moved){
+  if(d.swipe&&!d.origin.closest('button')&&y>67&&!tray&&!rack&&here(current())){
+   walk(current(),x,y);return;
+  }
+  activate(d.origin);return;
+ }
  if(d.swipe){
-  const dx=x-d.x;
-  if(Math.abs(dx)>13)move(state.room+(dx<0?1:-1));
+  const dir=d.overshoot<0?1:-1;
+  if(Math.abs(d.overshoot)>stage.clientWidth*.13)move(state.room+dir,dir);
   return;
  }
  if(!d.src||d.src.kind==='mood')return;
- drop(d.src,x,y,t);render();
+ const placed=drop(d.src,x,y,t);render();
+ if(placed)land(placed,y);
+ if(d.src.a&&!t.type)actorNode(d.src.a)?.classList.add('land');
  if(t.type==='eat')react(t.b,'eat',d.src.k);
  if(t.type==='pan'&&!state.pan)objects.querySelector('[data-kind][style*="left:62%"]')?.classList.add('cooked');
 }
@@ -552,4 +595,6 @@ stage.addEventListener('pointercancel',finish);
 stage.addEventListener('lostpointercapture',finish);
 stage.addEventListener('click',ev=>{if(ev.detail===0)activate(ev.target)});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')window.goBack()});
+window.addEventListener('resize',()=>camera.resize(camera.zoom));
+camera.resize();
 render();

@@ -77,3 +77,23 @@ const racks={
 };
 const rackRoom={fridge:1,closet:2,shelf:0,fruit:3,cloth:3,snacks:3};
 const coin=svg(c(50,50,43,gold)+c(50,50,33,'#f6a02a','#fff38a')+flower(50,50,2,white));
+
+// Furniture uses the same 100-unit drawing grid as the small props.
+const foot=x=>r(x,85,8,12,3,cocoa,ink,2);
+const tuft=(x,y)=>dot(x,y,1.8,'#267774');
+Object.assign(toys,{
+ couch:['Sofa',foot(9)+foot(83)+r(7,42,86,45,12,'#4db9af',ink,2)+r(11,45,38,28,8,'#80ddc7',ink,2)+r(51,45,38,28,8,'#80ddc7',ink,2)+
+ many(6,i=>tuft(20+10*(i%3)+40*Math.floor(i/3),56))+r(6,68,88,22,6,'#279e97',ink,2)+r(8,68,84,12,6,'#a6e5c2',ink,2)+
+ r(1,61,13,27,6,mint,ink,2)+r(86,61,13,27,6,mint,ink,2)+g('translate(19 50) rotate(-9)',r(0,0,18,18,4,gold,ink,1.5)+flower(9,9,.56,white))],
+ cot:['Tempat tidur',foot(6)+foot(86)+r(3,42,8,50,3,'#da905b',ink,2)+c(7,41,5,gold,ink,2)+r(5,70,89,22,3,cocoa,ink,2)+r(4,63,91,20,5,white,ink,2)+
+ r(10,54,26,10,4,'#ffc9bc',ink,2)+p('M33 61H93Q98 62 98 70V85H29V66Q29 62 33 61Z','#fd7976',ink,2)+many(5,i=>flower(37+i*13,73,.51,'#fff2c4'))],
+ mat:['Karpet',e(50,73,48,22,'#c65d41',ink,1.3)+e(50,72,44,19,'#ffdf91','#ffeec8',1)+e(50,72,39,16,'#ffc473','#c86346',.9)+
+  many(14,i=>flower(50+34*Math.cos(i*Math.PI/7),72+12*Math.sin(i*Math.PI/7),.24,white))+e(50,72,22,8,'#f69157',white,1)+flower(50,72,.57,white)],
+ cubby:['Rak kayu',foot(12)+foot(80)+r(6,13,88,78,4,'#d58b51',ink,2.7)+r(12,20,76,64,2,'#965239',ink,2)+
+  many(2,i=>r(12,25+i*33,76,26,1,'#ffc379','none'))+r(3,9,94,10,4,'#f5af65',ink,2.5)+r(8,49,84,8,2,'#f8b76b',ink,2)],
+ view:['Lukisan',r(3,13,94,76,5,'#c17640',ink,3)+r(10,20,80,62,1,white,ink,2)+r(14,24,72,54,1,blue,'none')+
+ dot(68,38,9,gold)+p('M14 60L36 35L65 65L76 55L86 66V78H14Z','#439e85','none')+p('M14 66Q45 54 86 74V78H14Z','#adcf5b','none')]
+});
+furnishings.push('couch','cot','mat','cubby','view');
+const furnitureWidth={couch:27,cot:31,mat:36,cubby:19,view:14};
+const palette=[0,70,150,238,300];

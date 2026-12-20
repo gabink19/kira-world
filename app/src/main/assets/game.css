@@ -32,13 +32,8 @@ svg{width:100%;height:100%;display:block;pointer-events:none}
 .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.1s infinite}
 .sleep>svg{transform-origin:center;transform:rotate(-84deg);animation:none}
 .sleep:not(.drag):before{bottom:31%;height:12%;width:140%;left:-20%}
-.sleep .held{top:58%;right:18%}
 .sleep:after{content:"z Z";color:white;text-shadow:0 2px 3px #492435;position:absolute;top:21%;left:0;animation:rise 2s infinite}
-.entity.drag{z-index:300!important;filter:drop-shadow(0 .8em .28em #56221571);pointer-events:none}
-.entity.drag:before{display:none}
-.entity.drag svg{transform:scale(1.07) rotate(5deg);animation:none}
 .target,.entity.target{filter:drop-shadow(0 0 .3em white) drop-shadow(0 0 .25em gold)}
-.held{position:absolute;right:-7%;top:57%;width:48%;height:38%;pointer-events:none}
 #toast{position:absolute;z-index:450;bottom:5%;left:50%;padding:.6em 1em;transform:translateX(-50%);text-align:center;width:max-content;max-width:73%;pointer-events:none}
 #toast:empty,[hidden]{display:none!important}
 #shade{z-index:400;background:#34192c63;display:grid;place-items:center}
@@ -67,3 +62,75 @@ p{line-height:1.4;margin:.8em auto}
 @keyframes dance{to{transform:translateX(13%) rotate(-12deg)}}
 @keyframes pop{from{transform:scale(.9);opacity:.45}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#world,#neighbor{position:absolute;inset:0;background-size:100% 100%}
+#world{z-index:2}
+#neighbor{transform:translateX(100%)}
+.actor{width:15%;height:42%}
+.gear{position:absolute;width:48%;height:36%;top:57%;pointer-events:auto;filter:drop-shadow(0 1px 1px #59292261)}
+.gear.left{left:-6%}
+.gear.right{right:-6%}
+.gear.hat{top:-21%;height:55%;width:100%;left:0}
+.sleep .hat{top:28%;left:-61%;transform:rotate(-84deg)}
+.sleep .left{left:39%;top:56%}
+.sleep .right{right:6%;top:18%}
+#cursor{pointer-events:none;display:none;position:absolute;transform:translate(-50%,-50%);z-index:360;filter:drop-shadow(0 .55em .3em #66362388)}
+.moving #cursor{display:block}
+#cursor[data-tip]:not([data-tip=""]):after{content:attr(data-tip);position:absolute;left:50%;transform:translateX(-50%);bottom:106%;background:#fff7d2;border:2px solid;border-radius:3em;padding:.18em .7em}
+.lifted{opacity:.18}
+#cabinet:empty,#tray:empty,#tidy{display:none}
+#cabinet{position:absolute;z-index:175;top:16%;right:2%;width:21%;height:60%;padding:.3em .5em .45em;background:#95512c;box-shadow:0 .2em 0 #71361d,0 .4em .8em #5c220850;border:.22em solid #733a24;border-radius:1em;transform-origin:right center;animation:unfold .18s ease-out}
+#cabinet.fridge{left:2%;background:#d7faff;border-color:#579378;box-shadow:inset 0 0 0 .26em #92dcc2,0 .25em .45em #56331980;transform-origin:left center}
+#cabinet .shelves{display:grid;height:100%;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,25%)}
+.shelves>*{min-height:0;border-bottom:.26em solid #ffb55e;background:#ffd09540;padding:.05em}
+.fridge .shelves>*{border-color:#7fc3c2;background:none}
+.shelves button:active{background:#ffffff70}
+#cabinet.shelf{height:48%}
+#cabinet.shelf .shelves{grid-template-rows:repeat(3,1fr)}
+#cabinet:is(.fruit,.cloth,.snacks){top:27%;height:35%;width:25%}
+#cabinet:is(.fruit,.cloth,.snacks) .shelves{grid-template-rows:repeat(2,1fr)}
+#cabinet.fruit{left:5%}
+#cabinet.cloth{left:37%}
+#cabinet.snacks{left:64%}
+.rail{display:flex;position:absolute;top:0;flex-direction:column;right:102%;gap:.25em}
+.fridge .rail,.fruit .rail{left:102%;right:auto}
+.rail button,#tidy,#coins{background:#fff8df;border:.13em solid;border-radius:2em;box-shadow:0 .15em #783c27;padding:.3em;width:2.55em;height:2.55em;font-size:1.1em;display:flex;align-items:center;justify-content:center}
+#refill{background:#ffe19b}
+#shut{background:#ffa281}
+#coins{position:absolute;left:17%;top:4%;width:auto;gap:.24em;padding:0 .6em}
+#coins svg{width:1.55em}
+#tray{position:absolute;z-index:210;bottom:1.3%;height:21%;left:50%;transform:translateX(-50%);background:#fff4d6f5;border:.2em solid;border-radius:2em;padding:.3em .6em;display:flex;align-items:center;box-shadow:inset 0 -.23em #f8c878,0 .3em #6d422e;gap:.38em}
+#tray button{width:4em;height:4em;flex-shrink:0;border-radius:50%;background:#ffe5a8;box-shadow:inset 0 .16em #d5986466;padding:.12em}
+#tray #hide{width:2em;height:2em;background:#ff997d;padding:.35em}
+#tray small{white-space:nowrap}
+#tray.bag button[data-pick]{width:3.5em;height:3.5em}
+#tray #dance{font-size:1.7em;width:2.3em;height:2.3em;background:#a3ead6}
+#tray #edit{background:#ffc4b7}
+#tools #tidy{display:none;position:absolute;bottom:2%;right:11%;background:#ffab99;width:3.4em;height:3.4em}
+.carrying #tools #tidy{display:flex}
+.carrying #recipes,.moving #tray{display:none}
+#ingredient,#float{position:absolute;width:8%;height:16%;z-index:3}
+#float{left:36%;top:39%;animation:bob 1.5s infinite}
+#float.bite{animation:bob .28s infinite;filter:drop-shadow(0 0 .35em gold)}
+.water{position:absolute;left:31.4%;top:42%;width:1%;height:9%;background:repeating-linear-gradient(#9cffff,white 25%,#6fd7ee 48%);animation:flow .35s linear infinite;pointer-events:none}
+.glow{background:radial-gradient(#fffed0,#ffcd4c80,transparent 70%);box-shadow:0 0 3em #ffdf5b;border-radius:50%}
+.maps{grid-template-columns:repeat(6,1fr);gap:.8em}
+.maps button{grid-column:span 2;font-size:.93em}
+.maps button:nth-child(4){grid-column:2/span 2}
+#panel .recipes{grid-template-columns:repeat(3,1fr);gap:.55em;font-size:.91em}
+#panel .recipes .tile svg{height:3.2em}
+#toast{bottom:21%;font-size:.9em}
+#panel .tile img{pointer-events:none}
+.actor.yum>svg{animation:chew .29s 3}
+.item.cooked{animation:bob .4s 2}
+@keyframes bob{50%{translate:0 -25%}}
+@keyframes chew{50%{transform:scale(1.05,.94)}}
+@keyframes unfold{from{transform:scaleX(.4);opacity:.7}}
+@keyframes flow{to{background-position:0 1.6em}}
+.gear.band{left:6%;width:27%;height:20%;top:63%}
+.gear.hat{height:43%;top:-16%}
+#tray.notes button[data-cmd]{width:3.3em;height:4.45em;border-radius:.9em;box-shadow:inset 0 -.35em #67342938}
+#tray.notes button:active{translate:0 .2em;box-shadow:none}
+.bubble,.bitefood{position:absolute;pointer-events:none;z-index:180;animation:rise .8s both}
+.bubble{background:#87edfcad;border:2px solid white;border-radius:50%;width:1.3em;height:1.3em}
+.bitefood{width:8%;animation:eating .44s both}
+@keyframes eating{from{transform:translate(-50%,0)}to{transform:translate(-50%,-55%) scale(.05)}}

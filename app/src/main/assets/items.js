@@ -36,3 +36,44 @@ const pantry=Object.keys(toys).slice(0,8);
 const playthings=['book','ball','doll','kite'];
 const label=k=>k.startsWith('dress')?clothes[+k.slice(5)]:toys[k][0];
 const picture=k=>svg(k.startsWith('dress')?shirt(+k.slice(5)):toys[k][1]);
+
+const fish=p('M27 47L6 27V73L27 57Q56 100 95 50Q61 3 27 47Z','#5ac8cc')+
+ p('M54 27Q29 3 34 39M49 71L38 87L37 66','#63b4ea')+dot(73,45,5,ink)+smile(79,52)+p('M50 37q-15 12 0 25M61 35q-15 12 0 30','none',white);
+const melon=p('M8 37H92Q83 93 50 89Q13 89 8 37',leaf)+p('M13 32H87Q79 80 50 77Q22 77 13 32',pink)+many(5,i=>dot(28+11*i,45+i%2*11,2.6,ink));
+const hat=p('M5 59L50 18L95 59Q53 82 5 59Z','#ffd777')+p('M50 25L30 58M51 25L70 58M25 50Q51 60 77 50','none','#b7682e',3);
+const seat= r(15,56,12,39,4,cocoa)+r(73,56,12,39,4,cocoa)+r(6,38,88,31,12,'#e19d4f')+r(6,29,88,26,12,mint)+p('M13 43L23 49L33 43L43 49L53 43L63 49L73 43L83 49','none',white,3);
+const pot=p('M25 60H75L67 94H33Z','#f88c6d')+r(20,51,60,14,6,'#ffcd77')+flower(48,79,1,white);
+const shellArt=p('M30 79C-20 46 18 17 27 34Q27 13 45 21Q56 3 69 27Q96 17 90 44Q102 59 67 79L74 88H24Z','#ffa688')+p('M28 38L40 69M47 25L50 67M69 32L60 68M85 48L70 67','none',white,5);
+const cat=p('M71 79Q106 79 90 41Q80 30 81 47Q84 66 65 66Z','#f89a43')+
+ e(48,68,29,25,'#f89a43')+e(48,75,17,15,white)+e(28,87,12,7,white)+e(66,87,12,7,white)+
+ p('M12 39L15 6L35 20Q48 16 60 20L80 5L85 41Q86 67 48 68Q11 66 12 39Z','#ffb44e')+
+ p('M19 26L20 16L29 24M67 24L76 15L77 26',pink,'none')+p('M44 23V29M53 23V29','none',cocoa,4)+
+ dot(31,40,4,ink)+dot(65,40,4,ink)+e(48,53,17,9,white,'none')+dot(48,47,3,ink)+smile(42,50)+smile(54,50);
+const rod=p('M13 91Q34 2 80 12','none',ink,9)+p('M13 91Q34 2 80 12','none',gold,4)+p('M80 12V70','none',ink,2)+c(80,71,9,pink)+c(21,72,11,mint);
+const lamp=r(44,43,12,43,5,cocoa)+r(24,83,52,11,5,cocoa)+p('M8 56L26 10H74L92 56Q50 68 8 56',gold)+flower(50,36,1.6,white);
+const flowerpot=many(3,i=>g('rotate('+(i-1)*35+' 50 55)',p('M50 59V25','none',leaf,6)+flower(50,24,1.4,i===1?pink:white)))+pot;
+const crown=p('M13 76L4 22L33 44L50 11L67 44L96 22L87 76Z',gold)+r(13,69,74,14,4,'#ffae43')+c(50,53,10,pink);
+const ice=r(42,53,16,41,6,'#eabe86')+r(23,8,54,62,19,'#fc89a2')+p('M32 31H69M32 46H69','none',white,7);
+const beads=many(10,i=>g('rotate('+36*i+' 50 50)',c(50,17,11,i%2?'#ff9b86':white,ink,3)))+flower(50,79,1.55,pink);
+const peci=p('M13 70L17 30Q48 14 83 30L87 70Q46 80 13 70Z','#3c3542')+p('M22 56Q49 63 78 56','none',gold,5);
+const cup=p('M15 38Q7 77 47 92Q95 79 84 38Z',leaf)+e(50,38,35,11,white)+p('M49 39L61 9H80','none',pink,6)+flower(22,39,1.25,white);
+const cloud=e(50,65,42,19,'#fef1da')+r(14,27,72,47,17,'#9bdbf0')+flower(50,49,1.65,white);
+Object.assign(toys,{
+ fish:['Ikan',fish],melon:['Semangka',melon],coconut:['Kelapa muda',cup],ice:['Es lilin',ice],
+ nasiikan:['Nasi ikan',bowl(white)+grains(white)+g('translate(14 8) scale(.73)',fish)],
+ salad:['Rujak',bowl('#eb9e45')+g('translate(15 2) scale(.68)',melon)+garnish],
+ rod:['Pancing',rod],shell:['Kerang',shellArt],beads:['Gelang kerang',beads],
+ hat:['Caping',hat],crown:['Mahkota',crown],peci:['Peci',peci],cat:['Oyen',cat],
+ seat:['Bangku',seat],pot:['Bunga',flowerpot],lamp:['Lampu',lamp],pillow:['Bantal',cloud],
+ table:['Meja',r(12,51,9,41,4,cocoa)+r(79,51,9,41,4,cocoa)+r(3,29,94,33,8,'#e19147')+r(3,24,94,23,8,'#ffce88')+p('M13 36H50M61 36H72','none','#df9949',3)]
+});
+recipes.push(['rice','fish','nasiikan'],['melon','sugar','salad']);
+const furnishings=['seat','table','pillow','lamp','pot'];
+const hats=['hat','crown','peci'];
+const readyFood=['rice','banana','tea','cake','coconut','melon','ice',...recipes.map(pair=>pair[2])];
+const racks={
+ fridge:pantry,closet:clothes.map((_,i)=>'dress'+i),shelf:[...playthings,'peci','crown'],
+ fruit:['melon','banana','coconut','sugar'],cloth:['hat','peci','dress1','dress5'],snacks:['cake','ice','tea','rice']
+};
+const rackRoom={fridge:1,closet:2,shelf:0,fruit:3,cloth:3,snacks:3};
+const coin=svg(c(50,50,43,gold)+c(50,50,33,'#f6a02a','#fff38a')+flower(50,50,2,white));

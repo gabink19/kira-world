@@ -1,12 +1,14 @@
 'use strict';
 const el=id=>document.getElementById(id);
-const rooms=['Ruang keluarga','Dapur','Kamar tidur'];
-const backgrounds=['ruang','dapur','kamar'];
+const rooms=['Ruang keluarga','Dapur','Kamar tidur','Pasar pagi','Pantai'];
+const backgrounds=['ruang','dapur','kamar','pasar','pantai'];
 // Coordinates are percentages of the original 2:1 scenes.
 const spots=[
  [['tv','Televisi',9,38,13,18],['sofa','Sofa',31,45,38,27],['music','Gitar',69,38,7,33],['shelf','Rak mainan',77,12,21,58],['story','Wayang',2,8,25,29]],
  [['fridge','Kulkas',0,16,16,60],['sink','Cuci tangan',24,33,14,21],['pan','Wajan',56,36,14,19],['rice','Penanak nasi',81,35,11,18],['cake','Kukusan',92,35,8,18]],
- [['bed','Tempat tidur',9,42,29,34],['light','Lampu',1,33,8,19],['mirror','Cermin',57,24,16,27],['closet','Lemari',76,10,23,61]]
+ [['bed','Tempat tidur',9,42,29,34],['light','Lampu',1,33,8,19],['mirror','Cermin',57,24,16,27],['closet','Lemari',76,10,23,61]],
+ [['sell','Kasir',89,42,8,17],['fruit','Buah segar',2,24,30,45],['cloth','Batik',34,24,30,45],['snacks','Jajanan',67,24,22,45]],
+ [['tree','Kelapa',6,12,12,14],['bench','Saung',5,37,22,30],['sea','Laut',26,35,50,31],['deck','Kursi pantai',79,49,17,22]]
 ];
 const saveKey='kira-world-1';
 function initial(){
@@ -19,7 +21,28 @@ try{const raw=localStorage.getItem(saveKey);if(raw)state=JSON.parse(raw)}catch{}
 const current=()=>state.actors[state.active];
 const here=a=>a.room===state.room;
 const stage=el('stage'),tools=el('tools'),scene=el('scene'),objects=el('objects'),shade=el('shade'),panel=el('panel');
-let player,timeout,drag;
+let player,timeout,drag,tray='',rack='',edgeTimer,castTimer;
+const world=el('world'),cursor=el('cursor');
+const clamp=(n,lo,hi)=>Math.min(hi,Math.max(lo,n));
+const circle=n=>(n+rooms.length)%rooms.length;
+const itemBy=id=>state.items.find(o=>o.id===Number(id));
+const atActor=id=>state.actors[Number(id)];
+const inMarket=k=>rackRoom[k]===3;
+function upgrade(){
+ if(state.version===2)return;
+ for(const a of state.actors){
+  a.left=null;a.right=a.hold||null;a.hat=null;delete a.hold;
+ }
+ Object.assign(state,{version:2,coins:6,water:false,stock:{},cast:0});
+ for(const [key,contents] of Object.entries(racks))state.stock[key]=[...contents];
+ for(const [room,k,x,y] of [[0,'cat',19,89],[1,'tea',73,52],[2,'pillow',29,64],
+    [3,'seat',50,86],[4,'rod',33,91],[4,'shell',67,94],[4,'shell',81,78]]){
+   state.items.push({id:++state.next,room,k,x,y});
+ }
+ state.actors.push({id:4,name:'Nia',room:3,x:30,y:90,skin:3,color:1,hair:2,dress:0,mood:0,pose:'stand',hat:'hat',left:null,right:null},
+  {id:5,name:'Raka',room:4,x:54,y:87,skin:1,color:0,hair:1,dress:6,mood:0,pose:'stand',hat:null,left:null,right:null});
+}
+upgrade();
 function save(){try{localStorage.setItem(saveKey,JSON.stringify(state))}catch{say('Penyimpanan penuh. Permainan hanya tersimpan sementara.')}}
 function say(message){
  clearTimeout(timeout);el('toast').textContent=message;
@@ -46,68 +69,100 @@ function burst(x,y,k='heart'){
 function round(id,k,title,pos){
  return '<button class="round" id="'+id+'" aria-label="'+title+'" style="'+pos+'">'+icon(k)+'</button>';
 }
+const shape=k=>({seat:12,table:18,cat:11,pot:10,lamp:10,rod:11,pillow:10}[k]||8);
+const face=a=>avatar({...a,pose:'stand'},true);
+const sprite=(a,ghost=false)=>avatar(ghost?{...a,pose:'stand'}:a)+
+ ['left','right','hat','band'].map(side=>a[side]?'<span class="gear '+side+'" data-pick="hand:'+a.id+':'+side+'" aria-label="'+label(a[side])+'">'+picture(a[side])+'</span>':'').join('');
+function character(a){
+ return '<button class="entity actor '+a.pose+'" data-pick="person:'+a.id+'" aria-label="'+a.name+'" style="'+place(a.x,a.y)+'z-index:'+Math.round(a.y)+'">'+sprite(a)+'</button>';
+}
+function loose(o){
+ const w=shape(o.k);
+ return '<button data-pick="loose:'+o.id+'" data-kind="'+o.k+'" class="entity item '+(o.on?'glow':'')+'" aria-label="'+label(o.k)+'" style="'+place(o.x,o.y)+'width:'+w+'%;height:'+w*2+'%;z-index:'+Math.round(o.y+(['seat','table'].includes(o.k)?-12:65))+'">'+picture(o.k)+'</button>';
+}
+const star=svg(p('M50 3Q55 44 97 50Q55 55 50 97Q45 55 3 50Q45 44 50 3',white,'#ef9b38',6));
 function render(){
  const n=state.room;
  stage.classList.toggle('night',state.night);
  scene.style.backgroundImage='url('+backgrounds[n]+'.png)';
  scene.innerHTML=spots[n].map(([id,title,x,y,w,h])=>
   '<button class="spot" id="'+id+'" aria-label="'+title+'" style="'+place(x,y)+'width:'+w+'%;height:'+h+'%"></button>'+
-  '<div class="spark" style="'+place(x+w*.7,y+2)+'">'+svg(p('M50 3Q55 44 97 50Q55 55 50 97Q45 55 3 50Q45 44 50 3',white,'#ef9b38',6))+'</div>').join('');
- if(!n&&state.tv)scene.innerHTML+='<div id="screen">'+avatar(state.actors[2],true)+'</div>';
- if(n===1&&state.pan)scene.innerHTML+='<div class="steam" style="'+place(62,38)+'">♨</div><div style="position:absolute;pointer-events:none;'+place(59,33)+'width:6%">'+picture(state.pan)+'</div>';
- tools.innerHTML=round('map','map','Peta rumah','left:1.4%')+
-  round('time',state.night?'moon':'sun','Ganti waktu','left:9%')+
+  '<div class="spark" style="'+place(x+w*.68,y+2)+'">'+star+'</div>').join('');
+ if(!n&&state.tv)scene.innerHTML+='<div id="screen">'+face(state.actors[2])+'</div>';
+ if(n===1){
+  if(state.pan)scene.innerHTML+='<div class="steam" style="'+place(62,38)+'">♨</div><button id="ingredient" aria-label="Ambil bahan" data-pick="pan" style="'+place(58,30)+'">'+picture(state.pan)+'</button>';
+  if(state.water)scene.innerHTML+='<div class="water"></div>';
+ }
+ if(n===4&&state.cast)scene.innerHTML+='<button id="float" class="'+(state.cast<Date.now()?'bite':'')+'" aria-label="Tarik pancing">'+svg(p('M50 0V56')+c(50,60,22,pink)+p('M31 59H69','none',white,7)+e(50,85,43,6,'none',white))+'</button>';
+ tools.innerHTML=round('map','map','Peta','left:1.4%')+round('time',state.night?'moon':'sun','Ganti waktu','left:9%')+
   '<button id="location">'+icon('house')+rooms[n]+'</button>'+
-  round('audio',state.sound?'sound':'mute','Suara','right:9%')+
-  round('help','help','Cara bermain','right:1.4%')+
-  round('prev','left','Ruang sebelumnya','left:.6%')+round('next','right','Ruang berikutnya','right:.6%')+
-  round('people','people','Teman','left:1.5%')+round('bag','bag','Tas','right:1.5%');
+  round('audio',state.sound?'sound':'mute','Suara','right:9%')+round('help','help','Cara bermain','right:1.4%')+
+  round('prev','left','Sebelumnya','left:.6%')+round('next','right','Berikutnya','right:.6%')+
+  round('people','people','Teman','left:1.5%')+round('bag','bag','Tas','right:1.5%')+
+  round('decor','house','Perabot','left:10%;top:auto;bottom:3%')+
+  (n===3?'<button id="coins">'+coin+state.coins+'</button>':'')+
+  (n===1?round('recipes','book','Resep','right:10%;top:auto;bottom:3%'):'')+
+  '<button id="tidy" aria-label="Rapikan">'+icon('trash')+'</button>';
  el('bag').dataset.count=state.bag.length;
- objects.innerHTML=[...state.actors,...state.items].filter(here).map(a=>{
-  const person=!!a.name,w=person?15:8,h=person?42:16;
-  const art=person?avatar(a)+(a.hold?'<span class="held">'+picture(a.hold)+'</span>':''):picture(a.k);
-  return '<button data-id="'+a.id+'" aria-label="'+(a.name||label(a.k))+'" class="entity '+(person?'actor '+a.pose:'item')+'" style="'+place(a.x,a.y)+'width:'+w+'%;height:'+h+'%;z-index:'+Math.round(a.y+(person?0:70))+'">'+art+'</button>';
- }).join('');
- save();
+ objects.innerHTML=state.actors.filter(here).map(character).join('')+state.items.filter(here).map(loose).join('');
+ drawRack();drawTray();save();
+}
+function pick(code,title,html){
+ return '<button data-pick="'+code+'" aria-label="'+title+'">'+html+'</button>';
+}
+function drawRack(){
+ const box=el('cabinet');
+ box.className=rack;
+ if(!rack){box.innerHTML='';return}
+ const contents=state.stock[rack];
+ box.innerHTML='<div class="shelves">'+contents.map((k,i)=>k?pick('stock:'+rack+':'+i,label(k),picture(k)):'<span></span>').join('')+'</div>'+
+  '<div class="rail"><button id="refill" aria-label="Isi kembali">'+(inMarket(rack)?coin+' 1':'↻')+'</button><button id="shut" aria-label="Tutup rak">'+icon('close')+'</button></div>';
+}
+function drawTray(){
+ const box=el('tray'),a=current();
+ box.className=tray;
+ if(!tray){box.innerHTML='';return}
+ let body='';
+ if(tray==='notes')body=['Do','Re','Mi','Fa','Sol','La','Si','Do'].map((v,i)=>
+  '<button data-cmd="note:'+i+'" style="background:hsl('+i*43+',85%,80%)">'+v+'</button>').join('');
+ if(tray==='people')body=state.actors.map(o=>pick('friend:'+o.id,o.name,face(o))).join('');
+ if(tray==='bag'||tray==='decor'){
+  const list=tray==='bag'?state.bag:furnishings;
+  body=list.map((k,i)=>pick(tray+':'+i,label(k),picture(k))).join('')||'<small>Seret benda ke tas</small>';
+ }
+ if(tray==='mood')body=many(4,i=>pick('mood:'+i,['Santai','Senang','Kaget','Suka'][i],face({...a,mood:i})))+
+  '<button id="dance" aria-label="Menari">♫</button><button id="edit" aria-label="Penampilan">'+svg(shirt(a.dress))+'</button>';
+ box.innerHTML=body+'<button id="hide" aria-label="Tutup">'+icon('close')+'</button>';
 }
 function closePanel(){shade.hidden=true;panel.innerHTML=''}
 function show(title,body){
  say('');panel.innerHTML=round('close','close','Tutup','')+'<h1>'+title+'</h1>'+body;shade.hidden=false;
 }
-window.goBack=()=>{
- if(!shade.hidden){closePanel();return true}
- if(state.room!==0){move(0);return true}
- return false;
-};
 const pill=(cmd,title,iconName)=>'<button class="pill" data-cmd="'+cmd+'">'+(iconName?icon(iconName):'')+title+'</button>';
 const tile=(cmd,title,img,sel=false)=>'<button class="tile '+(sel?'selected':'')+'" data-cmd="'+cmd+'">'+img+title+'</button>';
 const grid=(body,cls='')=>'<div class="grid '+cls+'">'+body+'</div>';
+function clearUI(){tray='';rack='';closePanel();say('')}
 function move(n){
- state.room=(n+3)%3;
+ const old=state.room;
+ state.room=circle(n);clearUI();
  const a=state.actors.find(here);if(a)state.active=a.id;
- closePanel();render();tone([392,523]);
+ render();tone([392,523]);
+ if(old!==state.room)world.animate([{transform:'translateX('+(circle(old+1)===state.room?16:-16)+'%)'}, {transform:'none'}],{duration:170,easing:'ease-out'});
 }
-function friends(){
- show('Panggil teman',grid(state.actors.map(a=>tile('call:'+a.id,a.name,avatar(a,true),here(a))).join(''))+
- '<p class="hint">Pilih teman untuk membawanya ke sini.</p>');
-}
+window.goBack=()=>{
+ if(!shade.hidden||tray||rack){clearUI();render();return true}
+ if(state.room!==0){move(0);return true}
+ return false;
+};
 function editor(){
  const a=current();
  show(a.name,'<div class="portrait">'+avatar({...a,pose:'stand'})+'</div>'+
  ['Ekspresi','Rambut','Warna rambut','Kulit'].map((v,i)=>pill('edit:'+i,v)).join('')+'<br>'+
- pill('wardrobe','Ganti baju')+(a.hold?pill('drop','Taruh '+label(a.hold)):'')+
- (a.pose!=='stand'?pill('wake','Berdiri'):'')+pill('done','Selesai','heart'));
-}
-function catalog(type){
- const keys=type==='bag'?state.bag:type==='fridge'?pantry:type==='shelf'?playthings:clothes.map((_,i)=>'dress'+i);
- const titles={bag:'Tas Kira',fridge:'Isi kulkas',shelf:'Rak mainan',closet:'Lemari pakaian'};
- show(titles[type],(keys.length?grid(keys.map((k,i)=>tile(type==='bag'?'unpack:'+i:'get:'+k,label(k),picture(k))).join('')):'<p>Seret benda ke tas untuk membawanya ke ruangan lain.</p>')+
- (type==='fridge'?pill('recipes','Buku resep','book'):'')+
- (type==='closet'?'<p class="hint">Ambil baju, lalu seret ke teman.</p>':''));
+ pill('wardrobe','Ganti baju')+(a.pose!=='stand'?pill('wake','Berdiri'):'')+pill('done','Selesai','heart'));
 }
 function cookBook(){
- show('Buku resep',grid(recipes.map(([a,b,k])=>tile('start:'+a,label(k)+'<small>'+label(a)+' + '+label(b)+'</small>',picture(k))).join(''),'recipes')+
- (state.pan?'<p>Di wajan ada '+label(state.pan)+'.</p>'+pill('empty','Ambil kembali'): '<p>Pilih resep untuk menaruh bahan pertama di wajan.</p>')+pill('fridge','Buka kulkas'));
+ show('Resep dapur',grid(recipes.map(([a,b,k])=>tile('start:'+a,label(k)+'<small>'+label(a)+' + '+label(b)+'</small>',picture(k))).join(''),'recipes')+
+ (state.pan?pill('empty','Ambil '+label(state.pan)):pill('fridge','Buka kulkas')));
 }
 function slot(person=false){
  const xs=person?[38,62,21,79,50]:[50,71,28,60,39,81,18];
@@ -120,169 +175,381 @@ function create(k,pos=slot()){
  if(state.items.filter(here).length>=18){say('Ruangan penuh. Simpan dulu benda di tas.');return false}
  state.items.push({id:++state.next,k,room:state.room,...pos});return true;
 }
-function give(k){
- closePanel();
- if(create(k)){tone();say(label(k)+' · Seret untuk bermain')}
- render();
+function put(k,pos=slot(),room=state.room){
+ const o={id:++state.next,k,room,...pos};state.items.push(o);return o;
 }
-function recipe(k){
- const pair=recipes.find(([a,b])=>[a,b].includes(k)&&(!state.pan||(state.pan!==k&&[a,b].includes(state.pan))));
- if(!pair){say('Cek pasangan bahan di buku resep.');return false}
- if(!state.pan){
-  state.pan=k;say('Tambahkan '+label(pair[0]===k?pair[1]:pair[0])+' ke wajan');tone();return true;
- }
- state.pan=null;return pair[2];
-}
-function sit(a,bed){
- a.pose=bed?'sleep':'sit';a.x=bed?23:(a.x<50?42:58);a.y=bed?84:69;
- for(const other of state.actors.filter(here))if(other!==a&&other.pose===a.pose&&other.x===a.x)Object.assign(other,slot(true),{pose:'stand'});
+function remove(item){state.items=state.items.filter(o=>o!==item)}
+function stand(a,pos){Object.assign(a,pos,{room:state.room,pose:'stand',chair:null})}
+function seatAt(a,id,x,chair){
+ const bed=id==='bed';
+ let px={bed:23,sofa:x<50?42:58,bench:15,deck:x<87?84:92}[id];
+ if(chair)px=chair.x;
+ const py=chair?chair.y-3:bed?84:id==='sofa'?69:72;
+ stand(a,{x:px,y:py});a.pose=bed?'sleep':'sit';a.chair=chair?.id||null;
+ for(const b of state.actors.filter(here))if(b!==a&&b.pose===a.pose&&b.x===px)stand(b,slot(true));
  tone(bed?[523,440,392]:[440,659]);
+}
+function bubble(x,y){
+ for(let i=0;i<7;i++){
+  const b=document.createElement('span');b.className='bubble';b.style.cssText=place(x+i-3,y);
+  b.style.animationDelay=(i%3)*.1+'s';stage.append(b);setTimeout(()=>b.remove(),1200);
+ }
+}
+function react(a,kind,k){
+ const node=objects.querySelector('[data-pick="person:'+a.id+'"]');
+ if(!node)return;
+ if(kind==='eat'){
+  burst(a.x,a.y-38);node.classList.add('yum');
+  const bite=document.createElement('div');bite.className='bitefood';bite.innerHTML=picture(k);
+  bite.style.cssText=place(a.x,a.y-23);stage.append(bite);setTimeout(()=>bite.remove(),500);
+ }else if(kind==='dance'){
+  node.animate([{rotate:'-9deg',translate:'0 0'},{rotate:'8deg',translate:'0 -8%'},{rotate:'-9deg',translate:'0 0'}],{duration:420,iterations:4});
+  burst(a.x,a.y-40,'sun');tone([392,523,587,659,784,659,523,392,523]);
+ }
+}
+function toggleTray(type){tray=tray===type?'':type;rack='';drawRack();drawTray()}
+function openRack(id){
+ rack=rack===id?'':id;tray='';render();tone([370,494]);
+}
+function fishNow(){
+ if(state.cast){
+  if(Date.now()<state.cast){say('Tunggu pelampung bergerak…');return}
+  if(!create('fish',{x:40,y:78}))return;
+  state.cast=0;tone([523,659,784]);burst(40,66);render();return;
+ }
+ state.cast=Date.now()+1600;
+ clearTimeout(castTimer);
+ castTimer=setTimeout(()=>{
+  if(state.cast&&state.room===4){el('float')?.classList.add('bite');tone([880,988]);say('Ketuk pelampung!')}
+ },1650);
+ render();
 }
 function act(id){
  const a=current();
+ if(racks[id])return openRack(id);
+ if(['people','bag','decor'].includes(id))return toggleTray(id);
  switch(id){
- case 'next':move(state.room+1);return;
- case 'prev':move(state.room-1);return;
- case 'location':case 'map':
-  show('Rumah Kira',grid(rooms.map((v,i)=>tile('room:'+i,v,'<img src="'+backgrounds[i]+'.png" alt="">',i===state.room)).join(''),'maps'));return;
+ case 'next':return move(state.room+1);
+ case 'prev':return move(state.room-1);
+ case 'map':case 'location':
+  show('Kampung Kira',grid(rooms.map((v,i)=>tile('room:'+i,v,'<img src="'+backgrounds[i]+'.png" alt="">',i===state.room)).join(''),'maps'));return;
  case 'audio':state.sound=!state.sound;break;
  case 'light':case 'time':state.night=!state.night;break;
- case 'people':friends();return;
- case 'closet':case 'fridge':case 'bag':case 'shelf':catalog(id);return;
- case 'help':show('Yuk, bermain!','<p>Seret teman ke sofa atau kasur. Ketuk teman untuk mengubah penampilannya.</p><p>Ketuk benda berkilau. Seret makanan atau baju ke teman, bahan ke wajan, dan mainan ke tas.</p><p>Ketuk benda yang sudah diambil untuk menyimpan atau merapikannya.</p>'+pill('reset','Atur ulang')+pill('done','Mulai bermain','heart'));return;
  case 'tv':state.tv=!state.tv;break;
- case 'music':tone([392,523,587,659,784,659,523]);burst(73,47);return;
- case 'story':show('Kancil dan kendi',pictureStory()+ '<p>Kancil menemukan kendi berisi sedikit air. Ia memasukkan kerikil satu per satu hingga air naik. Kini semua teman bisa minum!</p>'+pill('done','Tamat','heart'));return;
- case 'mirror':if(!here(a))return friends();editor();return;
- case 'sofa':case 'bed':if(!here(a))return friends();sit(a,id==='bed');render();return;
- case 'rice':case 'cake':give(id);return;
- case 'pan':cookBook();return;
- case 'sink':tone([784,880,988]);burst(31,41,'sun');say('Tangan bersih!');return;
- default:return;
+ case 'hide':tray='';break;
+ case 'shut':rack='';break;
+ case 'refill':
+  if(inMarket(rack))return say('Satu barang seharga satu koin');
+  state.stock[rack]=state.stock[rack].map((k,i)=>k||racks[rack][i]);break;
+ case 'music':toggleTray('notes');tone([392,523,659]);return;
+ case 'story':show('Kancil dan kendi','<div style="height:5em">'+icon('book')+'</div><p>Kancil menemukan kendi berisi sedikit air. Ia memasukkan kerikil satu per satu hingga air naik. Kini semua teman bisa minum!</p>'+pill('done','Tamat','heart'));return;
+ case 'dance':tray='';render();react(a,'dance');return;
+ case 'edit':case 'mirror':if(!here(a))return toggleTray('people');editor();return;
+ case 'sofa':case 'bed':case 'bench':case 'deck':
+  if(!here(a))return toggleTray('people');seatAt(a,id,a.x);break;
+ case 'rice':case 'cake':case 'tree':create(id==='tree'?'coconut':id);break;
+ case 'recipes':case 'pan':cookBook();return;
+ case 'sink':state.water=!state.water;break;
+ case 'float':fishNow();return;
+ case 'sea':if(state.cast)return fishNow();say('Seret pancing ke laut, lalu ketuk pelampung saat bergerak.');return;
+ case 'coins':case 'sell':say('Jual ikan, gelang, atau masakan dengan menyeretnya ke kasir.');return;
+ case 'help':
+  show('Ayo main!','<p>Geser latar untuk bepergian. Tahan teman atau barang di tepi layar untuk membawanya pindah.</p><p>Seret benda ke tangan, makanan ke mulut, dan pakaian ke badan. Ketuk teman untuk berekspresi atau menari.</p><p>Seret pancing ke laut. Jual hasilnya ke kasir pasar atau masak dengan nasi di wajan.</p>'+pill('reset','Atur ulang')+pill('done','Main','heart'));return;
+ default:tray='';rack='';
  }
  render();tone();
 }
-function pictureStory(){return '<div style="height:5em">'+icon('book')+'</div>'}
-function stash(item){
- if(state.bag.length>=8){say('Tas penuh. Keluarkan satu benda dulu.');return false}
- state.bag.push(item.k);tone();return true;
-}
-function remove(item){state.items=state.items.filter(i=>i!==item)}
 function command(text){
- const [cmd,v]=text.split(':'),a=current(),item=state.items.find(o=>o.id===+v);
+ const [cmd,v]=text.split(':'),a=current();
  switch(cmd){
- case 'room':move(+v);return;
- case 'reset':show('Mulai dari awal?','<p>Isi tas, penampilan teman, dan letak benda akan kembali seperti semula.</p>'+pill('done','Batal')+pill('confirm','Atur ulang'));return;
- case 'confirm':state=initial();break;
- case 'call':
-  state.active=+v;
-  if(!here(current()))Object.assign(current(),slot(true),{room:state.room,pose:'stand'});
-  burst(current().x,current().y-40);break;
+ case 'room':return move(+v);
+ case 'note':{
+  tone([[262,294,330,349,392,440,494,523][+v]]);
+  const dancers=state.actors.filter(b=>here(b)&&b.pose==='stand');
+  for(const b of dancers){
+   const node=objects.querySelector('[data-pick="person:'+b.id+'"]');
+   node.animate([{translate:'0 0'},{translate:'0 -8%'},{translate:'0 0'}],{duration:280});
+  }
+  burst(72,45,+v%2?'heart':'sun');return;
+ }
+ case 'reset':show('Mulai dari awal?','<p>Semua isi rumah, teman, dan barang akan kembali seperti semula.</p>'+pill('done','Batal')+pill('confirm','Atur ulang'));return;
+ case 'confirm':state=initial();upgrade();clearUI();break;
  case 'edit':{
   const field=['mood','hair','color','skin'][+v];
   a[field]=(a[field]+1)%(field==='skin'?skins.length:4);
   render();editor();return;
  }
- case 'wake':a.pose='stand';a.y=88;break;
+ case 'wake':stand(a,slot(true));break;
  case 'wardrobe':show('Baju '+a.name,grid(clothes.map((name,i)=>tile('wear:'+i,name,svg(shirt(i)),a.dress===i)).join('')));return;
  case 'wear':a.dress=+v;burst(a.x,a.y-39);break;
- case 'get':give(v);return;
- case 'stash':if(stash(item))remove(item);break;
- case 'tidy':remove(item);break;
- case 'unpack':if(create(state.bag[+v]))state.bag.splice(+v,1);break;
- case 'drop':if(create(a.hold))a.hold=null;break;
- case 'recipes':cookBook();return;
- case 'fridge':catalog('fridge');return;
- case 'start':
-  if(state.pan){say('Ambil dulu bahan di wajan.');return}
-  recipe(v);break;
+ case 'fridge':rack='fridge';break;
+ case 'start':{
+  if(!state.pan){
+   const slot=state.stock.fridge.indexOf(v);
+   if(slot>=0){state.pan=v;state.stock.fridge[slot]=null}
+   else say(v==='melon'?'Ambil semangka di pasar.':'Isi kembali bahan di kulkas.');
+  }
+  rack='fridge';break;
+ }
  case 'empty':if(create(state.pan))state.pan=null;break;
  }
- closePanel();render();tone();
+ closePanel();tray='';render();tone();
 }
-function itemMenu(o){
- show(label(o.k),'<div class="portrait">'+picture(o.k)+'</div>'+pill('stash:'+o.id,'Simpan','bag')+pill('tidy:'+o.id,'Rapikan','trash'));
+// Resolve the source once. A drag keeps its source until the drop succeeds,
+// including when the player crosses into another room.
+function source(node){
+ const [kind,ref,side]=node.dataset.pick.split(':'),a=atActor(ref);
+ let k;
+ switch(kind){
+ case 'person':case 'friend':return {kind,a};
+ case 'loose':return {kind,item:itemBy(ref),k:itemBy(ref).k};
+ case 'hand':k=a[side];break;
+ case 'stock':k=state.stock[ref][side];break;
+ case 'pan':k=state.pan;break;
+ case 'decor':k=furnishings[ref];break;
+ case 'bag':k=state.bag[ref];break;
+ case 'mood':return {kind,ref};
+ }
+ return {kind,k,ref,side};
 }
-function useOn(o,a){
- state.active=a.id;
- if(o.k.startsWith('dress'))a.dress=+o.k.slice(5);
- else if(playthings.includes(o.k)){const old=a.hold;a.hold=o.k;if(old){o.k=old;tone();return}}
- else if(['egg','veggie','sugar','noodles'].includes(o.k)){say('Masak dulu di wajan, ya!');return}
- else {a.mood=1;say('Enak! '+a.name+' suka '+label(o.k)+'.')}
- remove(o);burst(a.x,a.y-34);tone([523,659,784]);
+function take(src,replacement=null){
+ switch(src.kind){
+ case 'loose':
+  if(replacement)src.item.k=replacement;
+  else remove(src.item);
+  return;
+ case 'hand':atActor(src.ref)[src.side]=replacement;return;
+ case 'bag':state.bag.splice(+src.ref,1,...(replacement?[replacement]:[]));return;
+ case 'stock':
+  if(inMarket(src.ref))state.coins--;
+  else {state.stock[src.ref][src.side]=replacement;return}
+  break;
+ case 'pan':state.pan=null;break;
+ }
+ if(replacement)put(replacement);
 }
-const clamp=(n,lo,hi)=>Math.min(hi,Math.max(lo,n));
 function point(ev){
  const rect=stage.getBoundingClientRect();
  return [(ev.clientX-rect.left)*100/rect.width,(ev.clientY-rect.top)*100/rect.height];
 }
-function targetAt(x,y,actor){
- if(!actor&&x>89&&y>77)return el('bag');
- const hit=spots[state.room].find(([id,,left,top,w,h])=>
-   (actor?['bed','sofa']:['pan']).includes(id)&&x>=left&&x<=left+w&&y>=top&&y<=top+h);
- if(hit)return el(hit[0]);
- if(!actor){
-  const a=state.actors.filter(here).sort((a,b)=>b.y-a.y).find(a=>Math.abs(x-a.x)<(a.pose==='sleep'?11:7.8)&&y<=a.y&&y>=a.y-42);
-  if(a)return objects.querySelector('[data-id="'+a.id+'"]');
- }
+function inside(node,x,y){
+ if(!node||!node.getClientRects().length)return false;
+ const r=node.getBoundingClientRect(),s=stage.getBoundingClientRect();
+ return x*s.width/100+s.left>=r.left&&x*s.width/100+s.left<=r.right&&y*s.height/100+s.top>=r.top&&y*s.height/100+s.top<=r.bottom;
 }
-objects.addEventListener('pointerdown',ev=>{
- const node=ev.target.closest('.entity');
- if(!node||drag||!ev.isPrimary||ev.button!==0)return;
- const [x,y]=point(ev),o=[...state.actors,...state.items].find(a=>a.id===+node.dataset.id);
- node.setPointerCapture(ev.pointerId);drag={o,node,x,y,id:ev.pointerId};
-});
-stage.addEventListener('pointermove',ev=>{
- if(!drag||drag.id!==ev.pointerId)return;
- const [x,y]=point(ev),{o,node}=drag;
- if(!drag.moved&&Math.hypot(x-drag.x,(y-drag.y)/2)<.85)return;
- drag.moved=true;node.classList.add('drag');
- node.style.left=x+'%';node.style.top=(y+(o.name?21:8))+'%';
- if(drag.target)drag.target.classList.remove('target');
- drag.target=targetAt(x,y,!!o.name);
- if(drag.target)drag.target.classList.add('target');
-});
-stage.addEventListener('pointercancel',()=>{drag=null;render()});
-stage.addEventListener('pointerup',ev=>{
- if(!drag){
-  if(ev.isPrimary&&ev.button===0)activate(ev.target);
+function hit(src,x,y){
+ const {a,k}=src;
+ if(!a&&x>=90&&y>79)return {type:'bag',node:el('bag')};
+ if(!a&&inside(el('tidy'),x,y))return {type:'tidy',node:el('tidy')};
+ const spot=spots[state.room].find(([id,,l,t,w,h])=>x>=l&&x<=l+w&&y>=t&&y<=t+h);
+ const id=spot?.[0];
+ if(a){
+  const chair=state.items.find(o=>here(o)&&o.k==='seat'&&Math.abs(x-o.x)<7&&Math.abs(y-o.y+10)<12);
+  if(chair)return {type:'seat',chair,node:objects.querySelector('[data-pick="loose:'+chair.id+'"]')};
+  if(['bed','sofa','bench','deck'].includes(id))return {type:id,node:el(id)};
+  return {};
+ }
+ if(rack&&!inMarket(rack)&&inside(el('cabinet'),x,y)){
+  const cell=[...el('cabinet').querySelector('.shelves').children].findIndex(t=>inside(t,x,y));
+  return {type:'store',cell,node:el('cabinet')};
+ }
+ if(k==='rod'&&id==='sea'||id==='sell'||id==='pan'&&recipes.some(pair=>pair.slice(0,2).includes(k)))return {type:id,node:el(id)};
+ if(id==='sink'&&state.water)return {type:'wash',node:el(id)};
+ const near=state.items.filter(here).find(o=>o!==src.item&&Math.abs(x-o.x)<shape(o.k)/2&&Math.abs(y-o.y+shape(o.k))<shape(o.k)&&
+   (o.k==='shell'&&k==='shell'||o.k==='cat'&&(k==='fish'||readyFood.includes(k))||o.k==='table'&&!furnishings.includes(k)));
+ if(near)return {type:near.k,other:near,node:objects.querySelector('[data-pick="loose:'+near.id+'"]')};
+ const b=state.actors.filter(here).sort((l,r)=>r.y-l.y).find(o=>Math.abs(x-o.x)<9&&y>=o.y-45&&y<=o.y);
+ if(b&&!furnishings.includes(k)){
+  const side=x<b.x?'left':'right';
+  const type=k==='beads'?'band':k.startsWith('dress')?'dress':hats.includes(k)&&y<b.y-19?'hat':
+   readyFood.includes(k)&&y<b.y-18&&Math.abs(x-b.x)<6?'eat':side;
+  return {type,b,node:objects.querySelector('[data-pick="person:'+b.id+'"]')};
+ }
+
+ if(['shelf','closet','fridge'].includes(id)&&!rack)return {type:'store',storage:id,node:el(id)};
+ return {};
+}
+function drop(src,x,y,t){
+ const {a,k,kind}=src,{type,b,other}=t;
+ if(a){
+  state.active=a.id;
+  if(type)seatAt(a,type,x,t.chair);
+  else stand(a,{x:clamp(x,9,91),y:clamp(y+21,68,96)});
   return;
  }
- if(drag.id!==ev.pointerId)return;
- const [x,y]=point(ev),{o,moved,node}=drag;
- const target=targetAt(x,y,!!o.name);drag=null;
- if(o.name)state.active=o.id;
- if(!moved){activate(node);return}
- if(o.name){
-  if(target)sit(o,target.id==='bed');
-  else Object.assign(o,{x:clamp(x,9,91),y:clamp(y+21,68,96),pose:'stand'});
- }else if(target===el('bag')){
-  if(stash(o))remove(o);
- }else if(target&&target.id==='pan'){
-  const result=recipe(o.k);
-  if(result===true)remove(o);
-  else if(result){
-   Object.assign(o,slot(),{k:result});tone([523,659,784,1046]);burst(62,40,'sun');say(label(result)+' siap disantap!');
+ if(kind==='stock'&&inMarket(src.ref)&&state.coins<1)return say('Koin habis. Jual ikan di kasir dulu.');
+ if(kind==='loose'&&k==='seat'){
+  for(const sitter of state.actors)if(sitter.chair===src.item.id)Object.assign(sitter,{chair:null,pose:'stand'});
+ }
+ switch(type){
+ case 'tidy':
+  if(['stock','decor'].includes(kind))return;
+  if(['cat','rod'].includes(k))return say('Simpan di tas atau letakkan kembali.');
+  take(src);return;
+ case 'bag':
+  if(kind==='bag')return;
+  if(state.bag.length>=8)return say('Tas penuh');
+  take(src);state.bag.push(k);tone();return;
+ case 'store':{
+  const key=t.storage||rack,stock=state.stock[key];
+  const pos=t.cell>=0&&!stock[t.cell]?t.cell:stock.indexOf(null);
+  if(pos<0)return say('Rak penuh');
+  take(src);stock[pos]=k;return;
+ }
+ case 'pan':{
+  if(kind==='pan')return;
+  if(!state.pan){take(src);state.pan=k;tone();return}
+  const pair=recipes.find(([one,two])=>one===state.pan&&two===k||two===state.pan&&one===k);
+  if(!pair)return say('Ketuk buku untuk melihat resep.');
+  take(src);state.pan=null;put(pair[2],{x:62,y:46});burst(62,40,'sun');tone([523,659,784]);return;
+ }
+ case 'sea':fishNow();return;
+ case 'sell':{
+  const price=k==='fish'?3:k==='beads'?4:recipes.some(row=>row[2]===k)?5:0;
+  if(!price)return say('Kasir menerima ikan, gelang, dan masakan.');
+  take(src);state.coins+=price;say('Terjual! +'+price+' koin');burst(91,45,'sun');tone([784,988,1175]);return;
+ }
+ case 'cat':take(src);burst(other.x,other.y-18);tone([659,880,659]);return;
+ case 'shell':take(src);other.k='beads';burst(other.x,other.y-13,'sun');tone();return;
+ case 'table':take(src);put(k,{x:other.x+clamp(x-other.x,-5,5),y:other.y-22});return;
+ case 'wash':
+  state.water=false;
+  if(kind==='loose')Object.assign(src.item,{room:1,x:30,y:52});
+  else if(create(k,{x:30,y:52}))take(src);
+  bubble(30,44);tone();return;
+ case 'eat':
+  take(src);state.active=b.id;b.mood=1;tone([523,659,784]);return;
+ case 'band':case 'hat':case 'left':case 'right':case 'dress':{
+  if(kind==='hand'&&+src.ref===b.id&&src.side===type)return;
+  const old=type==='dress'?'dress'+b.dress:b[type];
+  if(kind==='hand'&&old&&((src.side==='hat'&&!hats.includes(old))||(src.side==='band'&&old!=='beads'))){
+   take(src);put(old);
+  }else take(src,old);
+  b[type]=type==='dress'?+k.slice(5):k;state.active=b.id;
+  if(type==='dress'||type==='hat')burst(b.x,b.y-35);
+  tone([523]);return;
+ }
+ }
+ const w=shape(k),pos={x:clamp(x,w/2+1,99-w/2),y:clamp(y+w,w*2+3,97)};
+ if(furnishings.includes(k))pos.y=Math.max(pos.y,70);
+ else if(state.room===1&&x>16&&y>30&&y<54)pos.y=52;
+ else if(state.room===3&&y>40&&y<64)pos.y=59;
+ if(kind==='loose'){
+  if(k==='table')for(const o of state.items){
+   if(o.room===src.item.room&&Math.abs(o.x-src.item.x)<8&&o.y===src.item.y-22)
+    Object.assign(o,{room:state.room,x:pos.x+o.x-src.item.x,y:pos.y-22});
   }
- }else if(target)useOn(o,state.actors[+target.dataset.id]);
- else Object.assign(o,{x:clamp(x,5,95),y:clamp(y+8,31,97)});
- render();
-});
-// A touch immediately after a drag may have no synthesized click.
+  Object.assign(src.item,pos,{room:state.room});
+ }else if(create(k,pos))take(src);
+}
+function tapSource(src,node){
+ const {kind,ref,a,item,k}=src;
+ if(kind==='mood'){current().mood=+ref;tray='';burst(current().x,current().y-39);render();return}
+ if(kind==='friend'){state.active=a.id;if(!here(a))stand(a,slot(true));tray='';render();return}
+ if(kind==='person'){
+  if(a.pose!=='stand'){stand(a,{x:a.x,y:88});tray=''}
+  else tray=tray==='mood'&&state.active===a.id?'':'mood';
+  state.active=a.id;rack='';render();return;
+ }
+ if(kind==='loose'){
+  if(k==='lamp'){item.on=!item.on;render();return}
+  if(k==='book')return act('story');
+  if(k==='rod'&&here(item)&&state.room===4)return fishNow();
+  if(k==='seat'&&here(current())){seatAt(current(),'seat',item.x,item);render();return}
+  if(k==='cat'){
+   burst(item.x,item.y-18);tone([784,988,659]);
+   const friends=state.actors.filter(here);
+   const friend=here(current())?current():friends[0];
+   if(friend){
+    const start=[item.x,item.y];item.x=clamp(friend.x+(item.x<friend.x?-10:10),9,91);item.y=clamp(friend.y+4,75,96);
+    save();node.style.left=item.x+'%';node.style.top=item.y+'%';
+    node.animate([{left:start[0]+'%',top:start[1]+'%'},{left:item.x+'%',top:item.y+'%'}],{duration:500});
+   }
+  }
+  else tone([523]);
+  node.animate([{translate:'0 0'},{translate:'0 -64%'},{translate:'0 0'},{translate:'0 -23%'},{translate:'0 0'}],{duration:630});
+  return;
+ }
+ if(kind==='stock'&&inMarket(ref)&&state.coins<1)return say('Jual ikan untuk mendapatkan koin.');
+ if(create(k)){take(src);tray='';tone();render()}
+}
 function activate(target){
  if(target===shade){closePanel();return}
  const button=target.closest('button');
- if(!button||drag)return;
- if(button.dataset.id!==undefined){
-  const id=+button.dataset.id;
-  if(state.actors[id]){state.active=id;save();editor()}
-  else itemMenu(state.items.find(o=>o.id===id));
-  return;
- }
+ if(!button){if(shade.hidden){tray='';rack='';render()}return}
+ const node=target.closest('[data-pick]');
+ if(node)return tapSource(source(node),node);
  if(button.id==='close')closePanel();
  else if(button.dataset.cmd)command(button.dataset.cmd);
  else if(shade.hidden)act(button.id);
 }
+function hover(x,y){
+ const {src}=drag;
+ cursor.style.left=x+'%';cursor.style.top=y+'%';
+ drag.target?.classList.remove('target');
+ const t=hit(src,x,y);drag.target=t.node;t.node?.classList.add('target');
+ const hints={band:'Pakai',eat:'Suap',left:'Pegang',right:'Pegang',dress:'Pakai',hat:'Pakai',bag:'Simpan',pan:'Masak',sea:'Pancing',tidy:'Rapikan',sell:'Jual',shell:'Rangkai',wash:'Cuci',store:'Taruh',cat:'Beri makan'};
+ cursor.dataset.tip=hints[t.type]||'';
+ const dir=y>77||y<17?0:x>96?1:x<4?-1:0;
+ if(!dir)drag.locked=false;
+ if(dir!==drag.dir){
+  drag.dir=dir;clearTimeout(edgeTimer);
+  if(dir&&!drag.locked)edgeTimer=setTimeout(()=>{
+   if(!drag)return;
+   drag.locked=true;move(state.room+dir);
+   document.querySelectorAll('[data-pick]').forEach(node=>{if(node.dataset.pick===drag.code)node.classList.add('lifted')});
+  },440);
+ }
+}
+stage.addEventListener('pointerdown',ev=>{
+ if(drag||ev.button!==0||!ev.isPrimary)return;
+ const [x,y]=point(ev),node=ev.target.closest('[data-pick]');
+ stage.setPointerCapture(ev.pointerId);
+ drag={x,y,id:ev.pointerId,node,origin:ev.target,code:node?.dataset.pick,
+  src:node?source(node):null,swipe:shade.hidden&&!node&&world.contains(ev.target)};
+});
+stage.addEventListener('pointermove',ev=>{
+ if(!drag||drag.id!==ev.pointerId)return;
+ const [x,y]=point(ev),{node,src}=drag,dx=x-drag.x;
+ if(!drag.moved&&Math.hypot(dx,(y-drag.y)/2)<1.1)return;
+ if(!drag.moved&&node&&src.kind!=='mood'){
+  const w=src.a?15:shape(src.k);
+  cursor.innerHTML=src.a?sprite(src.a,true):picture(src.k);
+  cursor.style.width=w+'%';cursor.style.height=(src.a?42:w*2)+'%';
+  stage.classList.add('moving');node.classList.add('lifted');
+  if(!src.a)stage.classList.add('carrying');
+  if(node.closest('#tray')){tray='';drawTray()}
+ }
+ drag.moved=true;
+ if(drag.swipe){
+  const adj=circle(state.room+(dx<0?1:-1));
+  el('neighbor').style.backgroundImage='url('+backgrounds[adj]+'.png)';
+  el('neighbor').style.transform='translateX('+(dx+(dx<0?100:-100))+'%)';
+  world.style.transform='translateX('+dx+'%)';
+ }else if(node&&src.kind!=='mood')hover(x,y);
+});
+function finish(ev){
+ if(!drag||ev.pointerId!==drag.id)return;
+ const [x,y]=point(ev),d=drag;drag=null;
+ const t=d.moved&&d.src?hit(d.src,x,y):{};
+ clearTimeout(edgeTimer);
+ stage.classList.remove('moving','carrying');cursor.innerHTML='';
+ d.target?.classList.remove('target');world.style.transform='';el('neighbor').style.transform='';
+ if(ev.type!=='pointerup'){render();return}
+ if(!d.moved){activate(d.origin);return}
+ if(d.swipe){
+  const dx=x-d.x;
+  if(Math.abs(dx)>13)move(state.room+(dx<0?1:-1));
+  return;
+ }
+ if(!d.src||d.src.kind==='mood')return;
+ drop(d.src,x,y,t);render();
+ if(t.type==='eat')react(t.b,'eat',d.src.k);
+ if(t.type==='pan'&&!state.pan)objects.querySelector('[data-kind][style*="left:62%"]')?.classList.add('cooked');
+}
+stage.addEventListener('pointerup',finish);
+stage.addEventListener('pointercancel',finish);
+stage.addEventListener('lostpointercapture',finish);
 stage.addEventListener('click',ev=>{if(ev.detail===0)activate(ev.target)});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')window.goBack()});
 render();

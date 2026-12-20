@@ -1,15 +1,18 @@
 # Kira World
 
-Game rumah boneka Android berbahasa Indonesia. Versi awal ini berisi satu rumah dengan ruang keluarga, dapur, dan kamar tidur. Empat teman bisa bermain bersama. Permainan berjalan offline di Android 8 atau lebih baru dengan Android System WebView yang mutakhir.
+Game rumah boneka offline bertema Indonesia untuk Android 8.0 ke atas dengan Android System WebView yang mutakhir. Versi 0.2.0 menghadirkan enam teman, kucing Oyen, tiga ruangan rumah, pasar pagi, dan pantai. Tidak ada pembayaran uang sungguhan.
 
 ## Cara bermain
 
-- Ketuk peta atau panah di tepi layar untuk pindah ruangan. Tombol teman memanggil karakter ke ruangan saat ini.
-- Seret karakter ke sofa atau tempat tidur. Ketuk karakter untuk mengganti ekspresi, rambut, warna kulit, atau pakaian.
-- Ketuk lemari, pilih baju, lalu seret ke karakter. Ada delapan pilihan pakaian termasuk kebaya, batik, lurik, dan tenun.
-- Ketuk rak di ruang keluarga untuk mengambil mainan. Seret mainan ke teman atau tas. Ketuk benda untuk menyimpannya atau merapikannya.
-- Ambil bahan dari kulkas dan seret ke wajan satu per satu. Ketuk wajan untuk membaca resep. Seret hidangan matang ke teman.
-- Progres tersimpan di perangkat. Menu bantuan menyediakan pilihan atur ulang dengan konfirmasi.
+- Geser latar atau gunakan peta. Untuk membawa teman atau barang, tahan di tepi kiri atau kanan di bagian tengah layar sampai lokasi berganti, lalu lepaskan di tujuan.
+- Ketuk tombol teman dan seret wajahnya ke lokasi. Ketuk karakter untuk memilih ekspresi, menari, atau mengubah penampilan. Seret ke sofa, bangku, atau tempat tidur. Ketuk lagi untuk berdiri.
+- Seret barang ke salah satu tangan. Ambil kembali dari tangan untuk mengoper ke teman. Arahkan makanan matang ke mulut. Beri ikan kepada Oyen atau ketuk Oyen agar ia mendekat.
+- Buka lemari lalu seret pakaian ke badan. Pakaian lama kembali ke slot asal. Arahkan caping atau peci ke kepala. Seret barang ke tas untuk menyimpannya dan tarik keluar dari tas untuk memakainya.
+- Ketuk ikon rumah di bawah untuk menambah meja, bangku, lampu, bantal, dan bunga. Letakkan makanan di meja, pindahkan mejanya, atau ketuk lampu. Ketuk gitar untuk memainkan nada.
+- Di pantai, arahkan pancing ke laut. Ketuk pelampung saat bergerak untuk menarik ikan. Gabungkan dua kerang untuk membuat gelang. Seret gelang ke teman atau kasir.
+- Di pasar, buka lapak dan seret belanjaan ke luar. Setiap barang berharga satu koin. Seret ikan, gelang, atau masakan ke mesin kasir untuk mendapat 3, 4, atau 5 koin.
+- Di dapur, buka kulkas dan seret dua bahan ke wajan. Gunakan tanda panah melingkar untuk mengisi slot kosong. Ketuk buku untuk melihat resep. Ketuk bahan pertama di wajan untuk mengambilnya kembali.
+- Progres tersimpan di perangkat. Pasang pembaruan di atas APK rilis sebelumnya tanpa menghapus aplikasi. Atur ulang melalui menu bantuan akan menghapus progres.
 
 | Hidangan | Bahan permainan |
 | --- | --- |
@@ -17,6 +20,8 @@ Game rumah boneka Android berbahasa Indonesia. Versi awal ini berisi satu rumah 
 | Mi goreng | Mi + telur |
 | Sayur bening | Sawi + telur |
 | Kolak pisang | Pisang + gula aren |
+| Nasi ikan | Nasi + ikan |
+| Rujak | Semangka + gula aren |
 
 ## Uji dan build
 

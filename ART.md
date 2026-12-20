@@ -1,0 +1,19 @@
+# Ilustrasi Kira World
+
+Tiga latar orisinal dibuat dengan ImageGen bawaan. Lokasi di app/src/main/assets. Perintah tiap gambar menggabungkan arahan umum dan arahan per ruang di bawah.
+
+Use case: illustration-story. Make a beautiful polished original flat 2D Indonesia children's dollhouse game BACKGROUND. Exact wide 2:1 landscape full bleed composition. Straight frontal orthographic cross section like a side scrolling game, one continuous back wall, NO perspective, NO ceiling, NO side walls. Cheerful soft warm daylight, bright pastel tropical palette, charming rounded shapes with consistent cocoa brown bold clean lineart, subtle cel shaded shadows and highlights. Chic modern kawaii illustration with exquisite Indonesian details, premium vector game art. No characters, no animals, no text, no labels, no UI, no watermark. Important: all furniture against the back wall on the same plane, bottom 33% image is unobstructed walkable honey oak horizontal plank floor in foreground. Keep action waist high, near top corners quiet.
+
+## ruang.png
+
+A sunny cozy Javanese living room. Soft warm ivory walls with wooden trim. Left quarter has a teak TV stand with a single small dark screen television and Indonesian traditional wayang shadow puppet artwork above it. Center is a low plush turquoise sofa with golden batik cushions under a broad wood framed window with peach curtains showing blue sky rice fields palm trees and a volcano. A woven rattan pendant light, trailing vines and a small round clock. Right quarter features a tall, beautiful open wood bookshelf with colorful books, a ceramic vase, a potted monstera and a ukulele leaning by it. One large peach oval woven rug flat on the floor in the middle foreground. No coffee table. No chairs in foreground.
+
+## dapur.png
+
+Cute modern Indonesian kitchen. A full height closed rounded pastel mint refrigerator on far left with fruit magnets. A yellow tiled backsplash, pale sage base cabinets with warm teak countertop running all the way across at mid height, sink beneath a window with view of palms rice fields and mountains at 33% from left. A black deep wok with handle resting on top of a small gas hob at 60% from left. Hanging pans and spatulas, small floating shelves with jars above, a white rice cooker and a bamboo steamer to the right. Coral accents. No foreground furniture, no island, no tables, no chairs.
+
+## kamar.png
+
+Cozy bedroom in an Indonesian house. Peach wallpaper with tiny flower pattern. On left at 25 percent from left a wide low bed seen from the side with a yellow batik quilt, mint green pillows, a little night stand and bedside lamp, above the bed a large teak window with a view of palm trees and mountains. An oval woven rug on floor. A round vanity mirror and small dressing table with a stool at center-right. At right at 83 percent from left a large teak wardrobe with double CLOSED doors. Hanging paper stars and cheerful triangular bunting. No foreground furniture.
+
+Karakter, pakaian, ikon, dan benda interaktif digambar dengan SVG di art.js dan items.js.

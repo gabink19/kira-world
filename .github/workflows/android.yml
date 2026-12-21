@@ -1,17 +1,28 @@
 name: Kira World APK
 on:
   push:
-    branches: [main, master]
-    tags: ['v*']
+    branches: ['**']
+    tags: ['**']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: kira-world-releases
+  queue: max
 jobs:
   apk:
+    if: github.event.deleted != true
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Prepare release version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/release.py prepare
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -35,14 +46,15 @@ jobs:
           node tests/levels.cjs
           node tests/scroll.cjs
           node tests/art.cjs
+          python3 tests/release.py
       - run: gradle --no-daemon :app:assembleDebug :app:lintDebug
       - uses: actions/upload-artifact@v4
         with:
           name: Kira-World-debug
           path: app/build/outputs/apk/debug/*.apk
+          overwrite: true
           if-no-files-found: error
-      - name: Sign release on version tag
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Build and verify signed release
         env:
           SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
           SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
@@ -58,8 +70,12 @@ jobs:
           gradle --no-daemon :app:assembleRelease
           "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose app/build/outputs/apk/release/app-release.apk
       - uses: actions/upload-artifact@v4
-        if: startsWith(github.ref, 'refs/tags/v')
         with:
           name: Kira-World-release
           path: app/build/outputs/apk/release/app-release.apk
+          overwrite: true
           if-no-files-found: error
+      - name: Publish verified APK to GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/release.py publish

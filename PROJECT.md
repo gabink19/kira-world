@@ -96,7 +96,11 @@ Android membandingkan angka tiap komponen dengan versi terpasang. URL unduhan di
 
 ## Rilis Android
 
-Naikkan `versionCode` dan sesuaikan `versionName` di [app/build.gradle](app/build.gradle). [Workflow Kira World APK](.github/workflows/android.yml) berjalan saat push ke `main` atau `master`, saat push tag `v*`, atau saat dijalankan manual. Artefak debug bernama `Kira-World-debug`. Tag versi memicu penandatanganan dan unggahan artefak `Kira-World-release`.
+Workflow **Kira World APK** menjalankan tes, lint, build debug, dan penandatanganan APK pada setiap push serta Run workflow. Push ke `main`, `master`, atau tag versi `vX.Y.Z` menghasilkan rilis stabil. Cabang lain dan tag nonversi menghasilkan prarilis. Run manual mengikuti ref yang dipilih.
+
+Versi di `app/build.gradle` adalah batas bawah. Runner menaikkan patch jika versi tersebut sudah terbit, menaikkan versionCode, dan menyelaraskan versi di `welcome.js`. Perubahan ini hanya terjadi di runner. Tidak ada commit versi otomatis. Gunakan Run workflow untuk rilis baru dari commit yang sama. Re-run pada run yang sama melanjutkan draft atau mempertahankan rilis yang sudah terbit.
+
+APK bernama `Kira-World-X.Y.Z-release.apk` tersedia di [GitHub Releases](https://github.com/gabink19/kira-world/releases) setelah pemeriksaan selesai. Artefak Actions tetap tersedia. Layanan update mini server mengabaikan draft dan prarilis.
 
 Untuk pembaruan, gunakan keystore rilis sebelumnya agar APK bisa dipasang di atas versi lama. Jika belum pernah membuat kunci rilis, buat `release.jks` melalui [Keystore Generator Mini Server](http://192.168.1.26/keystore), simpan cadangan aman, lalu siapkan empat GitHub Actions Secrets berikut.
 

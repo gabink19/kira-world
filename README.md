@@ -64,10 +64,15 @@ node tests/welcome.cjs
 node tests/levels.cjs
 node tests/scroll.cjs
 node tests/art.cjs
+python3 -B tests/release.py
 gradle --no-daemon :app:assembleDebug :app:lintDebug
 ```
 
-Workflow **Kira World APK** menjalankan pengujian dan mengunggah artefak **Kira-World-debug** saat push ke main atau master. Unduh artefak dari tab Actions lalu ekstrak APK. Build debug dari komputer berbeda bisa memakai kunci berbeda. Jika Android menolak pembaruan karena tanda tangan berbeda, menghapus aplikasi lama akan menghapus progres lokalnya.
+Workflow **Kira World APK** menjalankan tes, lint, build debug, dan penandatanganan APK pada setiap push serta Run workflow. Push ke `main`, `master`, atau tag versi `vX.Y.Z` menghasilkan rilis stabil. Cabang lain dan tag nonversi menghasilkan prarilis. Run manual mengikuti ref yang dipilih.
+
+Versi di `app/build.gradle` adalah batas bawah. Runner menaikkan patch jika versi tersebut sudah terbit, menaikkan versionCode, dan menyelaraskan versi di `welcome.js`. Perubahan ini hanya terjadi di runner. Tidak ada commit versi otomatis. Gunakan Run workflow untuk rilis baru dari commit yang sama. Re-run pada run yang sama melanjutkan draft atau mempertahankan rilis yang sudah terbit.
+
+APK bernama `Kira-World-X.Y.Z-release.apk` tersedia di [GitHub Releases](https://github.com/gabink19/kira-world/releases) setelah pemeriksaan selesai. Artefak Actions tetap tersedia. Layanan update mini server mengabaikan draft dan prarilis.
 
 Untuk rilis, buat `release.jks` di [Keystore Generator Mini Server](http://192.168.1.26/keystore). Simpan cadangan keystore di tempat aman. Siapkan empat GitHub Actions Secrets pada repositori.
 
@@ -76,4 +81,4 @@ Untuk rilis, buat `release.jks` di [Keystore Generator Mini Server](http://192.1
 - `SIGNING_KEY_ALIAS`
 - `SIGNING_KEY_PASSWORD`
 
-Tag versi berawalan `v` memicu build APK bertanda tangan dan mengunggah artefak **Kira-World-release**. Jangan masukkan keystore, kredensial, atau berkas konfigurasi pribadi ke Git.
+Jangan masukkan keystore, kredensial, atau berkas konfigurasi pribadi ke Git.

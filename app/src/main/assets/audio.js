@@ -70,4 +70,5 @@ function changeChannel(){
  state.tv=(+state.tv+1)%channels.length;
  say('TV · '+channels[state.tv]);tone([[330],[523,659,784],[392,588,784],[440,554,659],[392,330,262],[784,659,880]][state.tv]);
  render();
+ speak(state.actors.find(a=>here(a)&&a.pose!=='sleep'),['Mau petik gitar sekarang?','Hore, pentas wayang!','Wah, ikannya berenang!','Ayo masak di dapur juga!','Bintangnya cantik, ya!','Lihat, Oyen main bola!'][state.tv]);
 }

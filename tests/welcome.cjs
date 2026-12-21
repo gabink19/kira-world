@@ -13,7 +13,8 @@ async function run(){
   const shot=async name=>{if(process.env.KIRA_CAPTURE)await page.screenshot({path:'/tmp/kira-'+name+'.png'})};
   const tap=s=>page.tap(s),cmd=v=>tap('[data-cmd="'+v+'"]');
   await page.addInitScript(()=>{
-   window.KiraUpdates={check:manual=>setTimeout(()=>updateResult(manual?'0.7.0':'0.5.0',manual),100),openDownload:()=>window.downloaded=true};
+   window.checks=[];
+   window.KiraUpdates={check:manual=>window.checks.push(manual),install:()=>window.installed=true};
   });
   await page.goto(pathToFileURL(resolve('app/src/main/assets/index.html')).href);
   await page.waitForTimeout(1050);await shot('splash');
@@ -26,9 +27,25 @@ async function run(){
     return r.left<0||r.top<0||r.right>innerWidth||r.bottom>innerHeight||!b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
    }).map(b=>b.textContent)),[]);
   }
-  await cmd('check');await page.waitForSelector('.update');await cmd('later');
-  await cmd('check');await page.waitForSelector('.update');await cmd('download');
-  assert(await page.evaluate(()=>window.downloaded));
+  assert.deepEqual(await page.evaluate(()=>window.checks),[false]);
+  await page.evaluate(()=>updateProgress(48));
+  assert.match(await page.locator('[data-cmd="check"]').innerText(),/48%/);
+  await cmd('check');
+  assert.deepEqual(await page.evaluate(()=>window.checks),[false]);
+  await page.evaluate(()=>updateResult('',false));
+  await cmd('check');
+  assert.deepEqual(await page.evaluate(()=>window.checks),[false,true]);
+  await page.evaluate(()=>updateResult('0.5.0',true));
+  await page.waitForSelector('.island');
+  await cmd('check');await page.tap('.resume');
+  await page.evaluate(()=>updateResult('99.0.0',true));
+  assert.equal(await page.locator('.update').count(),0);
+  await page.evaluate(()=>window.goBack());
+  await page.waitForSelector('.update');await shot('update-ready');await cmd('later');
+  assert(!await page.evaluate(()=>window.installed));
+  await cmd('check');await page.waitForSelector('.update');await cmd('install');
+  assert(await page.evaluate(()=>window.installed));
+  assert.deepEqual(await page.evaluate(()=>window.checks),[false,true,true]);
   await page.setViewportSize({width:960,height:600});
   await cmd('area:0');await cmd('room:0');await page.waitForTimeout(280);await shot('scale');
   await tap('#audio');await cmd('station:2');await cmd('musicToggle');await cmd('sfx');await tap('#close');

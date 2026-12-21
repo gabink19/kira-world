@@ -45,3 +45,11 @@ Delapan ilustrasi berikut dibuat dengan ImageGen bawaan. Prompt akhir setiap ase
 ## Kamar mandi
 
 Latar `app/src/main/assets/mandi.png` dibuat dengan ImageGen dalam mode generate. Busa dan air pancuran digambar terpisah oleh permainan agar bisa bergerak saat diketuk.
+
+## Peta dan ruang tersambung · 0.6.1 lokal
+
+Enam penanda tujuan menggunakan ilustrasi SVG rumah, semangka, pisang, drum, kamera dan kerang. Kartu ruangan menampilkan latar asli dengan tanda hati pada pilihan aktif.
+
+Lapisan CSS di game.css menempatkan papan kayu pada 76% tinggi latar dan mempertahankan karpet melalui masker. Bingkai, tiang dan balok menggunakan palet bersama untuk Rumah Kira, Joglo dan Rumah Pohon. Ilustrasi dinding tetap memiliki motif per ruang. Pasar dan pantai menggunakan permukaan luar ruang masing-masing.
+
+Pintu mengambil bagian dari latar sesuai koordinat di interiors.js agar motif dan pegangan mengikuti gerakan. Pintu ganda berayun dari kedua sisi, pintu kulkas terbagi atas dan bawah, sedangkan laci bergerak ke depan.

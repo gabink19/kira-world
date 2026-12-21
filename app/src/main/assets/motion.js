@@ -30,7 +30,7 @@ function meet(a,b){
   node.animate([{left:before[i]+'%'},{left:friend.x+'%'}],{duration:380,easing:'ease-out'});
   setTimeout(()=>node.classList.remove('greet'),1550);
  });
- burst(mid,y-40);tone([440,554,659]);
+ chatPair(a,b);burst(mid,y-40);tone([440,554,659]);
 }
 function passBall(src){
  const a=atActor(src.ref);

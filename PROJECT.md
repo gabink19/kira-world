@@ -2,19 +2,19 @@
 
 Kira World adalah game rumah boneka Android bertema Indonesia. Pemain bebas memindahkan 18 karakter dan barang antarlokasi, merawat Oyen, memasak, berdagang, dan menata Studio Kira. Seluruh permainan berjalan offline. Koin hanya berlaku di dalam game.
 
-Dokumen ini mengacu pada pengembangan lokal v0.6.0 di `/FD/kira-world`. Lihat [README](README.md) untuk kontrol dan resep, serta [ART](ART.md) untuk detail ilustrasi tiap lokasi.
+Dokumen ini mengacu pada pengembangan lokal v0.6.1 di `/FD/kira-world`. Lihat [README](README.md) untuk kontrol dan resep, serta [ART](ART.md) untuk detail ilustrasi tiap lokasi.
 
 | Konfigurasi | Nilai |
 | --- | --- |
 | ID aplikasi | `id.gabink.kiraworld` |
-| Versi APK | `0.6.0` dengan `versionCode 8` |
+| Versi APK | `0.6.1` dengan `versionCode 9` |
 | Android | Minimum 8.0 (API 26), target dan compile SDK 35 |
 | Tampilan | WebView layar penuh, orientasi `sensorLandscape` |
 | Karakter | Kira, Bima, Ayu, Danu, Nia, Raka dan 12 teman di `nusantara.js` |
 
 ## Alur aplikasi
 
-[MainActivity.java](app/src/main/java/id/gabink/kiraworld/MainActivity.java) membuka `https://kira.invalid/index.html`. WebView mencegat permintaan ke alamat internal ini dan membaca berkas langsung dari APK. [Manifest](app/src/main/AndroidManifest.xml) meminta izin internet hanya untuk pemeriksaan versi. Tombol Kembali memanggil `window.goBack()`. Jika game tidak menangani aksi tersebut, Android menutup layar permainan.
+[MainActivity.java](app/src/main/java/id/gabink/kiraworld/MainActivity.java) membuka `https://kira.invalid/index.html`. WebView mencegat permintaan ke alamat internal ini dan membaca berkas langsung dari APK. [Manifest](app/src/main/AndroidManifest.xml) meminta izin internet untuk memeriksa dan mengunduh APK serta REQUEST_INSTALL_PACKAGES untuk membuka pemasang Android. Tombol Kembali memanggil `window.goBack()`. Jika game tidak menangani aksi tersebut, Android menutup layar permainan.
 
 **Saat menambah aset**, simpan langsung di [app/src/main/assets](app/src/main/assets/) dengan nama dasar berupa huruf kecil a–z dan ekstensi `html`, `css`, `js`, `png`, atau `svg`. Misalnya, `taman.png` bisa dimuat, sedangkan `taman-2.png` menghasilkan 404 di WebView. Pratinjau Chromium dari berkas lokal tidak menjalankan filter ini.
 
@@ -28,12 +28,14 @@ Dokumen ini mengacu pada pengembangan lokal v0.6.0 di `/FD/kira-world`. Lihat [R
 | [items.js](app/src/main/assets/items.js) | Ilustrasi barang dan makanan |
 | `nusantara.js` | Data dan kostum 12 karakter tambahan |
 | `homes.js` | Rute geser per rumah |
-| `playthings.js` | Perlengkapan mandi, mainan dan efeknya |
 | [camera.js](app/src/main/assets/camera.js) | Pergeseran dan pembesaran latar, konversi koordinat |
 | [motion.js](app/src/main/assets/motion.js) | Gerak karakter dan barang |
-| `welcome.js` | Splash, peta kampung, pemilihan rumah dan versi |
-| `playground.js` | Tantangan, aktivitas ruangan dan antar barang |
 | `audio.js` | Musik Web Audio, efek dan siaran TV |
+| `playground.js` | Tantangan, aktivitas ruangan dan antar barang |
+| `welcome.js` | Splash, ikon tujuan, kartu ruangan dan versi |
+| `playthings.js` | Perlengkapan mandi, mainan dan efeknya |
+| [interiors.js](app/src/main/assets/interiors.js) | Bingkai dan lantai bersama, lokasi 14 pintu atau laci, animasi dan letak rak |
+| [chat.js](app/src/main/assets/chat.js) | Balon percakapan, giliran bicara, petunjuk per lokasi dan reaksi |
 | [game.js](app/src/main/assets/game.js) | Progres, lokasi, interaksi, aksi saat barang dilepas, dan tampilan permainan |
 
 [game.css](app/src/main/assets/game.css) mengatur tata letak dan gaya antarmuka. Dunia permainan memakai koordinat persentase pada latar 2:1. Tombol antarmuka mengikuti koordinat layar. Saat mengubah posisi objek, uji juga setelah kamera digeser dan diperbesar.
@@ -55,6 +57,13 @@ Dokumen ini mengacu pada pengembangan lokal v0.6.0 di `/FD/kira-world`. Lihat [R
 | 10 | Kamar mandi | `mandi.png` | Bak, pancuran, wastafel dan delapan benda di lemari |
 
 **Saat menambah lokasi**, pertahankan ID lama karena progres menyimpan nomor lokasi. Tambahkan entri sejajar di `rooms`, `backgrounds`, dan `spots` dalam `game.js`. Perbarui rute di `homes.js` serta titik tujuan di `welcome.js`. Semua lokasi memakai latar PNG berasio 2:1. Uji perpindahan dari lokasi terakhir kembali ke lokasi pertama.
+
+## Ruang, penyimpanan dan percakapan
+
+- `sceneContent` menggambar bingkai dan lantai pada ruang aktif serta tetangganya. Ketika membawa barang, kamera berhenti 430 ms di batas ruang agar pelepasan lebih mudah.
+- Daftar `storage` memuat 14 bagian yang dapat dibuka, termasuk tiga laci dapur. Untuk menambah laci, gunakan ID unik dan koordinat persen pada gambar asli. Pintu dan laci bergerak sebelum isi dapat disentuh. Pada perangkat yang meminta pengurangan gerak, isi langsung tampil.
+- `upgrade()` menambah rak yang belum ada di simpanan lama. Slot kosong tetap kosong sampai pengguna memilih isi ulang. ID ruangan lama dan kunci progres dipertahankan.
+- Dialog tidak menyerap sentuhan. Sentuhan berikutnya menghentikan percakapan. Karakter yang tidur tidak ikut berbicara. Uji dengan mengetuk karakter, mempertemukan dua teman, dan mengganti saluran TV.
 
 ## Kompatibilitas progres
 
@@ -82,28 +91,36 @@ node tests/levels.cjs
 node tests/scroll.cjs
 node tests/art.cjs
 node tests/bath.cjs
+node tests/interiors.cjs
 gradle --no-daemon :app:assembleDebug :app:lintDebug
 ```
 
+- [interiors.cjs](tests/interiors.cjs) memeriksa kartu tujuan, sapaan, reaksi TV, urutan membuka 14 tempat, penyimpanan laci dan tinggi lantai.
 - [play.cjs](tests/play.cjs) menguji interaksi sentuh, transaksi, resep, penataan studio, dan pemulihan progres.
 - [screen.cjs](tests/screen.cjs) memeriksa proporsi latar, batas layar, gerak karakter, dan operan bola.
 - `village.cjs` menguji migrasi versi 2, pembatalan, drag melalui peta, perpindahan rumah, dan pilihan teman.
 - `art.cjs` memeriksa pembuka, logo, rasio lima latar baru dan kontrol yang sesuai dengan ilustrasi.
+- `welcome.cjs` menguji progres unduhan, kegagalan jaringan, penundaan tawaran selama bermain dan persetujuan pemasangan melalui simulasi Android.
 - Untuk verifikasi di perangkat, buka APK tanpa jaringan, pindah lokasi sambil membawa barang, tutup dan buka kembali game, lalu periksa posisi barang dan fungsi tombol Kembali.
 
 ## Pembaruan aplikasi
 
-Layanan `kira-updates.service` menggunakan `tools/updates.py` dan pembaca GitHub lokal `/FD/kira-tools/access.py`. Endpoint LAN `http://192.168.1.26:8105/kira/version` hanya mengirim angka versi. Cache sukses 5 menit, gagal 30 detik. Hanya rilis stabil bertag vX.Y.Z dengan aset Kira-World-X.Y.Z-release.apk yang masuk daftar. Artefak Actions tidak dianggap rilis.
+Sejak versi lokal 0.6.1, [Updates.java](app/src/main/java/id/gabink/kiraworld/Updates.java) memeriksa endpoint HTTPS `api.github.com/repos/gabink19/kira-world/releases/latest` tanpa token saat peta awal dibuka. Rilis dan aset harus dapat diakses publik. Aplikasi tidak memerlukan layanan LAN. Skrip lama di tools hanya untuk versi sebelumnya.
 
-Android membandingkan angka tiap komponen dengan versi terpasang. URL unduhan dibentuk dari alamat GitHub tetap dan tag tervalidasi. Browser menangani login. Aplikasi tidak memasang APK otomatis. Versi uji memiliki ID paket terpisah. Perbarui versi di welcome.js bersama app/build.gradle.
+- Gunakan tag stabil `vX.Y.Z` dan aset `Kira-World-X.Y.Z-release.apk`. Aplikasi membatasi ukuran 128 MiB, memeriksa ukuran dan digest SHA-256 GitHub, ID paket, versionName, versionCode dan sertifikat penandatangan.
+- Unduhan berjalan di thread terpisah selama aktivitas aktif. Progres muncul pada tombol peta. File lengkap dipindah ke cache privat secara atomik. Koneksi gagal dapat memakai APK valid yang sudah tersimpan. Android bisa membersihkan cache.
+- Pilihan Pasang sekarang membuka pengaturan izin jika diperlukan. AndroidX FileProvider memberikan akses baca sementara ke APK untuk pemasang Android. Jika pengguna menolak, permainan tetap tersedia. Perbarui versi di welcome.js bersama app/build.gradle.
+- Untuk tes perangkat, pasang rilis dengan updater, terbitkan versi lebih tinggi memakai kunci yang sama, lalu uji Nanti, mode pesawat setelah unduhan, izin ditolak, izin disetujui dan progres tersimpan. Pengujian Chromium memakai simulasi antarmuka Android dan tidak memasang APK.
 
 ## Rilis Android
+
+Setiap permintaan perubahan dari Bang Gabink mencakup commit dan push ke `main` setelah pengujian dan pembaruan dokumentasi, kecuali ada instruksi khusus. Pantau Actions dan verifikasi APK rilis sesuai [aturan proyek](AGENTS.md).
 
 Workflow **Kira World APK** menjalankan tes, lint, build debug, dan penandatanganan APK pada setiap push serta Run workflow. Push ke `main`, `master`, atau tag versi `vX.Y.Z` menghasilkan rilis stabil. Cabang lain dan tag nonversi menghasilkan prarilis. Run manual mengikuti ref yang dipilih.
 
 Versi di `app/build.gradle` adalah batas bawah. Runner menaikkan patch jika versi tersebut sudah terbit, menaikkan versionCode, dan menyelaraskan versi di `welcome.js`. Perubahan ini hanya terjadi di runner. Tidak ada commit versi otomatis. Gunakan Run workflow untuk rilis baru dari commit yang sama. Re-run pada run yang sama melanjutkan draft atau mempertahankan rilis yang sudah terbit.
 
-APK bernama `Kira-World-X.Y.Z-release.apk` tersedia di [GitHub Releases](https://github.com/gabink19/kira-world/releases) setelah pemeriksaan selesai. Artefak Actions tetap tersedia. Layanan update mini server mengabaikan draft dan prarilis.
+APK bernama `Kira-World-X.Y.Z-release.apk` tersedia di [GitHub Releases](https://github.com/gabink19/kira-world/releases) setelah pemeriksaan selesai. Artefak Actions tetap tersedia. Game hanya menawarkan rilis stabil dari repositori publik.
 
 Untuk pembaruan, gunakan keystore rilis sebelumnya agar APK bisa dipasang di atas versi lama. Jika belum pernah membuat kunci rilis, buat `release.jks` melalui [Keystore Generator Mini Server](http://192.168.1.26/keystore), simpan cadangan aman, lalu siapkan empat GitHub Actions Secrets berikut.
 

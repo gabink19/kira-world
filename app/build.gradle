@@ -7,8 +7,8 @@ android {
         applicationId 'id.gabink.kiraworld'
         minSdk 26
         targetSdk 35
-        versionCode 8
-        versionName "0.6.0"
+        versionCode 9
+        versionName "0.6.1"
     }
     signingConfigs {
         release {
@@ -25,4 +25,8 @@ android {
             if (System.getenv("SIGNING_STORE_FILE")) signingConfig signingConfigs.release
         }
     }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.13.1'
 }

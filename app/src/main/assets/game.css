@@ -309,3 +309,89 @@ p{line-height:1.4;margin:.8em auto}
 #toast{background:#fff5a9;color:#64331e}
 #stage:not(.night) #scene,#stage:not(.night) #neighbor{filter:saturate(1.12) brightness(1.025)}
 #tray.people .groups [aria-pressed=true]{background:#68edd5}
+
+/* One wooden deck, with the illustrated rugs visible through the floor finish. */
+.interior{position:absolute;inset:0;pointer-events:none;--timber:#ce8043;--trim:#ffce80;--line:#884423;--board:#efaa63;--stripe:#a4582a66;--edge:#ffe3b2}
+.interior.joglo{--timber:#944415;--line:#542309;--trim:#efaa47;--board:#cd7136;--edge:#c47733}
+.interior.pohon{--timber:#a64e20;--line:#632c1c;--trim:#e7994d;--board:#d87936;--edge:#4c8851}
+.boards{position:absolute;inset:76% 0 0;background:
+ linear-gradient(#79351533,transparent 20%),
+ repeating-linear-gradient(to bottom,var(--stripe) 0 .12em,#fff1b638 .12em .21em,transparent .21em 16.6667%),
+ repeating-linear-gradient(2deg,transparent 0 .26em,#ffdf9933 .28em,transparent .35em .54em),
+ linear-gradient(var(--board),var(--board));box-shadow:inset 0 .14em #904a2655}
+.boards:before,.boards:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 16.4%,var(--stripe) 16.4% 16.55%,transparent 16.55% 33.333%);mask:repeating-linear-gradient(#000 0 16.66%,transparent 16.66% 33.333%)}
+.boards:after{transform:rotate(180deg);background-position:12% 0;background-size:100% 100%}
+.room0 .boards{mask:radial-gradient(ellipse 33% 65% at 49.5% 31%,transparent 83%,black 100%)}
+.room2 .boards{mask:radial-gradient(ellipse 16% 32% at 46% 0%,transparent 78%,black 100%)}
+.room6 .boards{mask:radial-gradient(ellipse 32% 60% at 50% 6%,transparent 84%,black 100%)}
+.room8 .boards{mask:radial-gradient(ellipse 32% 27% at 50% 0%,transparent 84%,black 100%)}
+.room10 .boards{mask:radial-gradient(ellipse 17% 24% at 48% 0%,transparent 76%,black 100%)}
+.interior:before{content:'';position:absolute;inset:0 0 24%;background:linear-gradient(90deg,var(--edge),transparent 5% 95%,var(--edge)),linear-gradient(var(--edge),transparent 13%)}
+.beam{position:absolute;inset:0 0 auto;height:2.5%;background:linear-gradient(var(--timber) 50%,var(--trim) 55% 76%,var(--line) 82%);box-shadow:0 .16em .22em #53281244}
+.pillar{position:absolute;left:0;top:0;width:1.25%;height:76%;background:linear-gradient(90deg,var(--trim),var(--timber) 73%,var(--line) 95%)}
+.pillar.end{left:auto;right:0;transform:scaleX(-1)}
+.pillar:before,.pillar:after{content:'';position:absolute;left:0;width:136%;height:5%;background:linear-gradient(var(--line) 7%,var(--trim) 11% 28%,var(--timber) 38% 86%,var(--line) 91%);border-radius:0 .17em .17em 0}
+.pillar:before{top:1%}.pillar:after{bottom:0}
+#world:after,#neighbor:after{box-shadow:none}
+.opening{position:absolute;pointer-events:none;z-index:2;perspective:35em;background:#6b402d;box-shadow:inset 0 0 .6em #2c170f;border-radius:.3em}
+.opening.cold{background:#74acc1}
+.leaf{position:absolute;transform-origin:left;animation:openLeft .42s ease-in-out both;box-shadow:0 .1em .3em #421c1566;border-radius:.16em}
+.leaf.right{transform-origin:right;animation-name:openRight}
+.cold .leaf+.leaf{animation-delay:.05s}
+.leaf.pull{animation-name:pullOut}
+.opened .leaf{animation-duration:0s;animation-delay:0s}
+@keyframes openLeft{to{transform:rotateY(-110deg)}}
+@keyframes openRight{to{transform:rotateY(110deg)}}
+@keyframes pullOut{to{transform:translateY(84%) scale(1.09)}}
+#cabinet.fitted{left:var(--rack-left);top:var(--rack-top);right:auto;transform-origin:center;animation:none}
+#cabinet.fitted.revealing{animation:revealItems .19s .36s ease-out both}
+@keyframes revealItems{from{visibility:hidden;opacity:0;scale:.74}to{visibility:visible;opacity:1;scale:1}}
+#cabinet.smallRack{height:32%;width:min(21%,42vh)}
+#cabinet.smallRack .shelves{grid-template-rows:repeat(2,1fr)}
+#cabinet.fitted .rail{left:auto;right:102%}
+#cabinet.fitted.railRight .rail{right:auto;left:102%}
+
+/* Painted wayfinding signs and character speech. */
+.island .place0{--paint:#ffafa0}.island .place1{--paint:#ffda65}.island .place2{--paint:#a0e97e}
+.island .place3{--paint:#ffc282}.island .place4{--paint:#d5b6ff}.island .place5{--paint:#89e7ef}
+.island .landmark span,.island .resume,.island header button,.areaBack{
+ display:flex;align-items:center;gap:.5em;padding:.32em .88em .36em .39em;
+ background:linear-gradient(#fffdf0 8%,#fff6d9 60%,var(--paint,#ffcb74));
+ border:.14em solid #643725;box-shadow:inset 0 .12em white,inset 0 -.2em #7a350f20,0 .16em #693923,0 .32em .35em #603a2544;
+ font-weight:900;color:#502821;transition:scale .16s}
+.mapBadge{flex:none;display:block;width:2.04em;height:2.04em;padding:.21em;background:var(--paint,#fff0aa);border:.12em solid #753a28;border-radius:50%;box-shadow:inset 0 .15em #ffffff96}
+.landmark span>svg,.island .resume>svg{height:1.15em;width:1.15em;margin-left:-.34em;margin-right:-.44em}
+.island .landmark.current span{outline:.18em solid white;background:linear-gradient(white,#b1ffcb)}
+.current .mapBadge:after{content:'';position:absolute;left:1.7em;top:-.05em;width:.6em;height:.6em;border-radius:100%;background:#35cf80;border:.12em solid #235843;box-shadow:0 0 0 .1em white}
+.landmark span{position:relative}
+.island .landmark:active span,.island .landmark.target span{scale:1.08;background:#ffed8a}
+.island .resume{color:white;background:linear-gradient(#21c3a0,#097768);border-color:#fffdf1;bottom:1.9%;padding:.28em 1.3em .32em .36em;text-shadow:0 .11em #185f49}
+.resume .mapBadge{width:2.4em;height:2.4em;padding:0;overflow:hidden}
+.island header button[data-cmd=check]{padding:.5em 1em .6em .56em;--paint:#83e5f6}
+.island header button[data-cmd=check]:before{content:'↻';display:grid;place-items:center;width:1.45em;height:1.45em;background:#007f88;color:white;font-size:1.23em;border-radius:50%;line-height:1}
+.island header #close,.island .areaBack{background:#ff997d;padding:.58em}
+#destinations section{background:linear-gradient(#fffce5,#ffe2ac);box-shadow:0 .33em #744324,0 .8em 1em #3b211f55,inset 0 .22em white}
+#destinations .tile{padding:.38em .38em .65em;box-shadow:0 .21em #af663f;background:#fffaf1}
+#destinations .tile.selected{background:#baffde}
+#destinations .tile img{border:.11em solid #713e2e}
+#destinations .mapBadge{position:absolute;top:-.5em;right:-.42em;background:#ffdd65}
+#destinations .tile.target{background:#90eeac;outline:.23em solid white}
+.island .resume:active,.island header button:active,.island .areaBack:active{scale:.95}
+#speech{position:absolute;transform:translate(-50%,-100%);z-index:166;width:max-content;max-width:min(17em,40vw);padding:.48em .83em .6em;border-radius:1em;background:#fffef6;border:.15em solid #613923;box-shadow:0 .18em #663e2944;pointer-events:none;text-align:center;line-height:1.24;font-size:.94em;animation:talk .2s ease-out}
+#speech strong{display:block;color:#a34337;margin-bottom:.1em}
+#speech:after{content:'';position:absolute;left:var(--tip);bottom:-.47em;width:.72em;height:.72em;background:#fffef6;border:solid #613923;border-width:0 .15em .15em 0;transform:translateX(-50%) rotate(45deg)}
+@keyframes talk{from{scale:.9;opacity:0}}
+#destinations .mapBadge svg{width:100%;height:100%}
+#destinations .mapBadge{top:.75em;right:.75em;box-shadow:0 .12em #65361f55,inset 0 .13em #fff6b6}
+#cabinet.fitted{box-shadow:inset 0 0 0 .18em #ffebb248,0 .24em #663b27,0 .4em .7em #421c153d}
+#cabinet.fitted.fridge{box-shadow:inset 0 0 0 .24em #92dcc2,0 .24em #427360,0 .4em .7em #421c153d}
+#cabinet.fitted.smallRack{border-color:#7c472d;background:linear-gradient(90deg,#885136,#aa653c 9% 91%,#885136)}
+#cabinet.fitted.smallRack .shelves{border-radius:.42em;overflow:hidden}
+#cabinet.fitted.smallRack .shelves button{background:#ffdfab}
+#cabinet.fitted.smallRack .shelves button:active{background:#fff6be}
+#cabinet.fitted:is(.basinBox,.bathbox){background:#33b89c;border-color:#216957}
+#cabinet.fitted:is(.basinBox,.bathbox) .shelves button{background:#c9fff0;border-color:#78d6c3}
+#cabinet.fitted:is(.topDrawer,.midDrawer,.lowDrawer,.sinkBox,.stoveBox,.sideBox,.snackBox){background:#a3bb6b;border-color:#627441}
+.interior.kira:before{background:linear-gradient(90deg,#ffe6b9 0%,transparent 3.5% 96.5%,#ffe6b9 100%),linear-gradient(#ffe6b9,transparent 11%)}
+.boards:after{background:repeating-linear-gradient(90deg,transparent 0 6%,var(--stripe) 6% 6.16%,transparent 6.16% 33.333%)}
+.room10 .boards:before{box-shadow:inset 0 .15em #aa5b2744}

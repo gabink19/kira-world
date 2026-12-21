@@ -20,7 +20,8 @@ async function run(){
   }
   const drag=async(s,x,y,edge=0)=>{
    const start=(await state()).room;
-   const waitEdge=()=>page.waitForFunction(({start,edge})=>state.room!==start&&(edge>50?camera.x>=-35:camera.x<=35),{start,edge});
+   const waitEdge=()=>page.waitForFunction(({start,edge})=>state.room!==start&&(edge>50?camera.x>=0:camera.x<=camera.limitX),{start,edge});
+   if(s.includes('stock:'))await page.locator(s).last().hover();
    const box=await page.locator(s).last().boundingBox();
    assert(box,s);
    if(s==='#sea')box.width*=.25;

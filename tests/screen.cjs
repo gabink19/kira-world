@@ -14,6 +14,7 @@ async function run(){
   const state=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('kira-world-1')));
   const capture=async name=>{if(process.env.KIRA_CAPTURE)await page.screenshot({path:'/tmp/full-'+name+'.png'})};
   async function dragFrom(s,toX,toY){
+   await page.locator(s).first().hover();
    const box=await page.locator(s).first().boundingBox();
    await page.mouse.move(box.x+box.width/2,box.y+box.height/2);
    await page.mouse.down();await page.mouse.move(toX,toY,{steps:3});await page.mouse.up();

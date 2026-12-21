@@ -2,6 +2,7 @@ const {chromium}=require('playwright-core');
 const assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url');
 const {resolve}=require('node:path');
+const enter=require('./enter.cjs');
 async function run(){
  const browser=await chromium.launch({executablePath:process.env.KIRA_BROWSER||undefined,args:process.env.KIRA_BROWSER?['--disable-dev-shm-usage','--disable-gpu']:[]});
  try{
@@ -33,7 +34,7 @@ async function run(){
    }).map(b=>b.id||b.textContent));
    assert.deepEqual(overflow,[]);
   }
-  await page.goto(pathToFileURL(resolve('app/src/main/assets/index.html')).href);
+  await page.goto(pathToFileURL(resolve('app/src/main/assets/index.html')).href);await enter(page);
   for(const [w,h] of [[800,400],[800,450],[844,390],[800,360],[840,360],[800,600]]){
    await page.setViewportSize({width:w,height:h});await page.waitForTimeout(200);
    await cover(w,h);await capture(w+'x'+h);

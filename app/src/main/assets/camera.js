@@ -21,7 +21,7 @@ const camera={
   const next=el('neighbor');
   world.style.transform='translate3d('+(extra-this.x)+'px,'+(-this.y)+'px,0)';
   if(!extra){next.style.visibility='hidden';this.nextRoom=-1;return}
-  const direction=extra<0?1:-1,n=circle(state.room+direction);
+  const direction=extra<0?1:-1,n=adjacent(direction);
   if(n!==this.nextRoom){
    this.nextRoom=n;
    next.style.backgroundImage='url('+backdrop(n)+')';

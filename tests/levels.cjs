@@ -1,0 +1,40 @@
+// Check the full level generator and completion rules without rendering 5,000 boards.
+const vm=require('node:vm');
+const assert=require('node:assert/strict');
+const {readFileSync}=require('node:fs');
+const sandbox={icons:{},p:()=>'',dot:()=>'',smile:()=>'',gold:'',ink:'',state:{actors:Array(18).fill({}),coins:0,wins:{}},
+ sound(){},tone(){},assert};
+vm.runInNewContext(readFileSync('app/src/main/assets/playground.js','utf8')+`
+drawRound=playNotes=()=>{};
+won=q=>{gameRound=null};
+for(let room=0;room<10;room++){
+ state.room=room;
+ for(let mode=0;mode<5;mode++){
+  const signatures=new Set();
+  for(let level=0;level<100;level++){
+   state.wins[room]=[];
+   state.wins[room][mode]=level;
+   startRound(mode);
+   const q=gameRound;
+   assert.equal(new Set(q.order).size,8);
+   signatures.add(JSON.stringify(q.cards||q.notes||q.parts||q.order.slice(0,q.size)));
+   for(let turn=0;gameRound&&turn<15;turn++){
+    if(mode===0){
+     const i=q.cards.findIndex((k,j)=>!q.matched.includes(j));
+     const j=q.cards.indexOf(q.cards[i],i+1);
+     assert(j>i);playAction('cell'+i);playAction('cell'+j);
+    }else if(mode===3){
+     const i=q.parts.findIndex((k,j)=>k!==j);
+     assert(i>=0);playAction('cell'+i);playAction('cell'+q.parts.indexOf(i));
+    }else{
+     const i=mode===1?q.notes[q.progress]:q.choices.indexOf(q.order[q.progress]);
+     assert(i>=0&&i<8);playAction('cell'+i);
+    }
+   }
+   assert.equal(gameRound,null);
+  }
+  assert.equal(signatures.size,100,'room '+room+' mode '+mode);
+ }
+}
+`,sandbox);
+console.log('OK 5,000 solvable levels, 100 distinct layouts or sequences per mode and room');

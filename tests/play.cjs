@@ -2,6 +2,7 @@ const { chromium } = require('playwright-core');
 const assert = require('node:assert/strict');
 const {pathToFileURL}=require('node:url');
 const {resolve}=require('node:path');
+const enter=require('./enter.cjs');
 async function run(){
  const browser=await chromium.launch({executablePath:process.env.KIRA_BROWSER||undefined,
   args:process.env.KIRA_BROWSER?['--disable-dev-shm-usage','--disable-gpu']:[]});
@@ -35,7 +36,7 @@ async function run(){
    await page.mouse.up();
   };
   const capture=async name=>{if(process.env.KIRA_CAPTURE)await page.screenshot({path:'/tmp/'+name+'.png'})};
-  await page.goto(pathToFileURL(resolve('app/src/main/assets/index.html')).href);
+  await page.goto(pathToFileURL(resolve('app/src/main/assets/index.html')).href);await enter(page);
   assert.equal(await page.locator('.actor').count(),2);
   await tap('#music');await cmd('note:3');await tap('#hide');
   await tap('#tv');assert((await state()).tv);
@@ -74,7 +75,7 @@ async function run(){
   assert.equal((await actor(2)).dress,3);assert.equal((await state()).stock.closet[3],'dress5');
   await tap('#shut');await tap('#mirror');await cmd('edit:1');await cmd('done');
   await drag(person(2),21,55);assert.equal((await actor(2)).pose,'sleep');
-  await tap('#time');await page.reload();
+  await tap('#time');await page.reload();await enter(page);
   assert.equal((await state()).night,true);assert.equal((await actor(2)).hair,3);
   await tap('#time');await tap('#people');await tap(pick('friend:0'));
   assert.equal((await actor(0)).room,2);
@@ -119,7 +120,7 @@ async function run(){
   await tap('#people');await drag(pick('friend:1'),81,65);
   assert.equal((await actor(1)).pose,'sleep');
   await capture('studio');
-  await page.reload();assert.equal((await state()).items.filter(o=>o.room===5).length,5);
+  await page.reload();await enter(page);assert.equal((await state()).items.filter(o=>o.room===5).length,5);
   await tap('#next');assert.equal((await state()).room,0);
   console.log('OK studio, seat, sleep, colors and save');
   console.log('OK fishing, trading, shells, swipe');
@@ -131,8 +132,8 @@ async function run(){
    s.actors=s.actors.slice(0,4);s.actors[0].hold='kite';s.bag=['tea'];s.items=s.items.slice(0,1);s.next=4;
    delete s.version;localStorage.setItem('kira-world-1',JSON.stringify(s));
   });
-  await page.reload();assert.equal((await actor(0)).right,'kite');assert.deepEqual((await state()).bag,['tea']);
-  assert.equal((await state()).actors.length,6);
+  await page.reload();await enter(page);assert.equal((await actor(0)).right,'kite');assert.deepEqual((await state()).bag,['tea']);
+  assert.equal((await state()).actors.length,18);
   assert.deepEqual(errors,[]);
   console.log('OK reset, v0.1 migration, no JS errors');
  }finally{await browser.close()}

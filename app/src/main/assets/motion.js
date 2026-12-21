@@ -37,13 +37,13 @@ function passBall(src){
  const b=closestFriend(a,f=>f.pose!=='sleep'&&(!f.left||!f.right));
  if(!b)return false;
  const side=b.left?'right':b.right?'left':a.x<b.x?'left':'right';
- const start=a.x+(src.side==='left'?-5:5),end=b.x+(side==='left'?-5:5);
+ const start=a.x+(src.side==='left'?-3.6:3.6),end=b.x+(side==='left'?-3.6:3.6);
  take(src);b[side]='ball';state.active=b.id;
  render();
  const target=actorNode(b).querySelector('.gear.'+side);
  target.style.visibility='hidden';
  const ball=document.createElement('div');ball.className='toss';ball.innerHTML=picture('ball');world.append(ball);
- const frames=manyFrames(start,a.y-11,end,b.y-11,33);
+ const frames=manyFrames(start,a.y-8,end,b.y-8,33);
  const motion=ball.animate(frames,{duration:560,easing:'linear'});
  motion.onfinish=()=>{ball.remove();target.style.visibility='';target.classList.add('land');tone([588])};
  return true;
@@ -65,7 +65,7 @@ function restAt(k,x,y){
  if(k==='view'){pos.y=clamp(y+size,43,69);return pos}
  if(furnitureWidth[k]){pos.y=clamp(y+size*.52,72,98);return pos}
  if(!furnishings.includes(k)&&k!=='cat'){
-  const surface=surfaces[state.room].find(([left,right,base])=>x>=left&&x<=right&&y+size<=base+6);
+  const surface=(surfaces[state.room]||[]).find(([left,right,base])=>x>=left&&x<=right&&y+size<=base+6);
   if(surface)pos.y=surface[2];
  }
  if(pos.y>78)pos.x=clamp(pos.x,18,82);

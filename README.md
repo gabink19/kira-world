@@ -1,6 +1,22 @@
 # Kira World
 
-Game rumah boneka offline bertema Indonesia untuk Android 8.0 ke atas dengan Android System WebView yang mutakhir. Versi 0.3.0 menghadirkan enam teman, kucing Oyen, tiga ruangan rumah, pasar pagi, pantai, dan Studio Kira. Tidak ada pembayaran uang sungguhan.
+Game rumah boneka offline bertema Indonesia untuk Android 8.0 ke atas dengan Android System WebView yang mutakhir. Versi 0.5.0 menghadirkan 18 teman, Oyen, dan 10 lokasi. Tidak ada pembayaran uang sungguhan.
+
+## Mulai bermain
+
+Pembuka Meidiyan Creative bisa diketuk untuk dilewati. Pilih gedung atau nama ruangan di peta. Lanjut membuka ruangan terakhir. Tombol Kembali dari dalam ruangan membuka peta awal setelah panel ditutup.
+
+- Ketuk bintang untuk bermain Cari pasangan, Ikuti nada, Pesanan teman, Susun gambar, atau Cari benda. Tiap mode punya 100 level per lokasi. Koin diperoleh saat menuntaskan level baru. Gunakan Antar barang untuk menyeret barang ke teman yang meminta.
+- Setiap lokasi memiliki satu aksi khas. Di kebun, rawat tanaman sampai menghasilkan semangka. Di teras, tangkap lima kunang-kunang. Ketuk Cuaca untuk hujan, bunga, bintang, atau cerah.
+- Ketuk TV ruang keluarga untuk berpindah di antara lima acara lalu mematikan TV. Ikon radio membuka enam pilihan musik dan kontrol efek suara. Pilih Ikuti lokasi untuk memilih musik otomatis sesuai latar dan waktu.
+- Android memeriksa rilis saat membuka peta awal. Ketuk Periksa update untuk memeriksa lagi. Pemeriksaan butuh koneksi LAN ke mini server. Jika tersedia versi baru, pilih Nanti atau buka halaman rilis GitHub di browser. Akun GitHub harus memiliki akses repo privat. APK Uji terpisah dari rilis utama dan tidak dapat ditimpa APK rilis.
+
+## Keliling Kampung Kira
+
+- Ketuk peta atau nama lokasi untuk melihat empat kelompok tujuan. Rumah Joglo menghubungkan Pendopo dan Panggung wayang. Rumah Pohon menghubungkan Teras kunang-kunang dan Kebun atas. Enam lokasi lama tetap terhubung melalui rute semula.
+- Seret teman atau barang ke ikon peta di kiri atas. Tanpa mengangkat jari, pilih gambar ruangan lalu lepaskan. Lepas di luar gambar untuk membatalkan. Barang yang dipegang ikut pindah bersama pemiliknya.
+- Ketuk ikon teman lalu pilih Sahabat, Jagoan, Wayang, Hantu ramah atau Cerita rakyat. Seret wajah ke tempat bermain atau ketuk untuk memanggilnya.
+- Ketuk gunungan di panggung untuk memulai pentas, mainkan kendang di pendopo, ketuk kunang-kunang di teras, atau petik pisang di kebun.
 
 ## Layar dan kamera
 
@@ -32,7 +48,7 @@ Permainan mengisi layar mendatar. Kamera mempertahankan proporsi ruangan. Sebagi
 
 ## Uji dan build
 
-Buka `app/src/main/assets/index.html` di Chromium untuk pratinjau. Konten yang sama dimuat oleh WebView dari aset APK. Aplikasi tidak meminta izin internet.
+Buka `app/src/main/assets/index.html` di Chromium untuk pratinjau. Konten yang sama dimuat oleh WebView dari aset APK. Permainan tetap berjalan offline. Izin internet digunakan untuk pemeriksaan versi.
 
 Jalankan dari direktori proyek dengan Node.js 20, JDK 17, Android SDK 35, dan Gradle 8.9.
 
@@ -41,6 +57,9 @@ npm install --no-save playwright@1.56.1
 npx playwright install chromium
 node tests/play.cjs
 node tests/screen.cjs
+node tests/village.cjs
+node tests/welcome.cjs
+node tests/levels.cjs
 gradle --no-daemon :app:assembleDebug :app:lintDebug
 ```
 

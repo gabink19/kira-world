@@ -1,8 +1,9 @@
 'use strict';
 const el=id=>document.getElementById(id);
-const rooms=['Ruang keluarga','Dapur','Kamar tidur','Pasar pagi','Pantai','Studio Kira'];
+const rooms=['Ruang keluarga','Dapur','Kamar tidur','Pasar pagi','Pantai','Studio Kira','Pendopo','Panggung wayang','Teras kunang-kunang','Kebun atas'];
 const backgrounds=['ruang','dapur','kamar','pasar','pantai','studio'];
-const backdrop=n=>backgrounds[n]+(n===5?'.svg':'.png');
+const homes=[6,7,8,9].map(home);
+const backdrop=n=>n>=6?homes[n-6]:backgrounds[n]+(n===5?'.svg':'.png');
 // Coordinates are percentages of the original 2:1 scenes.
 const spots=[
  [['tv','Televisi',9,38,13,18],['sofa','Sofa',31,45,38,27],['music','Gitar',69,38,7,33],['shelf','Rak mainan',77,12,21,58],['story','Wayang',2,8,25,29]],
@@ -10,7 +11,11 @@ const spots=[
  [['bed','Tempat tidur',9,42,29,34],['light','Lampu',1,33,8,19],['mirror','Cermin',57,24,16,27],['closet','Lemari',76,10,23,61]],
  [['sell','Kasir',89,42,8,17],['fruit','Buah segar',2,24,30,45],['cloth','Batik',34,24,30,45],['snacks','Jajanan',67,24,22,45]],
  [['tree','Kelapa',6,12,12,14],['bench','Saung',5,37,22,30],['sea','Laut',26,35,50,31],['deck','Kursi pantai',79,49,17,22]],
- [['light','Lampu kiri',12,9,11,20],['light','Lampu kanan',77,9,11,20]]
+ [['light','Lampu kiri',12,9,11,20],['lightRight','Lampu kanan',77,9,11,20]],
+ [['music','Kendang',16,45,18,24],['light','Lentera',22,20,8,17]],
+ [['story','Dongeng',12,22,13,32],['music','Kendang',78,44,10,26]],
+ [['flies','Kunang-kunang',22,34,56,14],['light','Lentera',22,20,8,17]],
+ [['tree','Petik kelapa',12,37,13,30],['harvest','Petik pisang',74,26,16,25]]
 ];
 const saveKey='kira-world-1';
 function initial(){
@@ -23,7 +28,7 @@ try{const raw=localStorage.getItem(saveKey);if(raw)state=JSON.parse(raw)}catch{}
 const current=()=>state.actors[state.active];
 const here=a=>a.room===state.room;
 const stage=el('stage'),tools=el('tools'),scene=el('scene'),objects=el('objects'),shade=el('shade'),panel=el('panel');
-let decorPage=0;
+let decorPage=0,group=0;
 let player,timeout,drag,tray='',rack='',edgeTimer,castTimer;
 const world=el('world'),cursor=el('cursor');
 const clamp=(n,lo,hi)=>Math.min(hi,Math.max(lo,n));
@@ -32,7 +37,16 @@ const itemBy=id=>state.items.find(o=>o.id===Number(id));
 const atActor=id=>state.actors[Number(id)];
 const inMarket=k=>rackRoom[k]===3;
 function upgrade(){
- if(state.version===2)return;
+ if(!state.version||state.version<2)upgradeLegacy();
+ if(state.version===2){
+  addGuests();
+  for(const [room,k,x,y] of [[6,'seat',80,80],[7,'book',50,96],[8,'lamp',79,77],[9,'banana',21,78]]){
+   put(k,{x,y},room);
+  }
+  state.version=3;
+ }
+}
+function upgradeLegacy(){
  for(const a of state.actors){
   a.left=null;a.right=a.hold||null;a.hat=null;delete a.hold;
  }
@@ -50,19 +64,6 @@ function save(){try{localStorage.setItem(saveKey,JSON.stringify(state))}catch{sa
 function say(message){
  clearTimeout(timeout);el('toast').textContent=message;
  timeout=setTimeout(()=>el('toast').textContent='',2100);
-}
-function tone(notes=[523,659]){
- if(!state.sound||!window.AudioContext)return;
- try{
-  player=player||new AudioContext();
-  if(player.state==='suspended')player.resume();
-  notes.forEach((freq,i)=>{
-   const osc=player.createOscillator(),gain=player.createGain(),t=player.currentTime+.14*i;
-   osc.frequency.value=freq;osc.type='sine';osc.connect(gain);gain.connect(player.destination);
-   gain.gain.setValueAtTime(.001,t);gain.gain.linearRampToValueAtTime(.11,t+.016);
-   gain.gain.exponentialRampToValueAtTime(.001,t+.32);osc.start(t);osc.stop(t+.33);
-  });
- }catch{}
 }
 const place=(x,y)=>'left:'+x+'%;top:'+y+'%;';
 function burst(x,y,k='heart'){
@@ -93,15 +94,15 @@ function render(){
  scene.innerHTML=spots[n].map(([id,title,x,y,w,h])=>
   '<button class="spot" id="'+id+'" aria-label="'+title+'" style="'+place(x,y)+'width:'+w+'%;height:'+h+'%"></button>'+
   '<div class="spark" style="'+place(x+w*.68,y+2)+'">'+star+'</div>').join('');
- if(!n&&state.tv)scene.innerHTML+='<div id="screen">'+face(state.actors[2])+'</div>';
+ roomFX();if(!n)scene.innerHTML+=broadcast();
  if(n===1){
   if(state.pan)scene.innerHTML+='<div class="steam" style="'+place(62,38)+'">♨</div><button id="ingredient" aria-label="Ambil bahan" data-pick="pan" style="'+place(58,30)+'">'+picture(state.pan)+'</button>';
   if(state.water)scene.innerHTML+='<div class="water"></div>';
  }
  if(n===4&&state.cast)scene.innerHTML+='<button id="float" class="'+(state.cast<Date.now()?'bite':'')+'" aria-label="Tarik pancing">'+svg(p('M50 0V56')+c(50,60,22,pink)+p('M31 59H69','none',white,7)+e(50,85,43,6,'none',white))+'</button>';
- tools.innerHTML=round('map','map','Peta','left:1.4%')+round('time',state.night?'moon':'sun','Ganti waktu','left:9%')+
+ tools.innerHTML=round('play','play','Aktivitas','left:16.5%')+round('map','map','Peta','left:1.4%')+round('time',state.night?'moon':'sun','Ganti waktu','left:9%')+
   '<button id="location">'+icon('house')+rooms[n]+'</button>'+
-  round('zoom',camera.zoom===1?'plus':'minus','Zoom','')+round('audio',state.sound?'sound':'mute','Suara','right:9%')+round('help','help','Cara bermain','right:1.4%')+
+  round('zoom',camera.zoom===1?'plus':'minus','Zoom','')+round('audio','radio','Radio dan suara','right:9%')+round('help','help','Cara bermain','right:1.4%')+
   round('prev','left','Sebelumnya','left:.6%')+round('next','right','Berikutnya','right:.6%')+
   round('people','people','Teman','left:1.5%')+round('bag','bag','Tas','right:1.5%')+
   round('decor','house','Perabot','left:10%;top:auto;bottom:3%')+
@@ -110,7 +111,7 @@ function render(){
   '<button id="tidy" aria-label="Rapikan">'+icon('trash')+'</button>';
  el('bag').dataset.count=state.bag.length;
  objects.innerHTML=state.actors.filter(here).map(character).join('')+state.items.filter(here).map(loose).join('');
- drawRack();drawTray();save();
+ drawRack();drawTray();save();if(!stage.classList.contains('starting'))score();
 }
 function pick(code,title,html){
  return '<button data-pick="'+code+'" aria-label="'+title+'">'+html+'</button>';
@@ -130,7 +131,13 @@ function drawTray(){
  let body='';
  if(tray==='notes')body=['Do','Re','Mi','Fa','Sol','La','Si','Do'].map((v,i)=>
   '<button data-cmd="note:'+i+'" style="background:hsl('+i*43+',85%,80%)">'+v+'</button>').join('');
- if(tray==='people')body=state.actors.map(o=>pick('friend:'+o.id,o.name,face(o))).join('');
+ if(tray==='people'){
+  const start=group?6+(group-1)*3:0;
+  const tabs=groups.map((name,i)=>'<button data-cmd="group:'+i+'" aria-pressed="'+(i===group)+'">'+name+'</button>').join('');
+  const faces=state.actors.slice(start,start+(group?3:6)).map(o=>
+   pick('friend:'+o.id,o.name,face(o)+'<span>'+o.name+'</span>')).join('');
+  body='<div><div class="groups">'+tabs+'</div><div class="roster">'+faces+'</div></div>';
+ }
  if(tray==='bag'||tray==='decor'){
   const list=tray==='bag'?state.bag:furnishings;
   body=list.map((k,i)=>tray==='decor'&&Math.floor(i/5)!==decorPage?'':pick(tray+':'+i,label(k),picture(k))).join('')||'<small>Seret benda ke tas</small>';
@@ -141,28 +148,33 @@ function drawTray(){
   '<button id="dance" aria-label="Menari">♫</button><button id="edit" aria-label="Penampilan">'+svg(shirt(a.dress))+'</button>';
  box.innerHTML=body+'<button id="hide" aria-label="Tutup">'+icon('close')+'</button>';
 }
-function closePanel(){shade.hidden=true;panel.innerHTML=''}
+function closePanel(){gameRound=null;panel.className='';shade.hidden=true;panel.innerHTML=''}
 function show(title,body){
- say('');panel.innerHTML=round('close','close','Tutup','')+'<h1>'+title+'</h1>'+body;shade.hidden=false;
+ panel.classList.toggle('atlas',body.includes('class="village"'));say('');panel.innerHTML=round('close','close','Tutup','')+'<h1>'+title+'</h1>'+body;shade.hidden=false;
 }
 const pill=(cmd,title,iconName)=>'<button class="pill" data-cmd="'+cmd+'">'+(iconName?icon(iconName):'')+title+'</button>';
 const tile=(cmd,title,img,sel=false)=>'<button class="tile '+(sel?'selected':'')+'" data-cmd="'+cmd+'">'+img+title+'</button>';
 const grid=(body,cls='')=>'<div class="grid '+cls+'">'+body+'</div>';
 function clearUI(){tray='';rack='';closePanel();say('')}
 function move(n,dir=0){
- const old=state.room;
+ el('firefly')?.remove();const old=state.room;
  state.room=circle(n);clearUI();camera.enter(dir);
  const a=state.actors.find(here);if(a)state.active=a.id;
  render();tone([392,523]);
- if(state.room===5&&!state.visitedStudio){
+ if(!drag&&state.room===5&&!state.visitedStudio){
   state.visitedStudio=true;save();decorPage=1;toggleTray('decor');say('Seret perabot ke studio. Ketuk untuk ganti warna.');
  }
  if(old!==state.room)world.animate([{opacity:.82},{opacity:1}],{duration:120});
 }
 window.goBack=()=>{
+ if(delivery){clearDelivery();return true}
+ if(!el('intro').hidden){el('intro').click();return true}
+ if(stage.classList.contains('starting')){
+  if(panel.classList.contains('island'))return false;
+  welcome();return true;
+ }
  if(!shade.hidden||tray||rack){clearUI();render();return true}
- if(state.room!==0){move(0);return true}
- return false;
+ welcome();return true;
 };
 function editor(){
  const a=current();
@@ -220,7 +232,7 @@ function react(a,kind,k){
  }else if(kind==='dance'){
   node.classList.add('dancing');setTimeout(()=>node.classList.remove('dancing'),1680);
   node.animate([{rotate:'-9deg',translate:'0 0'},{rotate:'8deg',translate:'0 -8%'},{rotate:'-9deg',translate:'0 0'}],{duration:420,iterations:4});
-  burst(a.x,a.y-40,'sun');tone([392,523,587,659,784,659,523,392,523]);
+  burst(a.x,a.y-40,'sun');if(k!=='silent')tone([392,523,587,659,784,659,523,392,523]);
  }
 }
 function toggleTray(type){tray=tray===type?'':type;rack='';drawRack();drawTray()}
@@ -246,21 +258,32 @@ function act(id){
  if(['people','bag','decor'].includes(id))return toggleTray(id);
  switch(id){
  case 'more':decorPage=1-decorPage;drawTray();return;
- case 'next':return move(state.room+1);
- case 'prev':return move(state.room-1);
+ case 'next':return move(adjacent(1));
+ case 'prev':return move(adjacent(-1));
  case 'map':case 'location':
-  show('Kampung Kira',grid(rooms.map((v,i)=>tile('room:'+i,v,'<img src="'+backdrop(i)+'" alt="">',i===state.room)).join(''),'maps'));return;
+  return village();
  case 'zoom':camera.resize(camera.zoom===1?1.28:1);render();return;
- case 'audio':state.sound=!state.sound;break;
- case 'light':case 'time':state.night=!state.night;break;
- case 'tv':state.tv=!state.tv;break;
+ case 'audio':return radioMenu();
+ case 'play':return activities();
+ case 'sprout':return activityEffect('garden');
+ case 'harvest':create('banana');break;
+ case 'flies':
+  for(let i=0;i<8;i++)burst(25+i*7,30+(i%3)*6,'sun');
+  tone([659,784,988]);return;
+ case 'lightRight':case 'light':case 'time':state.night=!state.night;break;
+ case 'tv':return changeChannel();
  case 'hide':tray='';break;
  case 'shut':rack='';break;
  case 'refill':
   if(inMarket(rack))return say('Satu barang seharga satu koin');
   state.stock[rack]=state.stock[rack].map((k,i)=>k||racks[rack][i]);break;
  case 'music':toggleTray('notes');tone([392,523,659]);return;
- case 'story':show('Kancil dan kendi','<div style="height:5em">'+icon('book')+'</div><p>Kancil menemukan kendi berisi sedikit air. Ia memasukkan kerikil satu per satu hingga air naik. Kini semua teman bisa minum!</p>'+pill('done','Tamat','heart'));return;
+ case 'story':
+  if(state.room===7){
+   show('Pentas para ksatria','<p>Di pendopo, kendang berbunyi. Srikandi memberi aba-aba, Arjuna membentangkan layar dan Gatotkaca menyalakan lentera. Siapa yang tampil pertama?</p>'+pill('showtime','Mulai pentas','heart'));
+   return;
+  }
+  show('Kancil dan kendi','<div style="height:5em">'+icon('book')+'</div><p>Kancil menemukan kendi berisi sedikit air. Ia memasukkan kerikil satu per satu hingga air naik. Kini semua teman bisa minum!</p>'+pill('done','Tamat','heart'));return;
  case 'pair':{const b=closestFriend(a);if(b)meet(a,b);return}
  case 'dance':tray='';render();react(a,'dance');return;
  case 'edit':case 'mirror':if(!here(a))return toggleTray('people');editor();return;
@@ -273,15 +296,33 @@ function act(id){
  case 'sea':if(state.cast)return fishNow();say('Seret pancing ke laut, lalu ketuk pelampung saat bergerak.');return;
  case 'coins':case 'sell':say('Jual ikan, gelang, atau masakan dengan menyeretnya ke kasir.');return;
  case 'help':
-  show('Ayo main!','<p>Ketuk lantai untuk berjalan. Geser latar atau tahan benda di tepi layar untuk pindah. Gunakan kaca pembesar untuk melihat lebih dekat.</p><p>Seret benda ke tangan, makanan ke mulut, dan pakaian ke badan. Ketuk bola di tangan untuk mengoper. Seret teman ke teman lain untuk menyapa.</p><p>Seret pancing ke laut. Jual hasilnya ke kasir pasar atau masak dengan nasi di wajan.</p>'+pill('reset','Atur ulang')+pill('done','Main','heart'));return;
+  show('Ayo main!','<p>Ketuk lantai untuk berjalan. Geser latar atau tahan di tepi layar untuk pindah. Seret teman atau benda ke ikon peta, lalu lepaskan di gambar tujuan. Gunakan kaca pembesar untuk melihat lebih dekat.</p><p>Seret benda ke tangan, makanan ke mulut, dan pakaian ke badan. Ketuk bola di tangan untuk mengoper. Seret teman ke teman lain untuk menyapa.</p><p>Seret pancing ke laut. Jual hasilnya ke kasir pasar atau masak dengan nasi di wajan.</p>'+pill('reset','Atur ulang')+pill('done','Main','heart'));return;
  default:tray='';rack='';
  }
  render();tone();
 }
 function command(text){
  const [cmd,v]=text.split(':'),a=current();
+ if(cmd==='visit')return command('room:'+v);
+ if(cmd==='check')return checkVersion(true);
+ if(cmd==='later')return welcome();
+ if(cmd==='download'){window.KiraUpdates?.openDownload();welcome();return}
+ if(cmd==='fun')return playAction(v);
  switch(cmd){
- case 'room':return move(+v);
+ case 'showtime':{
+  clearUI();
+  const actors=state.actors.filter(here);
+  if(!actors.length){toggleTray('people');return}
+  render();
+  actors.forEach(a=>react(a,'dance','silent'));
+  tone([392,523,659,784,659,523]);return;
+ }
+ case 'group':group=+v;drawTray();return;
+ case 'room':stage.classList.remove('starting');return move(+v);
+ case 'station':state.radio=+v;state.music=true;save();score();radioMenu();return;
+ case 'auto':delete state.radio;state.music=true;save();score();radioMenu();return;
+ case 'musicToggle':state.music=state.music===false;save();score();radioMenu();return;
+ case 'sfx':state.sound=!state.sound;save();sound('pop');radioMenu();return;
  case 'note':{
   tone([[262,294,330,349,392,440,494,523][+v]]);
   const dancers=state.actors.filter(b=>here(b)&&b.pose==='stand');
@@ -292,7 +333,7 @@ function command(text){
   burst(72,45,+v%2?'heart':'sun');return;
  }
  case 'reset':show('Mulai dari awal?','<p>Semua isi rumah, teman, dan barang akan kembali seperti semula.</p>'+pill('done','Batal')+pill('confirm','Atur ulang'));return;
- case 'confirm':state=initial();upgrade();clearUI();decorPage=0;camera.resize();break;
+ case 'confirm':state=initial();upgrade();clearUI();decorPage=0;group=0;camera.resize();break;
  case 'edit':{
   const field=['mood','hair','color','skin'][+v];
   a[field]=(a[field]+1)%(field==='skin'?skins.length:4);
@@ -362,7 +403,7 @@ function hit(src,x,y){
  const spot=spots[state.room].find(([id,,l,t,w,h])=>x>=l&&x<=l+w&&y>=t&&y<=t+h);
  const id=spot?.[0];
  if(a){
-  const buddy=state.actors.find(b=>b!==a&&here(b)&&Math.abs(b.x-x)<5&&Math.abs(y-(b.y-26))<10);
+  const buddy=state.actors.find(b=>b!==a&&here(b)&&Math.abs(b.x-x)<5&&Math.abs(y-(b.y-19))<10);
   if(buddy)return {type:'greet',b:buddy,node:actorNode(buddy)};
   const chair=state.items.find(o=>here(o)&&['seat','couch','cot'].includes(o.k)&&Math.abs(x-o.x)<shape(o.k)*.47&&Math.abs(y-o.y+shape(o.k)*.52)<shape(o.k)*.61);
   if(chair)return {type:'seat',chair,node:objects.querySelector('[data-pick="loose:'+chair.id+'"]')};
@@ -378,11 +419,11 @@ function hit(src,x,y){
  const near=state.items.filter(here).find(o=>o!==src.item&&Math.abs(x-o.x)<shape(o.k)/2&&Math.abs(y-o.y+shape(o.k))<shape(o.k)&&
    (o.k==='shell'&&k==='shell'||o.k==='cat'&&(k==='fish'||readyFood.includes(k))||['table','cubby'].includes(o.k)&&!furnishings.includes(k)));
  if(near)return {type:near.k,other:near,node:objects.querySelector('[data-pick="loose:'+near.id+'"]')};
- const b=state.actors.filter(here).sort((l,r)=>r.y-l.y).find(o=>Math.abs(x-o.x)<9&&y>=o.y-45&&y<=o.y);
+ const b=state.actors.filter(here).sort((l,r)=>r.y-l.y).find(o=>Math.abs(x-o.x)<7&&y>=o.y-34&&y<=o.y);
  if(b&&!furnishings.includes(k)){
   const side=x<b.x?'left':'right';
-  const type=k==='beads'?'band':k.startsWith('dress')?'dress':hats.includes(k)&&y<b.y-19?'hat':
-   readyFood.includes(k)&&y<b.y-18&&Math.abs(x-b.x)<6?'eat':side;
+  const type=k==='beads'?'band':k.startsWith('dress')?'dress':hats.includes(k)&&y<b.y-16?'hat':
+   readyFood.includes(k)&&y<b.y-15&&Math.abs(x-b.x)<6?'eat':side;
   return {type,b,node:objects.querySelector('[data-pick="person:'+b.id+'"]')};
  }
 
@@ -395,7 +436,7 @@ function drop(src,x,y,t){
   state.active=a.id;
   if(type==='greet')return meet(a,b);
   if(type)seatAt(a,type,x,t.chair);
-  else stand(a,{x:clamp(x,9,91),y:clamp(y+21,68,96)});
+  else stand(a,{x:clamp(x,9,91),y:clamp(y+15.5,68,96)});
   return;
  }
  if(kind==='stock'&&inMarket(src.ref)&&state.coins<1)return say('Koin habis. Jual ikan di kasir dulu.');
@@ -499,6 +540,7 @@ function tapSource(src,node){
  if(create(k)){take(src);tray='';tone();render()}
 }
 function activate(target){
+ if(stage.classList.contains('starting')&&(target===shade||target.closest('#close'))){welcome();return}
  if(target===shade){closePanel();return}
  const button=target.closest('button');
  if(!button){if(shade.hidden){tray='';rack='';render()}return}
@@ -513,6 +555,16 @@ function hover(x,y){
  const [sx,sy]=camera.screen(x,y);
  cursor.style.left=sx+'px';cursor.style.top=sy+'px';
  drag.target?.classList.remove('target');
+ if(shade.hidden&&inside(el('map'),x,y)){
+  clearTimeout(edgeTimer);drag.dir=0;
+  village();drag.atlas=true;
+ }
+ if(drag.atlas){
+  const target=document.elementFromPoint(sx,sy)?.closest('[data-cmd^="room:"]');
+  drag.target=target;target?.classList.add('target');
+  cursor.dataset.tip=target?target.textContent:'Pilih tujuan';
+  return;
+ }
  const t=hit(src,x,y);drag.target=t.node;t.node?.classList.add('target');
  for(const f of state.actors.filter(here)){
   if(f!==src.a)actorNode(f)?.style.setProperty('--look',clamp((x-f.x)*.5,-4,4)+'px');
@@ -536,15 +588,27 @@ function followEdge(dir){
  }
  edgeTimer=setTimeout(()=>{
   if(!drag||drag.dir!==dir)return;
-  drag.locked=true;move(state.room+dir,dir);
+  drag.locked=true;move(adjacent(dir),dir);
   world.querySelectorAll('[data-pick]').forEach(node=>{if(node.dataset.pick===drag.code)node.classList.add('lifted')});
  },400);
 }
+let sliding=[];
+function stopSlide(){
+ for(const anim of sliding)anim.cancel();
+ sliding=[];camera.paint();
+}
+function slide(node,end,last){
+ const anim=node.animate([{transform:node.style.transform},{transform:'translate3d('+end+'px,'+(-camera.y)+'px,0)'}],
+  {duration:220,easing:'cubic-bezier(.2,.72,.24,1)',fill:'forwards'});
+ sliding.push(anim);
+ if(last)anim.onfinish=()=>{if(sliding.includes(anim))stopSlide()};
+}
 stage.addEventListener('pointerdown',ev=>{
  if(drag||ev.button!==0||!ev.isPrimary)return;
+ if(sliding.length)stopSlide();
  const [x,y]=point(ev),node=ev.target.closest('[data-pick]');
  stage.setPointerCapture(ev.pointerId);
- drag={x,y,clientX:ev.clientX,clientY:ev.clientY,panX:camera.x,panY:camera.y,id:ev.pointerId,node,origin:ev.target,code:node?.dataset.pick,
+ drag={start:ev.timeStamp,x,y,clientX:ev.clientX,clientY:ev.clientY,panX:camera.x,panY:camera.y,id:ev.pointerId,node,origin:ev.target,code:node?.dataset.pick,
   src:node?source(node):null,swipe:shade.hidden&&!node&&world.contains(ev.target)};
 });
 stage.addEventListener('pointermove',ev=>{
@@ -552,10 +616,10 @@ stage.addEventListener('pointermove',ev=>{
  const [x,y]=point(ev),{node,src}=drag;
  if(!drag.moved&&Math.hypot(ev.clientX-drag.clientX,ev.clientY-drag.clientY)<6)return;
  if(!drag.moved&&node&&src.kind!=='mood'){
-  const w=src.a?15:shape(src.k);
+  const w=src.a?11.1:shape(src.k);
   cursor.innerHTML=src.a?sprite(src.a,true):picture(src.k);
-  cursor.style.width=w*camera.width/100+'px';cursor.style.height=(src.a?42:w*2)*camera.height/100+'px';
-  stage.classList.add('moving');node.classList.add('lifted');
+  cursor.style.width=w*camera.width/100+'px';cursor.style.height=(src.a?31:w*2)*camera.height/100+'px';
+  sound('lift');stage.classList.add('moving');node.classList.add('lifted');
   if(!src.a)stage.classList.add('carrying');
   if(node.closest('#tray')){tray='';drawTray()}
  }
@@ -567,10 +631,26 @@ stage.addEventListener('pointermove',ev=>{
 function finish(ev){
  if(!drag||ev.pointerId!==drag.id)return;
  const [x,y]=point(ev),d=drag;drag=null;
- const t=d.moved&&d.src?hit(d.src,x,y):{};
+ const t=d.moved&&d.src&&!d.atlas?hit(d.src,x,y):{};
  clearTimeout(edgeTimer);
  stage.classList.remove('moving','carrying');cursor.innerHTML='';
  d.target?.classList.remove('target');camera.paint();
+ if(d.atlas){
+  const dest=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('[data-cmd^="room:"]');
+  closePanel();
+  if(ev.type!=='pointerup'||!dest){render();return}
+  const room=Number(dest.dataset.cmd.split(':')[1]);
+  if(d.src.kind==='stock'&&inMarket(d.src.ref)&&!state.coins){render();say('Koin habis');return}
+  if(!d.src.a&&d.src.kind!=='loose'&&state.items.filter(o=>o.room===room).length>=18){
+   render();say('Ruangan penuh');return;
+  }
+  move(room);
+  const target=slot(!!d.src.a);
+  const placed=drop(d.src,target.x,target.y-(d.src.a?15.5:shape(d.src.k)),{});
+  camera.center(target.x,target.y-20);render();
+  if(placed)land(placed,target.y-32);
+  return;
+ }
  if(ev.type!=='pointerup'){render();return}
  if(!d.moved){
   if(d.swipe&&!d.origin.closest('button')&&y>67&&!tray&&!rack&&here(current())){
@@ -580,10 +660,23 @@ function finish(ev){
  }
  if(d.swipe){
   const dir=d.overshoot<0?1:-1;
-  if(Math.abs(d.overshoot)>stage.clientWidth*.13)move(state.room+dir,dir);
+  const amount=Math.abs(d.overshoot);
+  const speed=Math.abs(ev.clientX-d.clientX)/Math.max(1,ev.timeStamp-d.start);
+  if(amount>stage.clientWidth*.13||(amount>stage.clientWidth*.05&&speed>.65)){
+   const start=dir*(stage.clientWidth-amount);
+   move(adjacent(dir),dir);
+   camera.paint(start);
+   slide(world,-camera.x,false);
+   slide(el('neighbor'),-camera.x-dir*camera.width,true);
+  }else if(amount){
+   camera.paint(d.overshoot);
+   slide(world,-camera.x,false);
+   slide(el('neighbor'),-camera.x+dir*camera.width,true);
+  }
   return;
  }
  if(!d.src||d.src.kind==='mood')return;
+ sound(({pan:'cook',eat:'eat',wash:'wash',sell:'coin'})[t.type]||'drop');
  const placed=drop(d.src,x,y,t);render();
  if(placed)land(placed,y);
  if(d.src.a&&!t.type)actorNode(d.src.a)?.classList.add('land');
@@ -598,3 +691,4 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape')window.goBack()});
 window.addEventListener('resize',()=>camera.resize(camera.zoom));
 camera.resize();
 render();
+boot();

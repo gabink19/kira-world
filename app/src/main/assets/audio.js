@@ -31,7 +31,7 @@ function tone(notes=[523,659],step=.14){
 }
 function sound(name){tone(effects[name]||effects.pop,.078)}
 function score(){
- const station=state.radio??(state.night?4:[0,1,4,2,3,0,2,5,4,1][state.room]);
+ const station=state.radio??(state.night?4:[0,1,4,2,3,0,2,5,4,1,1][state.room]);
  const track=paused||document.hidden||state.music===false?-1:station;
  if(track===playing)return;
  clearTimeout(beatTimer);playing=track;beatIndex=0;

@@ -10,9 +10,10 @@ const themes=[
  ['Pesta pendopo','tea cake ball hat kite dress1 peci doll','Tari bersama','dance'],
  ['Lakon wayang','book crown dress5 beads lamp doll dress2 hat','Pentas bayangan','shadow'],
  ['Hutan malam','lamp cat crown pillow book pot tea doll','Kejar cahaya','firefly'],
- ['Kebun buah','banana melon coconut sugar veggie pot hat tea','Rawat tanaman','garden']
+ ['Kebun buah','banana melon coconut sugar veggie pot hat tea','Rawat tanaman','garden'],
+ ['Pesta busa','soap brush comb towel duck boat sponge shampoo','Main air','foam']
 ];
-const modes=['Cari pasangan','Ikuti nada','Pesanan teman','Susun gambar','Cari benda'];
+const modes=['Cari kembarnya','Tiru nadanya','Pesanan teman','Susun gambar','Mana bendanya?'];
 const modeIcons=['heart','radio','bag','house','play'];
 let gameRound=null;
 function activities(){
@@ -25,6 +26,7 @@ function activities(){
 function activityEffect(type){
  const friends=state.actors.filter(here);
  switch(type){
+ case 'foam':closePanel();return bathroom('shower');
  case 'radio':return radioMenu();
  case 'weather':{
   state.weather??={};
@@ -155,7 +157,7 @@ function won(q){
  const wins=scores[q.room]??=[0,0,0,0,0];
  if(wins[q.mode]<100){wins[q.mode]++;state.coins++}
  gameRound=null;render();sound('win');
- show('Berhasil!', '<p>'+modes[q.mode]+' · '+wins[q.mode]+' / 100</p><p>'+coin.replace('<svg ','<svg style="width:2em;height:2em;margin:auto" ')+' '+state.coins+' koin</p>'+pill('fun:menu','Aktivitas')+(wins[q.mode]<100?pill('fun:'+q.mode,'Lanjut','right'):''));
+ show('Hore, kamu hebat!', '<p>'+modes[q.mode]+' · '+wins[q.mode]+' / 100</p><p>'+coin.replace('<svg ','<svg style="width:2em;height:2em;margin:auto" ')+' '+state.coins+' koin</p>'+pill('fun:menu','Aktivitas')+(wins[q.mode]<100?pill('fun:'+q.mode,'Lanjut','right'):''));
 }
 function playAction(v){
  if(v==='delivery')return startDelivery();

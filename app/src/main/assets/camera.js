@@ -55,7 +55,6 @@ const camera={
   if(!this.focus(stage.clientWidth/2))this.paint();
  },
  pan(d,ev){
-  this.y=clamp(d.panY+d.clientY-ev.clientY,0,this.limitY);
   this.scroll(d.lastX-ev.clientX);
   d.lastX=ev.clientX;
  },
@@ -75,9 +74,9 @@ const camera={
  },
  screen(x,y){return [x*this.width/100-this.x,y*this.height/100-this.y]},
  point(ev){return [(ev.clientX+this.x)*100/this.width,(ev.clientY+this.y)*100/this.height]},
- center(x,y){
+ center(x){
   this.x=clamp(x*this.width/100-stage.clientWidth/2,0,this.limitX);
-  this.y=clamp(y*this.height/100-stage.clientHeight/2,0,this.limitY);
+
   this.paint();
  },
  enter(){

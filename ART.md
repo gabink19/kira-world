@@ -41,3 +41,7 @@ Delapan ilustrasi berikut dibuat dengan ImageGen bawaan. Prompt akhir setiap ase
 - Ikon adaptif Android memakai `app/src/main/res/drawable/kira.xml` dengan gambar `app/src/main/res/drawable-nodpi/kiraface.png` 432 × 432. Latar berwarna toska, kedua wajah berada di tengah ikon.
 - Pembuka memakai `meidiyan.png`. Gambar mulai tampil sebelum jingle dan transisi ke peta. Logo transparan `judul.png` di peta berukuran 720 × 240.
 - Latar `studio.png`, `pendopo.png`, `panggung.png`, `teras.png`, dan `kebun.png` berukuran 1774 × 887. Posisi interaksi mengikuti koordinat ilustrasi di `spots` dalam `game.js`.
+
+## Kamar mandi
+
+Latar `app/src/main/assets/mandi.png` dibuat dengan ImageGen dalam mode generate. Busa dan air pancuran digambar terpisah oleh permainan agar bisa bergerak saat diketuk.

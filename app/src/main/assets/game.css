@@ -276,3 +276,36 @@ p{line-height:1.4;margin:.8em auto}
 #neighbor [data-preview=screen] span:not(:first-child){display:none}
 #neighbor [data-preview=ingredient]{position:absolute;width:8%;height:16%}
 #world:after,#neighbor:after{content:'';position:absolute;inset:0;pointer-events:none;z-index:190;box-shadow:inset 2px 0 #562f2544,inset -2px 0 #562f2544}
+
+/* Floor and cushion shadows need different contact points. */
+.actor.sit:before,.actor.sit.active:before{bottom:12%;height:11%;left:15%;width:70%;border:0;background:#68341755}
+.actor.sleep:not(.sideways)>svg{transform:none}
+.actor.sleep:not(.sideways):before,.actor.bath:before{display:none}
+.actor.sleep:not(.sideways)>svg{clip-path:inset(0 0 50% 0)}
+.actor.sleep:not(.sideways){transform:translate(-50%,-100%) rotate(-4deg)}
+.actor.sleep:not(.sideways):after{left:85%;top:9%;text-shadow:0 2px 2px #5b2c23}
+.actor.sleep .gear,.actor.bath .gear{visibility:hidden}
+.actor.sideways>svg{transform:rotate(-90deg)}
+.actor.sideways:not(.drag):before{bottom:20%;height:10%}
+.actor.bath>svg{clip-path:inset(0 0 37% 0)}
+.actor.bath:after{content:'';position:absolute;left:-10%;top:54%;width:120%;height:14%;background:radial-gradient(circle at 50% 50%,white 48%,#c1faff 51%,transparent 60%) 0 0/20% 100%}
+.suds{position:absolute;left:29%;top:39%;width:38%;height:9%;pointer-events:none;z-index:2}
+.suds i{position:absolute;width:7%;aspect-ratio:1;border-radius:100%;background:radial-gradient(circle at 30% 30%,white 28%,#c8f7ff);border:1px solid #98d6ed;animation:breathe 2s infinite alternate}
+.shower{position:absolute;left:33.5%;top:19%;height:28%;width:5%;pointer-events:none}
+.shower i{position:absolute;height:100%;width:5%;background:repeating-linear-gradient(#6aceff 0 .35em,white .35em .52em,transparent .52em .8em);animation:flow .38s linear infinite}
+.water.faucet{left:14.8%;top:38%;height:6%;width:.6%}
+#tray #more{position:relative;background:#92eacb}
+#more small{position:absolute;bottom:-.56em;left:50%;transform:translateX(-50%);background:#fff5c8;border-radius:2em;padding:0 .4em;font-size:.68em}
+#cabinet.bathbox{right:4%;background:#208f9c}
+.photo{position:absolute;z-index:330;top:22%;left:50%;transform:translateX(-50%) rotate(-5deg);display:flex;background:#99e7ed;border:.55em solid white;border-bottom:1.6em solid white;box-shadow:0 .3em .6em #54271e66;pointer-events:none}
+.photo svg{width:6.5em;height:7em}
+#destinations .tile{width:min(15em,21vw)}
+#map{background:#8de3ff}#help{background:#ffd4ea}#time{background:#fff2a0}#decor{background:#ffc89d}#audio{background:#c6f6b4}
+#play{background:#ffb5cd}#location{background:#fffcdf}
+#panel:not(.island){background:linear-gradient(#fff9db,#ffefcc);box-shadow:inset 0 -.42em #ffbc75,0 .25em #76402e}
+.activities .tile:nth-child(3n+1){background:#b2f3dc}
+.activities .tile:nth-child(3n+2){background:#c2eaff}
+.activities .tile:nth-child(3n){background:#ffd3e6}
+#toast{background:#fff5a9;color:#64331e}
+#stage:not(.night) #scene,#stage:not(.night) #neighbor{filter:saturate(1.12) brightness(1.025)}
+#tray.people .groups [aria-pressed=true]{background:#68edd5}

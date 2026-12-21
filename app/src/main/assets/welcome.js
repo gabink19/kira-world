@@ -1,5 +1,5 @@
 'use strict';
-const version='0.5.2';
+const version='0.6.0';
 let updateVersion='',checking=false;
 function boot(){
  const intro=el('intro'),splash=el('splash');
@@ -21,7 +21,7 @@ function boot(){
 }
 // Anchors are the clear ground below each landmark on kampung.png.
 const landmarks=[
- ['Rumah Kira',17,43,[0,1,2]],['Pasar pagi',48,43,[3]],['Rumah Pohon',85,42,[8,9]],
+ ['Rumah Kira',17,43,[0,1,2,10]],['Pasar pagi',48,43,[3]],['Rumah Pohon',85,42,[8,9]],
  ['Rumah Joglo',17,86,[6,7]],['Studio Kira',47,86,[5]],['Pantai',79,86,[4]]
 ];
 function welcome(){
@@ -38,7 +38,7 @@ function showMap(home=false){
     (ids.includes(state.room)?'<i></i>':'')+name+(ids.length>1?' ›':'')+'</span></button>';
   }).join('')+
   '<div id="destinations" hidden></div>'+
-  (home?'<button class="resume" data-cmd="visit:'+state.room+'">Lanjut · '+rooms[state.room]+' ▶</button><small class="version">v'+version+'</small>':'');
+  (home?'<button class="resume" data-cmd="visit:'+state.room+'">Main lagi · '+rooms[state.room]+' ▶</button><small class="version">v'+version+'</small>':'');
  shade.hidden=false;
 }
 function chooseArea(i){

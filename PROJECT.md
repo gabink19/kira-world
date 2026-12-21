@@ -2,12 +2,12 @@
 
 Kira World adalah game rumah boneka Android bertema Indonesia. Pemain bebas memindahkan 18 karakter dan barang antarlokasi, merawat Oyen, memasak, berdagang, dan menata Studio Kira. Seluruh permainan berjalan offline. Koin hanya berlaku di dalam game.
 
-Dokumen ini mengacu pada pengembangan lokal v0.5.2 di `/FD/kira-world`. Lihat [README](README.md) untuk kontrol dan resep, serta [ART](ART.md) untuk detail ilustrasi tiap lokasi.
+Dokumen ini mengacu pada pengembangan lokal v0.6.0 di `/FD/kira-world`. Lihat [README](README.md) untuk kontrol dan resep, serta [ART](ART.md) untuk detail ilustrasi tiap lokasi.
 
 | Konfigurasi | Nilai |
 | --- | --- |
 | ID aplikasi | `id.gabink.kiraworld` |
-| Versi APK | `0.5.2` dengan `versionCode 7` |
+| Versi APK | `0.6.0` dengan `versionCode 8` |
 | Android | Minimum 8.0 (API 26), target dan compile SDK 35 |
 | Tampilan | WebView layar penuh, orientasi `sensorLandscape` |
 | Karakter | Kira, Bima, Ayu, Danu, Nia, Raka dan 12 teman di `nusantara.js` |
@@ -28,6 +28,7 @@ Dokumen ini mengacu pada pengembangan lokal v0.5.2 di `/FD/kira-world`. Lihat [R
 | [items.js](app/src/main/assets/items.js) | Ilustrasi barang dan makanan |
 | `nusantara.js` | Data dan kostum 12 karakter tambahan |
 | `homes.js` | Rute geser per rumah |
+| `playthings.js` | Perlengkapan mandi, mainan dan efeknya |
 | [camera.js](app/src/main/assets/camera.js) | Pergeseran dan pembesaran latar, konversi koordinat |
 | [motion.js](app/src/main/assets/motion.js) | Gerak karakter dan barang |
 | `welcome.js` | Splash, peta kampung, pemilihan rumah dan versi |
@@ -51,6 +52,7 @@ Dokumen ini mengacu pada pengembangan lokal v0.5.2 di `/FD/kira-world`. Lihat [R
 | 7 | Panggung wayang | `panggung.png` | Ketuk gunungan untuk pentas |
 | 8 | Teras kunang-kunang | `teras.png` | Kunang-kunang, lentera |
 | 9 | Kebun atas | `kebun.png` | Pisang dan kelapa |
+| 10 | Kamar mandi | `mandi.png` | Bak, pancuran, wastafel dan delapan benda di lemari |
 
 **Saat menambah lokasi**, pertahankan ID lama karena progres menyimpan nomor lokasi. Tambahkan entri sejajar di `rooms`, `backgrounds`, dan `spots` dalam `game.js`. Perbarui rute di `homes.js` serta titik tujuan di `welcome.js`. Semua lokasi memakai latar PNG berasio 2:1. Uji perpindahan dari lokasi terakhir kembali ke lokasi pertama.
 
@@ -79,6 +81,7 @@ node tests/welcome.cjs
 node tests/levels.cjs
 node tests/scroll.cjs
 node tests/art.cjs
+node tests/bath.cjs
 gradle --no-daemon :app:assembleDebug :app:lintDebug
 ```
 

@@ -13,7 +13,7 @@ async function run(){
   const shot=async name=>{if(process.env.KIRA_CAPTURE)await page.screenshot({path:'/tmp/kira-'+name+'.png'})};
   const tap=s=>page.tap(s),cmd=v=>tap('[data-cmd="'+v+'"]');
   await page.addInitScript(()=>{
-   window.KiraUpdates={check:manual=>setTimeout(()=>updateResult(manual?'0.6.0':'0.5.0',manual),100),openDownload:()=>window.downloaded=true};
+   window.KiraUpdates={check:manual=>setTimeout(()=>updateResult(manual?'0.7.0':'0.5.0',manual),100),openDownload:()=>window.downloaded=true};
   });
   await page.goto(pathToFileURL(resolve('app/src/main/assets/index.html')).href);
   await page.waitForTimeout(1050);await shot('splash');
@@ -53,7 +53,7 @@ async function run(){
   assert.equal(await page.evaluate(()=>state.wins[0][2]),1);
   console.log('OK intro, map bounds, update, music, TV, matching and order');
   await page.evaluate(()=>{
-   for(let r=0;r<10;r++){
+   for(let r=0;r<11;r++){
     move(r);
     for(let mode=0;mode<5;mode++){
      startRound(mode);
@@ -74,7 +74,7 @@ async function run(){
    }
   });
   assert.deepEqual(errors,[]);
-  console.log('OK five activities, special action and weather in all 10 rooms');
+  console.log('OK five activities, special action and weather in all 11 rooms');
  }finally{await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1});

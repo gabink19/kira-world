@@ -1,6 +1,8 @@
 # Kira World
 
-Game rumah boneka offline bertema Indonesia untuk Android 8.0 ke atas dengan Android System WebView yang mutakhir. Versi 0.5.0 menghadirkan 18 teman, Oyen, dan 10 lokasi. Tidak ada pembayaran uang sungguhan.
+Game rumah boneka offline bertema Indonesia untuk Android 8.0 ke atas dengan Android System WebView yang mutakhir. Versi 0.5.2 menghadirkan 18 teman, Oyen, dan 10 lokasi. Tidak ada pembayaran uang sungguhan.
+
+Ikon aplikasi menampilkan Kira dan Oyen. Studio, Pendopo, Panggung wayang, Teras kunang-kunang dan Kebun atas memakai ilustrasi baru. Ketuk rak cat di Studio untuk mengubah warna perabot atau penyiram di Kebun atas untuk merawat tanaman.
 
 ## Mulai bermain
 
@@ -13,14 +15,14 @@ Pembuka Meidiyan Creative bisa diketuk untuk dilewati. Pilih gedung atau nama ru
 
 ## Keliling Kampung Kira
 
-- Ketuk peta atau nama lokasi untuk melihat empat kelompok tujuan. Rumah Joglo menghubungkan Pendopo dan Panggung wayang. Rumah Pohon menghubungkan Teras kunang-kunang dan Kebun atas. Enam lokasi lama tetap terhubung melalui rute semula.
+- Ketuk peta atau nama lokasi untuk melihat enam tempat di kampung. Rumah Joglo menghubungkan Pendopo dan Panggung wayang. Rumah Pohon menghubungkan Teras kunang-kunang dan Kebun atas. Enam lokasi lama tetap terhubung melalui rute semula.
 - Seret teman atau barang ke ikon peta di kiri atas. Tanpa mengangkat jari, pilih gambar ruangan lalu lepaskan. Lepas di luar gambar untuk membatalkan. Barang yang dipegang ikut pindah bersama pemiliknya.
 - Ketuk ikon teman lalu pilih Sahabat, Jagoan, Wayang, Hantu ramah atau Cerita rakyat. Seret wajah ke tempat bermain atau ketuk untuk memanggilnya.
 - Ketuk gunungan di panggung untuk memulai pentas, mainkan kendang di pendopo, ketuk kunang-kunang di teras, atau petik pisang di kebun.
 
 ## Layar dan kamera
 
-Permainan mengisi layar mendatar. Kamera mempertahankan proporsi ruangan. Sebagian sisi ruangan bisa berada di luar layar. Geser latar untuk melihatnya. Gunakan kaca pembesar untuk memperbesar atau mengembalikan tampilan. Tombol panah selalu bisa dipakai untuk pindah lokasi.
+Permainan mengisi layar mendatar. Kamera mempertahankan proporsi ruangan. Sebagian sisi ruangan bisa berada di luar layar. Geser latar untuk melihatnya. Gunakan kaca pembesar untuk memperbesar atau mengembalikan tampilan. Geser perlahan dan lepaskan untuk berhenti di antara dua ruangan. Ketuk benda di sisi mana pun. Setiap ketukan panah menggeser pandangan 38% lebar layar.
 
 ## Cara bermain
 
@@ -60,6 +62,8 @@ node tests/screen.cjs
 node tests/village.cjs
 node tests/welcome.cjs
 node tests/levels.cjs
+node tests/scroll.cjs
+node tests/art.cjs
 gradle --no-daemon :app:assembleDebug :app:lintDebug
 ```
 

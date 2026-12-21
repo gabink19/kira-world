@@ -184,20 +184,6 @@ p{line-height:1.4;margin:.8em auto}
 .item[data-kind="mat"]{clip-path:ellipse(49% 24% at 50% 73%)}
 .item[style*="--hue:"] svg{filter:hue-rotate(var(--hue))}
 
-/* Compact room picker, including the narrow landscape tablet viewport. */
-#panel.atlas{width:min(90%,164vh);font-size:min(1.7vw,3.1vh);padding:1em;background:#fff4d8}
-.atlas h1{font-size:1.42em;margin:0 0 .5em}
-.village{display:grid;grid-template-columns:1fr 1fr;gap:.7em}
-.village section{display:flex;justify-content:center;gap:.5em;flex-wrap:wrap;background:#ffd598;border-radius:1em;padding:.45em}
-.village section:nth-child(2){background:#aae5ee}
-.village section:nth-child(3){background:#ffb9aa}
-.village section:nth-child(4){background:#b9e4ae}
-.village h2{width:100%;font-size:1em;margin:0}
-.village .tile{width:31%;grid-template-columns:minmax(0,1fr);padding:.27em;font-size:.78em;border-radius:.8em;white-space:nowrap}
-.village section:nth-child(n+3) .tile{width:45%}
-.village img{width:100%;height:min(7vw,12vh);object-fit:cover;border-radius:.52em;margin-bottom:.27em}
-.village .selected{background:#ffee77;outline:.18em solid #008774}
-.atlas .target{background:#8cf3cf;outline:.24em solid #087c70;transform:scale(1.06)}
 .moving #cursor{z-index:430}
 .moving #map{background:#8df1d6;outline:.15em dashed #fff}
 #tray.people{height:auto;width:max-content;padding:.45em .7em;bottom:2%;font-size:min(1.65vw,3.3vh)}
@@ -217,31 +203,17 @@ p{line-height:1.4;margin:.8em auto}
 .radioGrid{grid-template-columns:repeat(3,1fr);margin-bottom:.6em}
 .radioGrid .tile svg{height:2.8em;width:2.8em}
 @media(prefers-reduced-motion:reduce){#screen span:first-child{opacity:1}}
-#intro{position:fixed;inset:0;width:100%;height:100%;z-index:800;background:radial-gradient(ellipse,#fffdf0,#ffe4ae);display:flex;align-items:center;justify-content:center;flex-direction:column;color:#532e29}
-#intro .logo{display:grid;place-items:center;background:#fc7959;border:1vh solid #532e29;width:24vh;height:24vh;border-radius:34%;box-shadow:0 1.3vh #532e29,inset 0 -2vh #d95340;transform:rotate(-8deg);animation:stamp 1.05s both}
-#intro .logo b{font-size:17vh;color:#fff5d4;text-shadow:0 .9vh #843929;transform:rotate(8deg)}
-#intro strong{font-size:10vh;letter-spacing:-.055em;margin-top:3vh;animation:arrive .55s .35s both}
-#intro small{font-size:4.4vh;text-transform:uppercase;letter-spacing:.45em;margin-left:.45em;color:#12776e;animation:arrive .55s .56s both}
-@keyframes stamp{0%{transform:translateY(-50vh) rotate(-50deg)}48%{transform:scale(1.17,.81)}72%{transform:translateY(-3vh) rotate(7deg)}}
-@keyframes arrive{from{opacity:0;transform:translateY(6vh)}}
+#intro{position:fixed;inset:0;width:100%;height:100%;z-index:800;background:#fff0c8;overflow:hidden}
+#splash{display:block;object-fit:cover;object-position:center top;width:100%;height:100%;pointer-events:none}
+#intro.ready #splash{animation:morning 2.7s ease-out both;transform-origin:50% 20%}
+#intro .glint{position:absolute;left:24%;top:21%;width:4.2vh;height:4.2vh;background:#fffdeb;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0}
+#intro .glint:last-child{left:auto;right:23%;top:38%}
+#intro.ready .glint{animation:glimmer 1.2s .26s ease both}
+#intro.ready .glint:last-child{animation-delay:.96s}
+@keyframes morning{from{opacity:0;transform:scale(1.04)}18%{opacity:1}to{opacity:1;transform:scale(1)}}
+@keyframes glimmer{0%,100%{opacity:0;transform:scale(.1) rotate(-36deg)}46%{opacity:1;transform:scale(1.35) rotate(18deg)}}
 .starting #tools,.starting #world,.starting #neighbor{visibility:hidden}
 .starting #shade{background:#aee5ee}
-#panel.island{width:100%;height:100%;max-height:none;border:0;border-radius:0;padding:0;box-shadow:none;font-size:min(1.65vw,3vh);animation:none}
-.terrain{position:absolute;inset:0}
-.island header{position:absolute;inset:2.3% 2.5% auto;display:flex;align-items:center;justify-content:space-between}
-.island header b{font-size:2.05em;letter-spacing:-.055em;color:#672f26;text-shadow:0 .08em white,0 .13em #ffa862}
-.island header button,.resume,.district div button{background:#fff9de;border:.14em solid;border-radius:2em;box-shadow:0 .17em #683828;padding:.47em .85em}
-.district{position:absolute;transform:translate(-50%,-50%);width:max-content;text-align:center}
-.district .building{display:block;margin:auto;position:relative;transition:transform .18s}
-.building svg{height:min(9vw,18vh);width:auto;filter:drop-shadow(0 .3em .12em #66391c44)}
-.building strong{display:block;background:#67372c;color:#fffae8;border-radius:1em;padding:.23em .86em;margin-top:-.12em;position:relative}
-.district div{display:flex;gap:.3em;margin-top:.42em;justify-content:center}
-.district div button{font-size:.86em;padding:.48em .62em}
-.district button:active,.building:hover{transform:scale(1.07)}
-.d0{left:20%;top:32%}.d1{left:48%;top:32%}.d2{left:80%;top:31%}
-.d3{left:25%;top:72%}.d4{left:73%;top:70%}
-.island .resume{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);background:#ffce51;white-space:nowrap}
-.version{position:absolute;bottom:2%;right:2%;font-size:.8em}
 #play{background:#fff2aa}
 .activities,.board{display:grid;grid-template-columns:repeat(3,1fr);gap:.48em;margin:.55em auto}
 .activities .tile{font-size:.93em}
@@ -277,3 +249,30 @@ p{line-height:1.4;margin:.8em auto}
 .parcel{height:5em;width:5em;padding:.25em;position:relative}
 .parcel:disabled{opacity:.16}
 #stopDelivery{position:absolute;right:3%;top:5%;width:3em;height:3em;padding:.5em}
+
+/* Keep destination hit boxes attached to the art across landscape ratios. */
+#panel.island{width:100%;height:100%;max-height:none;border:0;border-radius:0;padding:0;box-shadow:none;font-size:min(1.68vw,3.15vh);animation:none;overflow:hidden;background:#bad989}
+.terrain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.island header{position:absolute;inset:.9% 1.6% auto;display:flex;align-items:center;justify-content:space-between;pointer-events:none;z-index:2}
+.island header .brand{display:block;width:min(22vw,36vh);height:auto;filter:drop-shadow(0 .15em .13em #43210f44);transform:rotate(-3deg)}
+#panel.island #close{position:static;width:2.45em;height:2.45em}
+.island header button,.island .resume,.landmark span{background:#fff6da;border:.13em solid #65361f;border-radius:2em;box-shadow:inset 0 -.17em #ffd896,0 .13em #63331c,0 .28em .38em #51241655;padding:.48em 1em .55em;white-space:nowrap}
+.island header button{font-size:.85em}
+.landmark{position:absolute;width:25%;height:30%;transform:translate(-50%,-84%);display:flex;justify-content:center;align-items:end}
+.landmark span{display:flex;gap:.46em;align-items:center;pointer-events:none;transition:scale .16s}
+.landmark i{display:block;width:.72em;height:.72em;background:#1aad82;border:.12em solid #234e3c;border-radius:50%}
+.landmark:active span,.landmark.target span{scale:1.1;background:#ffe573}
+.island .resume{position:absolute;bottom:1.4%;left:50%;transform:translateX(-50%);font-size:.94em;background:#1c7769;color:white;box-shadow:inset 0 -.2em #145e54,0 .13em #563125;border-color:#fff6da}
+.version{position:absolute;bottom:2%;right:2%;font-size:.76em;color:white;text-shadow:0 .1em .18em #163238}
+#destinations{position:absolute;inset:0;background:#3b251f88;display:grid;place-items:center;z-index:4}
+#destinations section{position:relative;display:grid;grid-auto-flow:column;gap:.7em;padding:3.8em 1em 1em;border-radius:1.6em;background:#fff4d9;border:.2em solid;box-shadow:0 .35em #60331b}
+#destinations h2{position:absolute;top:.55em;left:0;width:100%;margin:0;font-size:1.55em}
+#destinations .tile{width:15em;gap:.5em}
+#destinations img{width:100%;aspect-ratio:2;border-radius:.8em}
+#destinations .target{background:#94edb4;outline:.23em solid white}
+.areaBack{position:absolute;right:-.8em;top:-.8em;width:2.8em;height:2.8em;background:#ff997d;border:.16em solid;border-radius:50%;padding:.52em}
+#neighbor [data-preview=screen]{position:absolute;left:10.1%;top:40%;width:10.9%;height:12.4%;overflow:hidden;background:#8ccae2}
+#neighbor [data-preview=screen] span{position:absolute;inset:0}
+#neighbor [data-preview=screen] span:not(:first-child){display:none}
+#neighbor [data-preview=ingredient]{position:absolute;width:8%;height:16%}
+#world:after,#neighbor:after{content:'';position:absolute;inset:0;pointer-events:none;z-index:190;box-shadow:inset 2px 0 #562f2544,inset -2px 0 #562f2544}

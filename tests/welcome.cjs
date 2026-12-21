@@ -30,7 +30,7 @@ async function run(){
   await cmd('check');await page.waitForSelector('.update');await cmd('download');
   assert(await page.evaluate(()=>window.downloaded));
   await page.setViewportSize({width:960,height:600});
-  await cmd('room:0');await page.waitForTimeout(280);await shot('scale');
+  await cmd('area:0');await cmd('room:0');await page.waitForTimeout(280);await shot('scale');
   await tap('#audio');await cmd('station:2');await cmd('musicToggle');await cmd('sfx');await tap('#close');
   assert(await page.evaluate(()=>state.radio===2&&!state.sound&&!state.music&&playing===-1));
   await page.evaluate(()=>camera.center(15,45));

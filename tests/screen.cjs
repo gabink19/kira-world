@@ -44,13 +44,13 @@ async function run(){
   }
   await pan(400,180,230);
   await tap('#tv');assert((await state()).tv);
-  await tap('#next');await page.waitForTimeout(280);
-  await pan(390,160,230);
+  await tap('#map');await tap('[data-cmd="area:0"]');await tap('[data-cmd="room:1"]');
+  await pan(390,160,200);
   await tap('#fridge');
   let panBox=await page.locator('#pan').boundingBox();
   await dragFrom('[data-pick="stock:fridge:0"]',panBox.x+panBox.width*.4,panBox.y+panBox.height*.5);
   assert.equal((await state()).pan,'rice');
-  await tap('#shut');await tap('#prev');
+  await tap('#shut');await tap('#map');await tap('[data-cmd="area:0"]');await tap('[data-cmd="room:0"]');
   await page.setViewportSize({width:800,height:360});await page.waitForTimeout(320);
   await page.touchscreen.tap(625,315);
   assert((await state()).actors[0].x>75);

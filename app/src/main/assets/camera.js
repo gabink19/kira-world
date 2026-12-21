@@ -1,46 +1,77 @@
 'use strict';
-// All scene entities share a 2:1 coordinate system. HUD coordinates stay in screen space.
+// x is the left edge of the viewport in the focused room. It can be negative:
+// a single screen may contain the end of one room and the start of the next.
 const camera={
- zoom:1, x:0, y:0, width:0, height:0, nextRoom:-1,
+ zoom:1,x:0,y:0,width:0,height:0,nextRoom:-1,frame:0,
  get limitX(){return this.width-stage.clientWidth},
  get limitY(){return this.height-stage.clientHeight},
- resize(zoom=1,anchor=.5){
+ resize(zoom=1){
+  this.stop();
   const width=stage.clientWidth,height=stage.clientHeight;
-  const focus=this.width?(this.x+width*anchor)/this.width:anchor;
-  this.zoom=zoom;
+  const focus=this.width?(this.x+(this.viewport||width)/2)/this.width:.5;
+  this.viewport=width;this.zoom=zoom;
   this.width=Math.max(width,2*height)*zoom;
   this.height=this.width/2;
   for(const layer of [world,el('neighbor')]){
    layer.style.width=this.width+'px';layer.style.height=this.height+'px';
   }
-  this.x=zoom===1?this.limitX/2:clamp(focus*this.width-width*anchor,0,this.limitX);
+  this.x=clamp(focus,0,1)*this.width-width/2;
   this.y=this.limitY;
   this.paint();
  },
- paint(extra=0){
+ paint(){
   const next=el('neighbor');
-  world.style.transform='translate3d('+(extra-this.x)+'px,'+(-this.y)+'px,0)';
-  if(!extra){next.style.visibility='hidden';this.nextRoom=-1;return}
-  const direction=extra<0?1:-1,n=adjacent(direction);
+  const direction=this.x<0?-1:this.x>this.limitX?1:0;
+  const translate=x=>'translate3d('+x+'px,'+(-this.y)+'px,0)';
+  world.style.transform=translate(-this.x);
+  if(!direction){next.style.visibility='hidden';return}
+  const n=adjacent(direction);
   if(n!==this.nextRoom){
    this.nextRoom=n;
    next.style.backgroundImage='url('+backdrop(n)+')';
-   next.innerHTML=state.actors.filter(a=>a.room===n).map(character).join('')+
+   next.classList.toggle('shadow',n===7&&!!state.shadow);
+   const content=sceneContent(n)+state.actors.filter(a=>a.room===n).map(character).join('')+
     state.items.filter(o=>o.room===n).map(loose).join('');
-   for(const node of next.querySelectorAll('button,[data-pick]')){
-    node.tabIndex=-1;node.removeAttribute('data-pick');node.removeAttribute('data-kind');
-   }
+   next.innerHTML=content.replace(/ id="/g,' data-preview="').replace(/ data-pick="/g,' data-source="').replace(/ data-kind="/g,' data-object="');
+   next.querySelectorAll('button').forEach(b=>b.tabIndex=-1);
   }
   next.style.visibility='visible';
-  next.style.transform='translate3d('+(extra-this.x+direction*this.width)+'px,'+(-this.y)+'px,0)';
+  next.style.transform=translate(direction*this.width-this.x);
+ },
+ // Rebase the coordinates under a finger without moving either background.
+ focus(sx){
+  const local=this.x+sx;
+  const dir=local<0?-1:local>=this.width?1:0;
+  if(!dir)return false;
+  this.x-=dir*this.width;
+  el('firefly')?.remove();
+  state.room=adjacent(dir);
+  const a=state.actors.find(here);if(a)state.active=a.id;
+  clearUI();render();
+  return true;
+ },
+ scroll(dx){
+  this.x+=dx;
+  if(!this.focus(stage.clientWidth/2))this.paint();
  },
  pan(d,ev){
-  const dx=ev.clientX-d.clientX,dy=ev.clientY-d.clientY;
-  const wanted=d.panX-dx;
-  this.x=clamp(wanted,0,this.limitX);
-  this.y=clamp(d.panY-dy,0,this.limitY);
-  d.overshoot=this.x-wanted;
-  this.paint(d.overshoot);
+  this.y=clamp(d.panY+d.clientY-ev.clientY,0,this.limitY);
+  this.scroll(d.lastX-ev.clientX);
+  d.lastX=ev.clientX;
+ },
+ stop(){cancelAnimationFrame(this.frame);this.frame=0},
+ step(dir){
+  this.stop();
+  const distance=dir*stage.clientWidth*.38;
+  let start,previous=0;
+  const tick=now=>{
+   if(start===undefined)start=now;
+   const t=Math.min(1,(now-start)/560);
+   const fraction=t*t*(3-2*t);
+   this.scroll(distance*(fraction-previous));previous=fraction;
+   this.frame=t<1?requestAnimationFrame(tick):0;
+  };
+  this.frame=requestAnimationFrame(tick);
  },
  screen(x,y){return [x*this.width/100-this.x,y*this.height/100-this.y]},
  point(ev){return [(ev.clientX+this.x)*100/this.width,(ev.clientY+this.y)*100/this.height]},
@@ -49,9 +80,7 @@ const camera={
   this.y=clamp(y*this.height/100-stage.clientHeight/2,0,this.limitY);
   this.paint();
  },
- enter(dir){
-  this.x=dir>0?0:dir<0?this.limitX:this.limitX/2;
-  this.y=this.limitY;
-  this.paint();
+ enter(){
+  this.stop();this.x=this.limitX/2;this.y=this.limitY;this.paint();
  }
 };

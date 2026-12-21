@@ -60,14 +60,13 @@ function activityEffect(type){
  }
  closePanel();render();sound('page');
 }
-function roomFX(){
- stage.classList.toggle('shadow',state.room===7&&!!state.shadow);
+function roomFX(n){
  let html='';
- const weather=state.weather?.[state.room];
+ const weather=state.weather?.[n];
  if(weather)html='<div class="weather w'+weather+'">'+many(24,i=>'<i style="left:'+((i*37)%100)+'%;animation-delay:-'+(i*.37)+'s">'+(weather===2?'✿':weather===3?'✦':'')+'</i>')+'</div>';
- if(state.room===9&&state.growth)html+='<button id="sprout" aria-label="Rawat tanaman" style="'+place(46,39)+'">'+
+ if(n===9&&state.growth)html+='<button id="sprout" aria-label="Rawat tanaman" style="'+place(46,39)+'">'+
   picture(['','sugar','pot','melon'][state.growth])+'</button>';
- scene.innerHTML+=html;
+ return html;
 }
 function flyKite(){
  const k=document.createElement('div');k.className='flying';k.innerHTML=picture('kite');world.append(k);

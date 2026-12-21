@@ -26,6 +26,18 @@ Use case: illustration-story. A beautiful polished original flat 2D Indonesian c
 
 Use case: illustration-story. A beautiful polished original flat 2D Indonesian children's dollhouse game BACKGROUND. Exact wide 2:1 landscape full bleed. Straight frontal orthographic cross section like a side scrolling game, no perspective. Cheerful soft warm daylight, bright pastel tropical palette, charming rounded shapes with consistent cocoa brown bold clean lineart, subtle cel shaded shadows and highlights. Chic modern kawaii illustration with exquisite Indonesian details, premium vector game art. No characters, no animals, no text, no labels, no UI, no watermark. Important: all scenery aligned against the back, bottom 32% image unobstructed walkable ground in foreground. Keep action waist high, near top corners quiet. Sunny Indonesian tropical island beach, turquoise shallow sea with little white ripples, water reaching 57% down the picture. In distance small lush hilly islands and one tiny traditional outrigger boat, bright blue sky with clouds. Left edge leaning coconut palm with green coconuts over a little thatched bamboo gazebo with empty bench under, right side red and cream striped beach umbrella over two short empty turquoise beach deck chairs. Middle 50% of composition all open sea, space to fish. Entire bottom 40 percent is unobstructed light golden sand.
 
-## studio.svg
+## Studio Kira
 
-Latar Studio Kira digambar dengan SVG. Perabot lepas ada di items.js. Gerak anggota tubuh dan interaksi karakter ada di art.js dan motion.js.
+Latar aktif memakai `studio.png`. Ilustrasi lama tersimpan di `art/archive/studio.svg` di luar APK. Perabot lepas ada di items.js. Gerak anggota tubuh dan interaksi karakter ada di art.js dan motion.js.
+
+## Peta Kampung Kira
+
+`app/src/main/assets/kampung.png` dipakai pada pembuka dan selama bermain. Ilustrasi dibuat dengan ImageGen untuk Kira World. Enam titik tujuan di `landmarks` dalam `welcome.js` mengacu pada posisi tanah di bawah tiap bangunan dalam persen. Nama, indikator lokasi terakhir, dan pilihan ruangan ditampilkan oleh aplikasi.
+
+## Aset v0.5.2
+
+Delapan ilustrasi berikut dibuat dengan ImageGen bawaan. Prompt akhir setiap aset ada di [art/prompts.txt](art/prompts.txt).
+
+- Ikon adaptif Android memakai `app/src/main/res/drawable/kira.xml` dengan gambar `app/src/main/res/drawable-nodpi/kiraface.png` 432 × 432. Latar berwarna toska, kedua wajah berada di tengah ikon.
+- Pembuka memakai `meidiyan.png`. Gambar mulai tampil sebelum jingle dan transisi ke peta. Logo transparan `judul.png` di peta berukuran 720 × 240.
+- Latar `studio.png`, `pendopo.png`, `panggung.png`, `teras.png`, dan `kebun.png` berukuran 1774 × 887. Posisi interaksi mengikuti koordinat ilustrasi di `spots` dalam `game.js`.

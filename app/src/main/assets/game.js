@@ -1,9 +1,8 @@
 'use strict';
 const el=id=>document.getElementById(id);
 const rooms=['Ruang keluarga','Dapur','Kamar tidur','Pasar pagi','Pantai','Studio Kira','Pendopo','Panggung wayang','Teras kunang-kunang','Kebun atas'];
-const backgrounds=['ruang','dapur','kamar','pasar','pantai','studio'];
-const homes=[6,7,8,9].map(home);
-const backdrop=n=>n>=6?homes[n-6]:backgrounds[n]+(n===5?'.svg':'.png');
+const backgrounds=['ruang','dapur','kamar','pasar','pantai','studio','pendopo','panggung','teras','kebun'];
+const backdrop=n=>backgrounds[n]+'.png';
 // Coordinates are percentages of the original 2:1 scenes.
 const spots=[
  [['tv','Televisi',9,38,13,18],['sofa','Sofa',31,45,38,27],['music','Gitar',69,38,7,33],['shelf','Rak mainan',77,12,21,58],['story','Wayang',2,8,25,29]],
@@ -11,11 +10,11 @@ const spots=[
  [['bed','Tempat tidur',9,42,29,34],['light','Lampu',1,33,8,19],['mirror','Cermin',57,24,16,27],['closet','Lemari',76,10,23,61]],
  [['sell','Kasir',89,42,8,17],['fruit','Buah segar',2,24,30,45],['cloth','Batik',34,24,30,45],['snacks','Jajanan',67,24,22,45]],
  [['tree','Kelapa',6,12,12,14],['bench','Saung',5,37,22,30],['sea','Laut',26,35,50,31],['deck','Kursi pantai',79,49,17,22]],
- [['light','Lampu kiri',12,9,11,20],['lightRight','Lampu kanan',77,9,11,20]],
- [['music','Kendang',16,45,18,24],['light','Lentera',22,20,8,17]],
- [['story','Dongeng',12,22,13,32],['music','Kendang',78,44,10,26]],
- [['flies','Kunang-kunang',22,34,56,14],['light','Lentera',22,20,8,17]],
- [['tree','Petik kelapa',12,37,13,30],['harvest','Petik pisang',74,26,16,25]]
+ [['light','Lampu kiri',12,9,10,17],['lightRight','Lampu kanan',78,9,10,17],['paint','Palet cat',83,30,16,23]],
+ [['music','Kendang',11,43,26,25],['light','Lentera kiri',19,17,10,18],['lightRight','Lentera kanan',71,17,10,18]],
+ [['story','Gunungan',12,15,13,46],['music','Kendang',75,43,15,21]],
+ [['flies','Kunang-kunang',20,36,60,16],['light','Lentera kiri',19,18,10,18],['lightRight','Lentera kanan',71,18,10,18]],
+ [['tree','Petik kelapa',10,14,11,19],['harvest','Petik pisang',82,24,10,19],['waterCan','Rawat tanaman',29,51,10,17]]
 ];
 const saveKey='kira-world-1';
 function initial(){
@@ -87,19 +86,24 @@ function loose(o){
  return '<button data-pick="loose:'+o.id+'" data-kind="'+o.k+'" class="entity item '+(o.on?'glow':'')+'" aria-label="'+label(o.k)+'" style="'+style+'">'+picture(o.k)+'</button>';
 }
 const star=svg(p('M50 3Q55 44 97 50Q55 55 50 97Q45 55 3 50Q45 44 50 3',white,'#ef9b38',6));
+function sceneContent(n){
+ let html=spots[n].map(([id,title,x,y,w,h])=>
+  '<button class="spot" id="'+id+'" aria-label="'+title+'" style="'+place(x,y)+'width:'+w+'%;height:'+h+'%"></button>'+
+  '<div class="spark" style="'+place(x+w*.68,y+2)+'">'+star+'</div>').join('');
+ html+=roomFX(n);if(!n)html+=broadcast();
+ if(n===1){
+  if(state.pan)html+='<div class="steam" style="'+place(62,38)+'">♨</div><button id="ingredient" aria-label="Ambil bahan" data-pick="pan" style="'+place(58,30)+'">'+picture(state.pan)+'</button>';
+  if(state.water)html+='<div class="water"></div>';
+ }
+ if(n===4&&state.cast)html+='<button id="float" class="'+(state.cast<Date.now()?'bite':'')+'" aria-label="Tarik pancing">'+svg(p('M50 0V56')+c(50,60,22,pink)+p('M31 59H69','none',white,7)+e(50,85,43,6,'none',white))+'</button>';
+ return html;
+}
 function render(){
  const n=state.room;
  stage.classList.toggle('night',state.night);
  scene.style.backgroundImage='url('+backdrop(n)+')';
- scene.innerHTML=spots[n].map(([id,title,x,y,w,h])=>
-  '<button class="spot" id="'+id+'" aria-label="'+title+'" style="'+place(x,y)+'width:'+w+'%;height:'+h+'%"></button>'+
-  '<div class="spark" style="'+place(x+w*.68,y+2)+'">'+star+'</div>').join('');
- roomFX();if(!n)scene.innerHTML+=broadcast();
- if(n===1){
-  if(state.pan)scene.innerHTML+='<div class="steam" style="'+place(62,38)+'">♨</div><button id="ingredient" aria-label="Ambil bahan" data-pick="pan" style="'+place(58,30)+'">'+picture(state.pan)+'</button>';
-  if(state.water)scene.innerHTML+='<div class="water"></div>';
- }
- if(n===4&&state.cast)scene.innerHTML+='<button id="float" class="'+(state.cast<Date.now()?'bite':'')+'" aria-label="Tarik pancing">'+svg(p('M50 0V56')+c(50,60,22,pink)+p('M31 59H69','none',white,7)+e(50,85,43,6,'none',white))+'</button>';
+ world.classList.toggle('shadow',n===7&&!!state.shadow);
+ scene.innerHTML=sceneContent(n);
  tools.innerHTML=round('play','play','Aktivitas','left:16.5%')+round('map','map','Peta','left:1.4%')+round('time',state.night?'moon':'sun','Ganti waktu','left:9%')+
   '<button id="location">'+icon('house')+rooms[n]+'</button>'+
   round('zoom',camera.zoom===1?'plus':'minus','Zoom','')+round('audio','radio','Radio dan suara','right:9%')+round('help','help','Cara bermain','right:1.4%')+
@@ -111,6 +115,10 @@ function render(){
   '<button id="tidy" aria-label="Rapikan">'+icon('trash')+'</button>';
  el('bag').dataset.count=state.bag.length;
  objects.innerHTML=state.actors.filter(here).map(character).join('')+state.items.filter(here).map(loose).join('');
+ camera.nextRoom=-1;camera.paint();
+ if(drag?.moved&&drag.code)stage.querySelectorAll('#world [data-pick],#neighbor [data-source]').forEach(node=>{
+  if((node.dataset.pick||node.dataset.source)===drag.code)node.classList.add('lifted');
+ });
  drawRack();drawTray();save();if(!stage.classList.contains('starting'))score();
 }
 function pick(code,title,html){
@@ -150,15 +158,15 @@ function drawTray(){
 }
 function closePanel(){gameRound=null;panel.className='';shade.hidden=true;panel.innerHTML=''}
 function show(title,body){
- panel.classList.toggle('atlas',body.includes('class="village"'));say('');panel.innerHTML=round('close','close','Tutup','')+'<h1>'+title+'</h1>'+body;shade.hidden=false;
+ say('');panel.innerHTML=round('close','close','Tutup','')+'<h1>'+title+'</h1>'+body;shade.hidden=false;
 }
 const pill=(cmd,title,iconName)=>'<button class="pill" data-cmd="'+cmd+'">'+(iconName?icon(iconName):'')+title+'</button>';
 const tile=(cmd,title,img,sel=false)=>'<button class="tile '+(sel?'selected':'')+'" data-cmd="'+cmd+'">'+img+title+'</button>';
 const grid=(body,cls='')=>'<div class="grid '+cls+'">'+body+'</div>';
 function clearUI(){tray='';rack='';closePanel();say('')}
-function move(n,dir=0){
+function move(n){
  el('firefly')?.remove();const old=state.room;
- state.room=circle(n);clearUI();camera.enter(dir);
+ state.room=circle(n);clearUI();camera.enter();
  const a=state.actors.find(here);if(a)state.active=a.id;
  render();tone([392,523]);
  if(!drag&&state.room===5&&!state.visitedStudio){
@@ -168,6 +176,7 @@ function move(n,dir=0){
 }
 window.goBack=()=>{
  if(delivery){clearDelivery();return true}
+ if(el('destinations')&&!el('destinations').hidden){el('destinations').hidden=true;return true}
  if(!el('intro').hidden){el('intro').click();return true}
  if(stage.classList.contains('starting')){
   if(panel.classList.contains('island'))return false;
@@ -258,14 +267,15 @@ function act(id){
  if(['people','bag','decor'].includes(id))return toggleTray(id);
  switch(id){
  case 'more':decorPage=1-decorPage;drawTray();return;
- case 'next':return move(adjacent(1));
- case 'prev':return move(adjacent(-1));
+ case 'next':return camera.step(1);
+ case 'prev':return camera.step(-1);
  case 'map':case 'location':
-  return village();
+  return showMap();
  case 'zoom':camera.resize(camera.zoom===1?1.28:1);render();return;
  case 'audio':return radioMenu();
  case 'play':return activities();
- case 'sprout':return activityEffect('garden');
+ case 'paint':return activityEffect('paint');
+ case 'waterCan':case 'sprout':return activityEffect('garden');
  case 'harvest':create('banana');break;
  case 'flies':
   for(let i=0;i<8;i++)burst(25+i*7,30+(i%3)*6,'sun');
@@ -303,6 +313,8 @@ function act(id){
 }
 function command(text){
  const [cmd,v]=text.split(':'),a=current();
+ if(cmd==='area')return chooseArea(+v);
+ if(cmd==='areas'){el('destinations').hidden=true;return}
  if(cmd==='visit')return command('room:'+v);
  if(cmd==='check')return checkVersion(true);
  if(cmd==='later')return welcome();
@@ -333,7 +345,7 @@ function command(text){
   burst(72,45,+v%2?'heart':'sun');return;
  }
  case 'reset':show('Mulai dari awal?','<p>Semua isi rumah, teman, dan barang akan kembali seperti semula.</p>'+pill('done','Batal')+pill('confirm','Atur ulang'));return;
- case 'confirm':state=initial();upgrade();clearUI();decorPage=0;group=0;camera.resize();break;
+ case 'confirm':state=initial();upgrade();clearUI();decorPage=0;group=0;camera.resize();camera.enter();break;
  case 'edit':{
   const field=['mood','hair','color','skin'][+v];
   a[field]=(a[field]+1)%(field==='skin'?skins.length:4);
@@ -540,6 +552,7 @@ function tapSource(src,node){
  if(create(k)){take(src);tray='';tone();render()}
 }
 function activate(target){
+ if(target.id==='destinations'){target.hidden=true;return}
  if(stage.classList.contains('starting')&&(target===shade||target.closest('#close'))){welcome();return}
  if(target===shade){closePanel();return}
  const button=target.closest('button');
@@ -556,11 +569,11 @@ function hover(x,y){
  cursor.style.left=sx+'px';cursor.style.top=sy+'px';
  drag.target?.classList.remove('target');
  if(shade.hidden&&inside(el('map'),x,y)){
-  clearTimeout(edgeTimer);drag.dir=0;
-  village();drag.atlas=true;
+  cancelAnimationFrame(edgeTimer);drag.dir=0;
+  showMap();drag.atlas=true;
  }
  if(drag.atlas){
-  const target=document.elementFromPoint(sx,sy)?.closest('[data-cmd^="room:"]');
+  const target=mapTarget(sx,sy);
   drag.target=target;target?.classList.add('target');
   cursor.dataset.tip=target?target.textContent:'Pilih tujuan';
   return;
@@ -573,43 +586,36 @@ function hover(x,y){
  cursor.dataset.tip=hints[t.type]||'';
  const dir=sy>stage.clientHeight*.79||sy<stage.clientHeight*.15?0:
   sx>stage.clientWidth*.95?1:sx<stage.clientWidth*.05?-1:0;
- if(!dir)drag.locked=false;
+
  if(dir!==drag.dir){
-  drag.dir=dir;clearTimeout(edgeTimer);
-  if(dir&&!drag.locked)followEdge(dir);
+  drag.dir=dir;cancelAnimationFrame(edgeTimer);
+  if(dir)followEdge(dir);
  }
 }
 function followEdge(dir){
- if(!drag||drag.dir!==dir)return;
- const left=dir<0?camera.x:camera.limitX-camera.x;
- if(left>.1){
-  camera.x+=dir*Math.min(left,stage.clientWidth/42);camera.paint();
-  edgeTimer=setTimeout(()=>followEdge(dir),16);return;
+ let last=performance.now();
+ function tick(){
+  if(!drag||drag.dir!==dir||drag.atlas)return;
+  const now=performance.now();
+  camera.scroll(dir*stage.clientWidth*Math.min(50,now-last)/1400);
+  last=now;
+  const [x,y]=camera.point(drag.pointer);
+  hover(x,y);
+  if(drag?.dir===dir)edgeTimer=requestAnimationFrame(tick);
  }
- edgeTimer=setTimeout(()=>{
-  if(!drag||drag.dir!==dir)return;
-  drag.locked=true;move(adjacent(dir),dir);
-  world.querySelectorAll('[data-pick]').forEach(node=>{if(node.dataset.pick===drag.code)node.classList.add('lifted')});
- },400);
-}
-let sliding=[];
-function stopSlide(){
- for(const anim of sliding)anim.cancel();
- sliding=[];camera.paint();
-}
-function slide(node,end,last){
- const anim=node.animate([{transform:node.style.transform},{transform:'translate3d('+end+'px,'+(-camera.y)+'px,0)'}],
-  {duration:220,easing:'cubic-bezier(.2,.72,.24,1)',fill:'forwards'});
- sliding.push(anim);
- if(last)anim.onfinish=()=>{if(sliding.includes(anim))stopSlide()};
+ edgeTimer=requestAnimationFrame(tick);
 }
 stage.addEventListener('pointerdown',ev=>{
  if(drag||ev.button!==0||!ev.isPrimary)return;
- if(sliding.length)stopSlide();
- const [x,y]=point(ev),node=ev.target.closest('[data-pick]');
+ camera.stop();
+ let origin=ev.target;
+ if(shade.hidden&&!origin.closest('#tools,#cabinet,#tray')&&camera.focus(ev.clientX)){
+  origin=document.elementFromPoint(ev.clientX,ev.clientY)||world;
+ }
+ const [x,y]=point(ev),node=origin.closest('[data-pick]');
  stage.setPointerCapture(ev.pointerId);
- drag={start:ev.timeStamp,x,y,clientX:ev.clientX,clientY:ev.clientY,panX:camera.x,panY:camera.y,id:ev.pointerId,node,origin:ev.target,code:node?.dataset.pick,
-  src:node?source(node):null,swipe:shade.hidden&&!node&&world.contains(ev.target)};
+ drag={x,y,clientX:ev.clientX,lastX:ev.clientX,clientY:ev.clientY,panY:camera.y,id:ev.pointerId,node,origin,code:node?.dataset.pick,
+  src:node?source(node):null,swipe:shade.hidden&&!node&&world.contains(origin)};
 });
 stage.addEventListener('pointermove',ev=>{
  if(!drag||drag.id!==ev.pointerId)return;
@@ -626,13 +632,19 @@ stage.addEventListener('pointermove',ev=>{
  drag.moved=true;
  if(drag.swipe){
   camera.pan(drag,ev);
- }else if(node&&src.kind!=='mood')hover(x,y);
+ }else if(node&&src.kind!=='mood'){
+  drag.pointer={clientX:ev.clientX,clientY:ev.clientY};
+  hover(x,y);
+ }
 });
 function finish(ev){
  if(!drag||ev.pointerId!==drag.id)return;
- const [x,y]=point(ev),d=drag;drag=null;
+ const d=drag;
+ if(ev.type==='pointerup'&&d.moved&&d.src&&!d.atlas&&d.src.kind!=='mood'&&
+    !document.elementFromPoint(ev.clientX,ev.clientY)?.closest('#tools,#cabinet'))camera.focus(ev.clientX);
+ const [x,y]=point(ev);drag=null;
  const t=d.moved&&d.src&&!d.atlas?hit(d.src,x,y):{};
- clearTimeout(edgeTimer);
+ cancelAnimationFrame(edgeTimer);
  stage.classList.remove('moving','carrying');cursor.innerHTML='';
  d.target?.classList.remove('target');camera.paint();
  if(d.atlas){
@@ -658,23 +670,7 @@ function finish(ev){
   }
   activate(d.origin);return;
  }
- if(d.swipe){
-  const dir=d.overshoot<0?1:-1;
-  const amount=Math.abs(d.overshoot);
-  const speed=Math.abs(ev.clientX-d.clientX)/Math.max(1,ev.timeStamp-d.start);
-  if(amount>stage.clientWidth*.13||(amount>stage.clientWidth*.05&&speed>.65)){
-   const start=dir*(stage.clientWidth-amount);
-   move(adjacent(dir),dir);
-   camera.paint(start);
-   slide(world,-camera.x,false);
-   slide(el('neighbor'),-camera.x-dir*camera.width,true);
-  }else if(amount){
-   camera.paint(d.overshoot);
-   slide(world,-camera.x,false);
-   slide(el('neighbor'),-camera.x+dir*camera.width,true);
-  }
-  return;
- }
+ if(d.swipe)return;
  if(!d.src||d.src.kind==='mood')return;
  sound(({pan:'cook',eat:'eat',wash:'wash',sell:'coin'})[t.type]||'drop');
  const placed=drop(d.src,x,y,t);render();

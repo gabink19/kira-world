@@ -29,6 +29,9 @@ async function run(){
    await page.waitForTimeout(300);
    if(room===null)await touch('Cancel');
    else{
+    const area=room>=8?2:room>=6?3:0;
+    await touch('Move',await point(cmd('area:'+area)));
+    await page.waitForSelector('#destinations section');
     await touch('Move',await point(cmd('room:'+room)));
     await touch('End');
     assert.equal((await state()).room,room);
@@ -45,14 +48,14 @@ async function run(){
   await page.reload();await enter(page);assert.deepEqual(await state(),migrated);
   console.log('OK v2, reload');
   await tap('#map');await page.waitForTimeout(320);await shot('peta');
-  assert(await page.evaluate(()=>[...document.images].length===10&&[...document.images].every(img=>img.naturalWidth)));
+  assert(await page.evaluate(()=>document.querySelectorAll('.landmark').length===6&&[...document.images].every(img=>img.naturalWidth)));
   await tap('#close');
   await carry('[data-kind="ball"]',null);
   assert.deepEqual(await state(),migrated);
   await carry('[data-kind="ball"]',6);
   assert.equal((await state()).items.find(o=>o.k==='ball').room,6);
   await page.waitForTimeout(400);await shot('pendopo');
-  await tap('#prev');assert.equal((await state()).room,7);
+  await tap('#prev');await page.waitForFunction(()=>!camera.frame);await tap('#prev');await page.waitForFunction(()=>!camera.frame);assert.equal((await state()).room,7);
   await shot('wayang');
   await touch('Start',[830,195]);await touch('Move',[105,196]);await touch('End');
   await page.waitForTimeout(350);assert.equal((await state()).room,6);
@@ -64,9 +67,9 @@ async function run(){
   await tap(cmd('group:3'));await shot('teman');
   await carry(pick('friend:12'),9);
   assert.equal((await state()).actors[12].room,9);
-  await tap('#next');await shot('pohon');
+  await tap('#next');await page.waitForFunction(()=>!camera.frame);await tap('#next');await page.waitForFunction(()=>!camera.frame);await shot('pohon');
   assert.equal((await state()).room,8);
-  await tap('#map');await tap(cmd('room:0'));
+  await tap('#map');await tap(cmd('area:0'));await tap(cmd('room:0'));
   await carry(pick('person:0'),7);
   await page.reload();await enter(page);const kira=(await state()).actors[0];
   assert.equal(kira.room,7);assert.equal(kira.left,'tea');

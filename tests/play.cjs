@@ -19,19 +19,21 @@ async function run(){
    await cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y}]});
   }
   const drag=async(s,x,y,edge=0)=>{
+   const start=(await state()).room;
+   const waitEdge=()=>page.waitForFunction(({start,edge})=>state.room!==start&&(edge>50?camera.x>=-35:camera.x<=35),{start,edge});
    const box=await page.locator(s).last().boundingBox();
    assert(box,s);
    if(s==='#sea')box.width*=.25;
    if(!process.env.KIRA_MOUSE){
     await touch('touchStart',box.x+box.width/2,box.y+box.height/2);
-    if(edge){await touch('touchMove',edge*8,200);await page.waitForTimeout(750)}
+    if(edge){await touch('touchMove',edge*8,200);await waitEdge()}
     await touch('touchMove',x*8,y*4);
     await touch('touchEnd');
     return;
    }
    await page.mouse.move(box.x+box.width/2,box.y+box.height/2);
    await page.mouse.down();
-   if(edge){await page.mouse.move(edge*8,200);await page.waitForTimeout(750)}
+   if(edge){await page.mouse.move(edge*8,200);await waitEdge()}
    await page.mouse.move(x*8,y*4,{steps:4});
    await page.mouse.up();
   };
@@ -44,7 +46,7 @@ async function run(){
   const loose=k=>'[data-kind="'+k+'"]';
   const person=id=>pick('person:'+id);
   const actor=async id=>(await state()).actors[id];
-  const go=async i=>{await tap('#map');await cmd('room:'+i);await page.waitForTimeout(240)};
+  const go=async i=>{await tap('#map');if(i<3)await cmd('area:0');await cmd('room:'+i);await page.waitForTimeout(240)};
   await drag(loose('ball'),95,90);assert.deepEqual((await state()).bag,['ball']);
   await drag(person(0),41,60);assert.equal((await actor(0)).pose,'sit');
   await drag(person(1),72,65,99);assert.equal((await state()).room,1);
@@ -103,7 +105,11 @@ async function run(){
   assert.equal(await page.locator(loose('nasiikan')).count(),1);
   await drag(loose('nasiikan'),40,65);
   await go(4);
-  await drag('#sea',5,49);assert.equal((await state()).room,5);
+  await drag('#sea',5,49);
+  assert.equal((await state()).room,4);
+  assert(await page.evaluate(()=>camera.x>0&&camera.x<innerWidth/2));
+  await tap('#next');await page.waitForFunction(()=>!camera.frame);assert.equal((await state()).room,5);
+  await go(5);
   await page.waitForTimeout(270);
   const furnish=async(i,x,y)=>{
    if(!await page.locator('#tray.decor').count())await tap('#decor');
@@ -121,7 +127,7 @@ async function run(){
   assert.equal((await actor(1)).pose,'sleep');
   await capture('studio');
   await page.reload();await enter(page);assert.equal((await state()).items.filter(o=>o.room===5).length,5);
-  await tap('#next');assert.equal((await state()).room,0);
+  await tap('#next');await page.waitForFunction(()=>!camera.frame);assert.equal((await state()).room,5);await tap('#next');await page.waitForFunction(()=>!camera.frame);assert.equal((await state()).room,0);
   console.log('OK studio, seat, sleep, colors and save');
   console.log('OK fishing, trading, shells, swipe');
   await page.setViewportSize({width:740,height:330});

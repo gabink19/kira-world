@@ -2,12 +2,12 @@
 
 Kira World adalah game rumah boneka Android bertema Indonesia. Pemain bebas memindahkan 18 karakter dan barang antarlokasi, merawat Oyen, memasak, berdagang, dan menata Studio Kira. Seluruh permainan berjalan offline. Koin hanya berlaku di dalam game.
 
-Dokumen ini mengacu pada pengembangan lokal v0.5.0 di `/FD/kira-world`. Lihat [README](README.md) untuk kontrol dan resep, serta [ART](ART.md) untuk detail ilustrasi tiap lokasi.
+Dokumen ini mengacu pada pengembangan lokal v0.5.2 di `/FD/kira-world`. Lihat [README](README.md) untuk kontrol dan resep, serta [ART](ART.md) untuk detail ilustrasi tiap lokasi.
 
 | Konfigurasi | Nilai |
 | --- | --- |
 | ID aplikasi | `id.gabink.kiraworld` |
-| Versi APK | `0.5.0` dengan `versionCode 5` |
+| Versi APK | `0.5.2` dengan `versionCode 7` |
 | Android | Minimum 8.0 (API 26), target dan compile SDK 35 |
 | Tampilan | WebView layar penuh, orientasi `sensorLandscape` |
 | Karakter | Kira, Bima, Ayu, Danu, Nia, Raka dan 12 teman di `nusantara.js` |
@@ -27,10 +27,10 @@ Dokumen ini mengacu pada pengembangan lokal v0.5.0 di `/FD/kira-world`. Lihat [R
 | [art.js](app/src/main/assets/art.js) | Palet warna dan fungsi gambar SVG |
 | [items.js](app/src/main/assets/items.js) | Ilustrasi barang dan makanan |
 | `nusantara.js` | Data dan kostum 12 karakter tambahan |
-| `homes.js` | Rute geser, peta dan empat latar SVG dinamis |
+| `homes.js` | Rute geser per rumah |
 | [camera.js](app/src/main/assets/camera.js) | Pergeseran dan pembesaran latar, konversi koordinat |
 | [motion.js](app/src/main/assets/motion.js) | Gerak karakter dan barang |
-| `welcome.js` | Splash, peta awal dan versi |
+| `welcome.js` | Splash, peta kampung, pemilihan rumah dan versi |
 | `playground.js` | Tantangan, aktivitas ruangan dan antar barang |
 | `audio.js` | Musik Web Audio, efek dan siaran TV |
 | [game.js](app/src/main/assets/game.js) | Progres, lokasi, interaksi, aksi saat barang dilepas, dan tampilan permainan |
@@ -46,13 +46,13 @@ Dokumen ini mengacu pada pengembangan lokal v0.5.0 di `/FD/kira-world`. Lihat [R
 | 2 | Kamar tidur | `kamar.png` | Ganti pakaian dan tidurkan karakter |
 | 3 | Pasar pagi | `pasar.png` | Beli bahan atau jual hasil masakan |
 | 4 | Pantai | `pantai.png` | Pancing ikan atau gabungkan dua kerang menjadi gelang |
-| 5 | Studio Kira | `studio.svg` | Tata perabot, ganti warna, dan letakkan barang di rak |
-| 6 | Pendopo | SVG dinamis | Kendang, lentera |
-| 7 | Panggung wayang | SVG dinamis | Ketuk gunungan untuk pentas |
-| 8 | Teras kunang-kunang | SVG dinamis | Kunang-kunang, lentera |
-| 9 | Kebun atas | SVG dinamis | Pisang dan kelapa |
+| 5 | Studio Kira | `studio.png` | Tata perabot, ganti warna, dan letakkan barang di rak |
+| 6 | Pendopo | `pendopo.png` | Kendang, lentera |
+| 7 | Panggung wayang | `panggung.png` | Ketuk gunungan untuk pentas |
+| 8 | Teras kunang-kunang | `teras.png` | Kunang-kunang, lentera |
+| 9 | Kebun atas | `kebun.png` | Pisang dan kelapa |
 
-**Saat menambah lokasi**, pertahankan ID lama karena progres menyimpan nomor lokasi. Tambahkan entri sejajar di `rooms`, `backgrounds`, dan `spots` dalam `game.js`. Perbarui rute, peta dan pembuat latar di `homes.js`. ID 5 memakai studio.svg, ID 6–9 memakai SVG dinamis. Uji perpindahan dari lokasi terakhir kembali ke lokasi pertama.
+**Saat menambah lokasi**, pertahankan ID lama karena progres menyimpan nomor lokasi. Tambahkan entri sejajar di `rooms`, `backgrounds`, dan `spots` dalam `game.js`. Perbarui rute di `homes.js` serta titik tujuan di `welcome.js`. Semua lokasi memakai latar PNG berasio 2:1. Uji perpindahan dari lokasi terakhir kembali ke lokasi pertama.
 
 ## Kompatibilitas progres
 
@@ -77,12 +77,15 @@ node tests/screen.cjs
 node tests/village.cjs
 node tests/welcome.cjs
 node tests/levels.cjs
+node tests/scroll.cjs
+node tests/art.cjs
 gradle --no-daemon :app:assembleDebug :app:lintDebug
 ```
 
 - [play.cjs](tests/play.cjs) menguji interaksi sentuh, transaksi, resep, penataan studio, dan pemulihan progres.
 - [screen.cjs](tests/screen.cjs) memeriksa proporsi latar, batas layar, gerak karakter, dan operan bola.
 - `village.cjs` menguji migrasi versi 2, pembatalan, drag melalui peta, perpindahan rumah, dan pilihan teman.
+- `art.cjs` memeriksa pembuka, logo, rasio lima latar baru dan kontrol yang sesuai dengan ilustrasi.
 - Untuk verifikasi di perangkat, buka APK tanpa jaringan, pindah lokasi sambil membawa barang, tutup dan buka kembali game, lalu periksa posisi barang dan fungsi tombol Kembali.
 
 ## Pembaruan aplikasi

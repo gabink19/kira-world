@@ -18,7 +18,7 @@ async function run(){
   await page.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())));
   await shot('map');
   await page.tap('.resume');
-  for(const [id,name] of [[5,'studio'],[6,'pendopo'],[7,'panggung'],[8,'teras'],[9,'kebun'],[11,'kedai']]){
+  for(const [id,name] of [[5,'studio'],[6,'pendopo'],[7,'panggung'],[8,'teras'],[9,'kebun'],[11,'kedai'],[12,'warung'],[13,'bunga'],[14,'gamelan'],[15,'foto'],[16,'lukis'],[17,'dermaga'],[18,'eskrim']]){
    await page.evaluate(async n=>{
     const img=new Image();img.src=backdrop(n);await img.decode();
     if(img.naturalWidth!==2*img.naturalHeight)throw Error('Rasio '+n);
@@ -44,7 +44,7 @@ async function run(){
    }
   }
   assert.deepEqual(errors,[]);
-  console.log('OK splash, logo, six room images, controls and harvesting');
+  console.log('OK splash, logo, thirteen room images, controls and harvesting');
  }finally{await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1});

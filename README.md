@@ -1,6 +1,6 @@
 # Kira World
 
-Game rumah boneka offline bertema Indonesia untuk Android 8.0 ke atas dengan Android System WebView yang mutakhir. Versi pengembangan 0.7.0 menghadirkan 18 teman, Oyen, dan 12 lokasi. Tidak ada pembayaran uang sungguhan.
+Game rumah boneka offline bertema Indonesia untuk Android 8.0 ke atas dengan Android System WebView yang mutakhir. Versi pengembangan 0.8.0 menghadirkan 18 teman, Oyen, dan 19 ruangan di enam lokasi. Tidak ada pembayaran uang sungguhan.
 
 Ikon aplikasi menampilkan Kira dan Oyen. Studio, Pendopo, Panggung wayang, Teras kunang-kunang dan Kebun atas memakai ilustrasi baru. Ketuk rak cat di Studio untuk mengubah warna perabot atau penyiram di Kebun atas untuk merawat tanaman.
 
@@ -14,8 +14,8 @@ Ketuk kasir untuk melihat siapa yang ingin memesan. Kalau kedai kosong, panggil 
 
 Pembuka Meidiyan Creative bisa diketuk untuk dilewati. Pilih gedung atau nama ruangan di peta. Lanjut membuka ruangan terakhir. Tombol Kembali dari dalam ruangan membuka peta awal setelah panel ditutup.
 
-- Ketuk bintang untuk bermain Cari pasangan, Ikuti nada, Pesanan teman, Susun gambar, atau Cari benda. Tiap mode punya 100 level per lokasi. Koin diperoleh saat menuntaskan level baru. Gunakan Antar barang untuk menyeret barang ke teman yang meminta.
-- Setiap lokasi memiliki satu aksi khas. Di kebun, rawat tanaman sampai menghasilkan semangka. Di teras, tangkap lima kunang-kunang. Ketuk Cuaca untuk hujan, bunga, bintang, atau cerah.
+- Ketuk bintang untuk bermain Cari pasangan, Ikuti nada, Pesanan teman, Susun gambar, atau Cari benda. Tiap mode punya 100 level per ruangan. Koin diperoleh saat menuntaskan level baru. Gunakan Antar barang untuk menyeret barang ke teman yang meminta.
+- Setiap ruangan memiliki satu aksi khas. Di kebun, rawat tanaman sampai menghasilkan semangka. Di teras, tangkap lima kunang-kunang. Ketuk Cuaca untuk hujan, bunga, bintang, atau cerah.
 - Ketuk TV ruang keluarga untuk berpindah di antara lima acara lalu mematikan TV. Ikon radio membuka enam pilihan musik dan kontrol efek suara. Pilih Ikuti lokasi untuk memilih musik otomatis sesuai latar dan waktu.
 - Saat peta awal terbuka, game memeriksa GitHub Releases dan otomatis mengunduh APK baru jika tersedia. Unduhan memakai koneksi internet yang aktif, termasuk data seluler. Kamu tetap bisa bermain sambil menunggu.
 - Setelah unduhan siap, pilih **Pasang sekarang** atau **Nanti**. Kalau sedang bermain, kembali ke peta awal untuk melihat tawaran. Ketuk **Pasang update** untuk membuka kembali tawaran atau **Periksa update** untuk mencoba lagi.
@@ -24,7 +24,19 @@ Pembuka Meidiyan Creative bisa diketuk untuk dilewati. Pilih gedung atau nama ru
 
 ## Keliling Kampung Kira
 
-- Ketuk peta atau nama lokasi untuk melihat enam tempat di kampung. Rumah Joglo menghubungkan Pendopo dan Panggung wayang. Rumah Pohon menghubungkan Teras kunang-kunang dan Kebun atas. Kedai Roti berada di antara kamar mandi dan pasar saat kamu menggeser layar.
+Geser kiri atau kanan untuk menjelajah ruangan dalam satu lokasi. Kamera berhenti di kedua ujung dan panah yang sudah mentok menghilang. Ketuk peta atau nama ruangan untuk pindah lokasi. Kartu ruangan tersusun dari kiri ke kanan sesuai urutan berikut.
+
+| Lokasi | Urutan ruangan |
+| --- | --- |
+| Rumah Kira | Ruang keluarga → Dapur → Kamar tidur → Kamar mandi |
+| Pasar pagi | Kedai Roti → Pasar pagi → Warung Teh |
+| Rumah Pohon | Teras kunang-kunang → Kebun atas → Rumah Anggrek |
+| Rumah Joglo | Pendopo → Panggung wayang → Balai Gamelan |
+| Studio Kira | Studio Foto → Studio Kira → Ruang Lukis |
+| Pantai | Dermaga → Pantai → Kios Es |
+
+- Ambil pancing di Dermaga dan bawa ke Pantai. Untuk menjual ikan, simpan di tas lalu pilih Pasar pagi lewat peta.
+- Coba bunyikan gong, seret mahkota dari peti di Studio Foto, atau ambil lukisan dan warnai dengan palet.
 - Seret teman atau barang ke ikon peta di kiri atas. Tanpa mengangkat jari, pilih gambar ruangan lalu lepaskan. Lepas di luar gambar untuk membatalkan. Barang yang dipegang ikut pindah bersama pemiliknya.
 - Ketuk ikon teman lalu pilih Sahabat, Jagoan, Wayang, Hantu ramah atau Cerita rakyat. Seret wajah ke tempat bermain atau ketuk untuk memanggilnya.
 - Ketuk gunungan di panggung untuk memulai pentas, mainkan kendang di pendopo, ketuk kunang-kunang di teras, atau petik pisang di kebun.
@@ -46,7 +58,7 @@ Permainan mengisi layar mendatar. Kamera mempertahankan proporsi ruangan. Sebagi
 - Ketuk lantai untuk menggerakkan karakter aktif. Seret karakter ke temannya untuk menyapa. Ketuk bola yang sedang dipegang untuk melemparkannya ke teman yang tangannya kosong.
 - Di Studio Kira, buka ikon rumah di bawah dan gunakan panah di daftar perabot untuk melihat pilihan berikutnya. Tarik sofa, karpet, rak, tempat tidur, atau lukisan ke ruangan. Ketuk untuk mengubah warna. Seret teman ke sofa atau kasur. Barang yang ditempatkan di rak ikut berpindah bersama rak.
 
-- Geser latar atau gunakan peta. Untuk membawa teman atau barang, tahan di tepi kiri atau kanan di bagian tengah layar sampai lokasi berganti, lalu lepaskan di tujuan.
+- Geser latar atau gunakan peta. Untuk membawa teman atau barang, tahan di tepi kiri atau kanan di bagian tengah layar sampai ruangan berganti, lalu lepaskan di tujuan.
 - Ketuk tombol teman dan seret wajahnya ke lokasi. Ketuk karakter untuk memilih ekspresi, menari, atau mengubah penampilan. Seret ke sofa, bangku, atau tempat tidur. Ketuk lagi untuk berdiri.
 - Seret barang ke salah satu tangan. Ambil kembali dari tangan untuk mengoper ke teman. Arahkan makanan matang ke mulut. Beri ikan kepada Oyen atau ketuk Oyen agar ia mendekat.
 - Buka lemari lalu seret pakaian ke badan. Pakaian lama kembali ke slot asal. Arahkan caping atau peci ke kepala. Seret barang ke tas untuk menyimpannya dan tarik keluar dari tas untuk memakainya.

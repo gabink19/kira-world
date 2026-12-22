@@ -57,3 +57,17 @@ Pintu mengambil bagian dari latar sesuai koordinat di interiors.js agar motif da
 ## kedai.png
 
 Ilustrasi asli ImageGen 1774 × 887 untuk Kedai Roti. Dinding ubin hijau toska, lis batik, jendela lengkung dan lampu anyaman membingkai meja kayu. Pusat interaksi horizontal berada di sekitar 20% (pisang), 35% (telur), 59% (oven) dan 80% (kasir). Kaca oven menampilkan bahan atau roti SVG dari items.js. Saat menerima pesanan, teman memiringkan kepala dan melambaikan tangan kanan jika kosong. Animasi baru mengikuti preferensi pengurangan gerak.
+
+## Tujuh latar tambahan versi 0.8.0
+
+Seluruh gambar dibuat dengan ImageGen pada ukuran 1774 × 887. Gunakan komposisi frontal dengan bidang bawah kosong agar karakter bisa bergerak. Kartu peta dan teka-teki memakai sumber PNG yang sama dengan ruangan.
+
+| Berkas | Objek kiri dan kanan |
+| --- | --- |
+| warung.png | Teh dan klepon |
+| bunga.png | Penyiram emas dan anggrek merah muda |
+| gamelan.png | Gong dan kendang |
+| foto.png | Kamera dan peti mahkota |
+| lukis.png | Palet dan lukisan |
+| dermaga.png | Keranjang ikan dan rak pancing |
+| eskrim.png | Es dan kelapa |

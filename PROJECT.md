@@ -2,12 +2,12 @@
 
 Kira World adalah game rumah boneka Android bertema Indonesia. Pemain bebas memindahkan 18 karakter dan barang antarlokasi, merawat Oyen, memasak, berdagang, dan menata Studio Kira. Seluruh permainan berjalan offline. Koin hanya berlaku di dalam game.
 
-Dokumen ini mengacu pada pengembangan lokal v0.7.0 di `/FD/kira-world`. Lihat [README](README.md) untuk kontrol dan resep, serta [ART](ART.md) untuk detail ilustrasi tiap lokasi.
+Dokumen ini mengacu pada pengembangan lokal v0.8.0 di `/FD/kira-world`. Lihat [README](README.md) untuk kontrol dan resep, serta [ART](ART.md) untuk detail ilustrasi tiap lokasi.
 
 | Konfigurasi | Nilai |
 | --- | --- |
 | ID aplikasi | `id.gabink.kiraworld` |
-| Versi APK | `0.7.0` dengan `versionCode 10` |
+| Versi APK | `0.8.0` dengan `versionCode 11` |
 | Android | Minimum 8.0 (API 26), target dan compile SDK 35 |
 | Tampilan | WebView layar penuh, orientasi `sensorLandscape` |
 | Karakter | Kira, Bima, Ayu, Danu, Nia, Raka dan 12 teman di `nusantara.js` |
@@ -27,7 +27,7 @@ Dokumen ini mengacu pada pengembangan lokal v0.7.0 di `/FD/kira-world`. Lihat [R
 | [art.js](app/src/main/assets/art.js) | Palet warna dan fungsi gambar SVG |
 | [items.js](app/src/main/assets/items.js) | Ilustrasi barang dan makanan |
 | `nusantara.js` | Data dan kostum 12 karakter tambahan |
-| `homes.js` | Rute geser per rumah |
+| `homes.js` | Urutan kartu peta dan rute geser per lokasi |
 | [camera.js](app/src/main/assets/camera.js) | Pergeseran dan pembesaran latar, konversi koordinat |
 | [motion.js](app/src/main/assets/motion.js) | Gerak karakter dan barang |
 | `audio.js` | Musik Web Audio, efek dan siaran TV |
@@ -56,6 +56,17 @@ Dokumen ini mengacu pada pengembangan lokal v0.7.0 di `/FD/kira-world`. Lihat [R
 | 9 | Kebun atas | `kebun.png` | Pisang dan kelapa |
 | 10 | Kamar mandi | `mandi.png` | Bak, pancuran, wastafel dan delapan benda di lemari |
 | 11 | Kedai Roti | `kedai.png` | Seret pisang dan telur ke oven, ambil roti dan layani teman |
+| 12 | Warung Teh | `warung.png` | Teh dan klepon |
+| 13 | Rumah Anggrek | `bunga.png` | Penyiram dan pot |
+| 14 | Balai Gamelan | `gamelan.png` | Gong dan kendang |
+| 15 | Studio Foto | `foto.png` | Kamera dan mahkota |
+| 16 | Ruang Lukis | `lukis.png` | Palet dan lukisan |
+| 17 | Dermaga | `dermaga.png` | Ikan dan pancing |
+| 18 | Kios Es | `eskrim.png` | Es dan kelapa |
+
+### Batas lokasi
+
+Sejak 0.8.0, enam entri `landmarks` di homes.js menentukan urutan kartu dan rute. Setiap ID muncul sekali. `adjacent()` mengembalikan null di ujung. Kamera membatasi posisi saat digeser, diperbesar, diubah ukurannya atau saat pemain membawa benda. Peta tetap bisa memindahkan teman dan barang lintas lokasi. Uji dua arah dan batas luar lewat tests/scroll.cjs, lalu uji membawa benda lewat tests/village.cjs. Versi 0.7.0 sudah terbit sebelum pemisahan lokasi.
 
 ### Kedai dan progres
 
@@ -63,7 +74,7 @@ Dokumen ini mengacu pada pengembangan lokal v0.7.0 di `/FD/kira-world`. Lihat [R
 
 Kamera memakai ukuran layar dari `resize()` saat menghitung batas geser. Transfer lewat peta menghitung barang di atas perabot agar tujuan tetap memuat maksimal 18 benda.
 
-**Saat menambah lokasi**, pertahankan ID lama karena progres menyimpan nomor lokasi. Tambahkan entri sejajar di `rooms`, `backgrounds`, dan `spots` dalam `game.js`. Perbarui rute di `homes.js` serta titik tujuan di `welcome.js`. Semua lokasi memakai latar PNG berasio 2:1. Uji perpindahan dari lokasi terakhir kembali ke lokasi pertama.
+**Saat menambah lokasi**, pertahankan ID lama karena progres menyimpan nomor lokasi. Tambahkan entri sejajar di `rooms`, `backgrounds`, dan `spots` dalam `game.js`. Perbarui rute di `homes.js`, musik di audio.js, dialog di chat.js dan aktivitas di playground.js. Semua lokasi memakai latar PNG berasio 2:1. Uji batas kiri dan kanan setiap lokasi.
 
 ## Ruang, penyimpanan dan percakapan
 

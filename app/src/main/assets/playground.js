@@ -12,7 +12,14 @@ const themes=[
  ['Hutan malam','lamp cat crown pillow book pot tea doll','Kejar cahaya','firefly'],
  ['Kebun buah','banana melon coconut sugar veggie pot hat tea','Rawat tanaman','garden'],
  ['Pesta busa','soap brush comb towel duck boat sponge shampoo','Main air','foam'],
- ['Kedai roti','loaf egg banana sugar tea cake ice coconut','Pesanan roti','bakery']
+ ['Kedai roti','loaf egg banana sugar tea cake ice coconut','Pesanan roti','bakery'],
+ ['Teh sore','tea cake loaf banana melon sugar ice coconut','Tuang teh','tea'],
+ ['Taman anggrek','pot melon banana lamp coconut veggie hat tea','Ambil pot bunga','pot'],
+ ['Irama Joglo','drum bell doll crown hat peci book lamp','Tari bersama','dance'],
+ ['Foto bersama','cameraToy crown dress1 dress2 hat peci beads doll','Ambil kamera','cameraToy'],
+ ['Galeri kecil','view pot lamp mat cubby couch table seat','Warnai perabot','paint'],
+ ['Nelayan kecil','rod fish shell coconut beads hat boat tea','Ambil pancing','rod'],
+ ['Es pantai','ice coconut melon banana sugar tea cake loaf','Ambil es','ice']
 ];
 const modes=['Cari kembarnya','Tiru nadanya','Pesanan teman','Susun gambar','Mana bendanya?'];
 const modeIcons=['heart','radio','bag','house','play'];

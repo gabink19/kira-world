@@ -19,7 +19,17 @@ const camera={
   this.y=this.limitY;
   this.paint();
  },
+ // Stop at the outside walls even during a resize or a drag across the seam.
+ bound(){
+  if(this.x<0&&adjacent(-1)===null)this.x=0;
+  if(this.x>this.limitX&&adjacent(1)===null)this.x=this.limitX;
+ },
  paint(){
+  this.bound();
+  if(el('prev')){
+  el('prev').disabled=this.x<=0&&adjacent(-1)===null;
+  el('next').disabled=this.x>=this.limitX&&adjacent(1)===null;
+  }
   const next=el('neighbor');
   const direction=this.x<0?-1:this.x>this.limitX?1:0;
   const translate=x=>'translate3d('+x+'px,'+(-this.y)+'px,0)';
@@ -42,7 +52,7 @@ const camera={
  focus(sx){
   const local=this.x+sx;
   const dir=local<0?-1:local>=this.width?1:0;
-  if(!dir)return false;
+  if(!dir||adjacent(dir)===null)return false;
   this.x-=dir*this.width;
   el('firefly')?.remove();
   state.room=adjacent(dir);
@@ -51,7 +61,7 @@ const camera={
   return true;
  },
  scroll(dx){
-  this.x+=dx;
+  this.x+=dx;this.bound();
   if(!this.focus(stage.clientWidth/2))this.paint();
  },
  pan(d,ev){

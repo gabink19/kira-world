@@ -91,7 +91,7 @@ async function run(){
    }
   });
   assert.deepEqual(errors,[]);
-  console.log('OK five activities, special action and weather in all 12 rooms');
+  console.log('OK five activities, special action and weather in all 19 rooms');
  }finally{await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1});

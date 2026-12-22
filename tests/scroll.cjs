@@ -40,6 +40,27 @@ async function run(){
   assert.deepEqual(await pos(),[0,480]);
   await page.tap('#zoom');await pan(800,-100);
   const after=await pos();await page.waitForTimeout(500);assert.deepEqual(await pos(),after);
+  const paths=[[0,1,2,10],[11,3,12],[8,9,13],[6,7,14],[15,5,16],[17,4,18]];
+  assert.deepEqual(await page.evaluate(()=>routes),paths);
+  for(const path of paths){
+   const result=await page.evaluate(ids=>{
+    move(ids[0]);clearUI();
+    const seen=[];
+    for(const dir of [1,-1]){
+     for(let i=0;i<ids.length;i++){
+      seen.push(state.room);
+      camera.scroll(dir*camera.width);
+     }
+     const edge=dir>0?camera.limitX:0;
+     camera.scroll(dir*camera.width);
+     if(camera.x!==edge||el('neighbor').style.visibility!=='hidden'||
+        !el(dir>0?'next':'prev').disabled||camera.focus(dir>0?camera.viewport:0))
+      throw Error('Open end in '+state.room);
+    }
+    return seen;
+   },path);
+   assert.deepEqual(result,[...path,...path.slice().reverse()]);
+  }
   assert.deepEqual(errors,[]);
   console.log('OK partial scroll, stationary seam, both sides interactive, arrow steps, zoom');
  }finally{await browser.close()}

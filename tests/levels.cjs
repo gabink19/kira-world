@@ -1,4 +1,4 @@
-// Check the full level generator and completion rules without rendering 6,000 boards.
+// Check the full level generator and completion rules without rendering 9,500 boards.
 const vm=require('node:vm');
 const assert=require('node:assert/strict');
 const {readFileSync}=require('node:fs');
@@ -37,4 +37,4 @@ for(let room=0;room<themes.length;room++){
  }
 }
 `,sandbox);
-console.log('OK 6,000 solvable levels, 100 distinct layouts or sequences per mode and room');
+console.log('OK 9,500 solvable levels, 100 distinct layouts or sequences per mode and room');

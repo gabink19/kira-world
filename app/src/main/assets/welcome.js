@@ -1,5 +1,5 @@
 'use strict';
-const version='0.7.0';
+const version='0.8.0';
 let updateVersion='',checking=false,downloadPercent=-1,offerPending=false;
 function boot(){
  const intro=el('intro'),splash=el('splash');
@@ -19,11 +19,6 @@ function boot(){
  else {splash.onload=begin;splash.onerror=enter}
  for(const src of ['kampung.png','judul.png']){const image=new Image();image.src=src}
 }
-// Anchors are the clear ground below each landmark on kampung.png.
-const landmarks=[
- ['Rumah Kira',17,43,[0,1,2,10]],['Pasar pagi',48,43,[3,11]],['Rumah Pohon',85,42,[8,9]],
- ['Rumah Joglo',17,82.5,[6,7]],['Studio Kira',47,82.5,[5]],['Pantai',79,82.5,[4]]
-];
 function welcome(){
  hush();chatRoom=-1;clearUI();stage.classList.add('starting');showMap(true);
 }

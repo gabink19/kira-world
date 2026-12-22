@@ -11,7 +11,14 @@ const chatLines=[
  ['Lihat, ada kunang-kunang! Coba ketuk di tengah.','Mau lihat kebun? Geser ke kiri, ya!'],
  ['Wah, pisangnya sudah matang! Yuk, petik!','Coba ketuk penyiram hijau itu!'],
  ['Temani aku main busa di bak, yuk!','Ada bebek di lemari. Coba apungkan!','Mau lihat hujan kecil? Nyalakan pancuran!'],
- ['Yuk, seret pisang dan telur ke oven!','Ketuk kasir untuk menerima pesanan roti.']
+ ['Yuk, seret pisang dan telur ke oven!','Ketuk kasir untuk menerima pesanan roti.'],
+ ['Mau teh dan klepon? Seret dari meja, yuk!'],
+ ['Bunganya cantik! Boleh bawa pot ke teras.'],
+ ['Yuk, main gong dan kendang bergantian!'],
+ ['Pakai mahkota, lalu ketuk kamera di lantai!'],
+ ['Ambil lukisan, lalu ketuk palet untuk ganti warna!'],
+ ['Bawa pancing ke pantai di sebelah kanan, yuk!'],
+ ['Mau es atau kelapa segar?']
 ];
 let chatTimer,chatRoom=-1,chatTurn=0;
 const lineIndex=chatLines.map(()=>0);

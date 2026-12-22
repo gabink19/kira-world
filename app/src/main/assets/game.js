@@ -1,7 +1,7 @@
 'use strict';
 const el=id=>document.getElementById(id);
-const rooms=['Ruang keluarga','Dapur','Kamar tidur','Pasar pagi','Pantai','Studio Kira','Pendopo','Panggung wayang','Teras kunang-kunang','Kebun atas','Kamar mandi','Kedai Roti'];
-const backgrounds=['ruang','dapur','kamar','pasar','pantai','studio','pendopo','panggung','teras','kebun','mandi','kedai'];
+const rooms=['Ruang keluarga','Dapur','Kamar tidur','Pasar pagi','Pantai','Studio Kira','Pendopo','Panggung wayang','Teras kunang-kunang','Kebun atas','Kamar mandi','Kedai Roti','Warung Teh','Rumah Anggrek','Balai Gamelan','Studio Foto','Ruang Lukis','Dermaga','Kios Es'];
+const backgrounds=['ruang','dapur','kamar','pasar','pantai','studio','pendopo','panggung','teras','kebun','mandi','kedai','warung','bunga','gamelan','foto','lukis','dermaga','eskrim'];
 const backdrop=n=>backgrounds[n]+'.png';
 // Coordinates are percentages of the original 2:1 scenes.
 const spots=[
@@ -17,7 +17,14 @@ const spots=[
  [['tree','Petik kelapa',10,14,11,19],['harvest','Petik pisang',82,24,10,19],['waterCan','Rawat tanaman',29,51,10,17]],
  [['mirror','Cermin',6,10,16,25],['tap','Keran',5,36,18,16],['bathTowel','Ambil handuk',23,21,6,26],
   ['shower','Pancuran',29,9,11,14],['bath','Bak mandi',28,36,41,37],['flush','Siram toilet',72,38,10,34],['bathbox','Lemari mandi',86,38,12,32]],
- bakerySpots
+ bakerySpots,
+ [['teaJar','Tuang teh',12,25,25,35,'tea'],['sweets','Ambil klepon',61,34,27,25,'cake']],
+ [['waterCan','Siram tanaman',18,35,15,20],['orchid','Ambil pot bunga',64,28,24,38,'pot']],
+ [['gong','Bunyikan gong',15,44,13,22],['music','Main kendang',68,44,23,23]],
+ [['studioCamera','Ambil kamera',15,24,19,33,'cameraToy'],['royal','Ambil mahkota',65,30,21,31,'crown']],
+ [['paint','Warnai perabot',12,23,26,41],['canvas','Ambil lukisan',60,18,29,36,'view']],
+ [['catch','Ambil ikan',11,33,27,29,'fish'],['fishing','Ambil pancing',63,21,25,42,'rod']],
+ [['icebox','Ambil es',11,27,28,35,'ice'],['coco','Ambil kelapa',61,29,27,32,'coconut']]
 ];
 addStorage();
 const saveKey='kira-world-1';
@@ -101,8 +108,8 @@ function loose(o){
 }
 const star=svg(p('M50 3Q55 44 97 50Q55 55 50 97Q45 55 3 50Q45 44 50 3',white,'#ef9b38',6));
 function sceneContent(n){
- let html=interior(n)+spots[n].map(([id,title,x,y,w,h])=>
-  '<button class="spot" id="'+id+'" '+(n===11?bakeryPick(id):'')+'aria-label="'+title+'" style="'+place(x,y)+'width:'+w+'%;height:'+h+'%"></button>'+
+ let html=interior(n)+spots[n].map(([id,title,x,y,w,h,supply])=>
+  '<button class="spot" id="'+id+'" '+(supply?'data-pick="supply:'+supply+'" ':n===11?bakeryPick(id):'')+'aria-label="'+title+'" style="'+place(x,y)+'width:'+w+'%;height:'+h+'%"></button>'+
   '<div class="spark" style="'+place(x+w*.68,y+2)+'">'+star+'</div>').join('');
  if(n===11)html+=ovenView();
  if(n===10)html+=bathScene();
@@ -298,6 +305,7 @@ function act(id){
  if(racks[id])return openRack(id);
  if(['people','bag','decor'].includes(id))return toggleTray(id);
  switch(id){
+ case 'gong':tone([131,196,262],.25);burst(21,51,'sun');return;
  case 'oven':return openOven();
  case 'register':return bakeryOrder();
  case 'bath':case 'shower':case 'tap':case 'flush':case 'bathTowel':return bathroom(id);
@@ -342,7 +350,7 @@ function act(id){
  case 'coins':if(state.room===11)return bakeryOrder();
  case 'sell':say('Jual ikan, gelang, atau masakan dengan menyeretnya ke kasir.');return;
  case 'help':
-  show('Yuk, main bareng!','<p>Geser ke samping untuk menjelajah. Mau pindah rumah? Bawa temanmu ke ikon peta!</p><p>Seret benda ke tangan, makanan ke mulut, dan pakaian ke badan. Ketuk bola di tangan untuk mengoper. Seret teman ke teman lain untuk menyapa.</p><p>Ketuk rumah kecil di bawah. Cari mainan di halaman 3 dan 4. Di kamar mandi, coba apungkan bebek!</p>'+pill('reset','Atur ulang')+pill('done','Main','heart'));return;
+  show('Yuk, main bareng!','<p>Geser untuk menjelajah ruangan. Ketuk peta untuk pindah tempat. Mau pindah rumah? Bawa temanmu ke ikon peta!</p><p>Seret benda ke tangan, makanan ke mulut, dan pakaian ke badan. Ketuk bola di tangan untuk mengoper. Seret teman ke teman lain untuk menyapa.</p><p>Ketuk rumah kecil di bawah. Cari mainan di halaman 3 dan 4. Di kamar mandi, coba apungkan bebek!</p>'+pill('reset','Atur ulang')+pill('done','Main','heart'));return;
  default:tray='';rack='';
  }
  render();tone();
@@ -661,6 +669,7 @@ function followEdge(dir){
   const step=stage.clientWidth*Math.min(50,now-last)/1400;
   const gap=dir>0?-camera.x:camera.x-camera.limitX;
   const aligned=gap>0&&gap<=step;
+  if(adjacent(dir)===null&&(dir<0?camera.x<=0:camera.x>=camera.limitX))return;
   camera.scroll(dir*(aligned?gap:step));
   last=now+(aligned?430:0);
   const [x,y]=camera.point(drag.pointer);

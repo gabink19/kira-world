@@ -55,9 +55,9 @@ async function run(){
   await carry('[data-kind="ball"]',6);
   assert.equal((await state()).items.find(o=>o.k==='ball').room,6);
   await page.waitForTimeout(400);await shot('pendopo');
-  await tap('#prev');await page.waitForFunction(()=>!camera.frame);await tap('#prev');await page.waitForFunction(()=>!camera.frame);assert.equal((await state()).room,7);
+  await tap('#next');await page.waitForFunction(()=>!camera.frame);await tap('#next');await page.waitForFunction(()=>!camera.frame);assert.equal((await state()).room,7);
   await shot('wayang');
-  await touch('Start',[830,195]);await touch('Move',[105,196]);await touch('End');
+  await touch('Start',[105,195]);await touch('Move',[830,196]);await touch('End');
   await page.waitForTimeout(350);assert.equal((await state()).room,6);
   await tap('#people');
   for(let i=1;i<=4;i++){
@@ -68,7 +68,7 @@ async function run(){
   await carry(pick('friend:12'),9);
   assert.equal((await state()).actors[12].room,9);
   await tap('#next');await page.waitForFunction(()=>!camera.frame);await tap('#next');await page.waitForFunction(()=>!camera.frame);await shot('pohon');
-  assert.equal((await state()).room,8);
+  assert.equal((await state()).room,13);
   await tap('#map');await tap(cmd('area:0'));await tap(cmd('room:0'));
   await carry(pick('person:0'),7);
   await page.reload();await enter(page);const kira=(await state()).actors[0];

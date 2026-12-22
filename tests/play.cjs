@@ -47,7 +47,7 @@ async function run(){
   const loose=k=>'[data-kind="'+k+'"]';
   const person=id=>pick('person:'+id);
   const actor=async id=>(await state()).actors[id];
-  const go=async i=>{await tap('#map');if(i<3)await cmd('area:0');if(i===3)await cmd('area:1');await cmd('room:'+i);await page.waitForTimeout(240)};
+  const go=async i=>{await tap('#map');await cmd('area:'+await page.evaluate(n=>routes.findIndex(r=>r.includes(n)),i));await cmd('room:'+i);await page.waitForTimeout(240)};
   await drag(loose('ball'),95,90);assert.deepEqual((await state()).bag,['ball']);
   await drag(person(0),41,60);assert.equal((await actor(0)).pose,'sit');
   await drag(person(1),72,65,99);assert.equal((await state()).room,1);
@@ -88,7 +88,7 @@ async function run(){
   await go(4);await drag(loose('rod'),40,48);
   await page.waitForSelector('#float.bite');await tap('#float');
   assert(await page.locator(loose('fish')).count());
-  await drag(loose('fish'),92,50,1);
+  await drag(loose('fish'),95,90);await go(3);await tap('#bag');await drag(pick('bag:0'),92,50);
   assert.equal((await state()).coins,9);assert.equal((await state()).room,3);
   await tap('#fruit');await drag(pick('stock:fruit:0'),95,90);
   assert.equal((await state()).coins,8);assert.deepEqual((await state()).bag,['melon']);
@@ -109,7 +109,7 @@ async function run(){
   await drag('#sea',5,49);
   assert.equal((await state()).room,4);
   assert(await page.evaluate(()=>camera.x>0&&camera.x<innerWidth/2));
-  await tap('#next');await page.waitForFunction(()=>!camera.frame);assert.equal((await state()).room,5);
+  await tap('#next');await page.waitForFunction(()=>!camera.frame);assert.equal((await state()).room,18);
   await go(5);
   await page.waitForTimeout(270);
   const furnish=async(i,x,y)=>{
@@ -128,7 +128,7 @@ async function run(){
   assert.equal((await actor(1)).pose,'sleep');
   await capture('studio');
   await page.reload();await enter(page);assert.equal((await state()).items.filter(o=>o.room===5).length,5);
-  await tap('#next');await page.waitForFunction(()=>!camera.frame);assert.equal((await state()).room,5);await tap('#next');await page.waitForFunction(()=>!camera.frame);assert.equal((await state()).room,0);
+  await tap('#next');await page.waitForFunction(()=>!camera.frame);assert.equal((await state()).room,5);await tap('#next');await page.waitForFunction(()=>!camera.frame);assert.equal((await state()).room,16);
   console.log('OK studio, seat, sleep, colors and save');
   console.log('OK fishing, trading, shells, swipe');
   await page.setViewportSize({width:740,height:330});

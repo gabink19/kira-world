@@ -11,7 +11,8 @@ const themes=[
  ['Lakon wayang','book crown dress5 beads lamp doll dress2 hat','Pentas bayangan','shadow'],
  ['Hutan malam','lamp cat crown pillow book pot tea doll','Kejar cahaya','firefly'],
  ['Kebun buah','banana melon coconut sugar veggie pot hat tea','Rawat tanaman','garden'],
- ['Pesta busa','soap brush comb towel duck boat sponge shampoo','Main air','foam']
+ ['Pesta busa','soap brush comb towel duck boat sponge shampoo','Main air','foam'],
+ ['Kedai roti','loaf egg banana sugar tea cake ice coconut','Pesanan roti','bakery']
 ];
 const modes=['Cari kembarnya','Tiru nadanya','Pesanan teman','Susun gambar','Mana bendanya?'];
 const modeIcons=['heart','radio','bag','house','play'];
@@ -26,6 +27,7 @@ function activities(){
 function activityEffect(type){
  const friends=state.actors.filter(here);
  switch(type){
+ case 'bakery':closePanel();return bakeryOrder();
  case 'foam':closePanel();return bathroom('shower');
  case 'radio':return radioMenu();
  case 'weather':{

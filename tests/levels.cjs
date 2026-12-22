@@ -1,4 +1,4 @@
-// Check the full level generator and completion rules without rendering 5,500 boards.
+// Check the full level generator and completion rules without rendering 6,000 boards.
 const vm=require('node:vm');
 const assert=require('node:assert/strict');
 const {readFileSync}=require('node:fs');
@@ -7,7 +7,7 @@ const sandbox={icons:{},p:()=>'',dot:()=>'',smile:()=>'',gold:'',ink:'',state:{a
 vm.runInNewContext(readFileSync('app/src/main/assets/playground.js','utf8')+`
 drawRound=playNotes=()=>{};
 won=q=>{gameRound=null};
-for(let room=0;room<11;room++){
+for(let room=0;room<themes.length;room++){
  state.room=room;
  for(let mode=0;mode<5;mode++){
   const signatures=new Set();
@@ -37,4 +37,4 @@ for(let room=0;room<11;room++){
  }
 }
 `,sandbox);
-console.log('OK 5,500 solvable levels, 100 distinct layouts or sequences per mode and room');
+console.log('OK 6,000 solvable levels, 100 distinct layouts or sequences per mode and room');

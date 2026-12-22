@@ -22,7 +22,7 @@ async function run(){
   };
   const session=await page.context().newCDPSession(page);
   const touch=(type,[x,y]=[])=>session.send('Input.dispatchTouchEvent',{type:'touch'+type,touchPoints:x===undefined?[]:[{x,y}]});
-  async function carry(selector,room){
+  async function carry(selector,room,expected=room){
    await touch('Start',await point(selector));
    await touch('Move',await point('#map'));
    await page.waitForSelector('.atlas');
@@ -34,7 +34,7 @@ async function run(){
     await page.waitForSelector('#destinations section');
     await touch('Move',await point(cmd('room:'+room)));
     await touch('End');
-    assert.equal((await state()).room,room);
+    assert.equal((await state()).room,expected);
    }
   }
   await page.goto(pathToFileURL(resolve('app/src/main/assets/index.html')).href);await enter(page);
@@ -73,6 +73,12 @@ async function run(){
   await carry(pick('person:0'),7);
   await page.reload();await enter(page);const kira=(await state()).actors[0];
   assert.equal(kira.room,7);assert.equal(kira.left,'tea');
+  await page.evaluate(()=>{
+   while(state.items.filter(o=>o.room===9).length<18)put('egg',{x:30,y:90},9);
+   put('loaf',{x:45,y:86},7);render();
+  });
+  await carry('[data-kind="loaf"]',9,7);
+  assert.equal((await state()).items.find(o=>o.k==='loaf').room,7);
   assert.deepEqual(errors,[]);
   console.log('OK map, cancel, transfer, houses, swipe, roster, persistence');
  }finally{await browser.close()}

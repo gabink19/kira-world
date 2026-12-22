@@ -2,12 +2,12 @@
 
 Kira World adalah game rumah boneka Android bertema Indonesia. Pemain bebas memindahkan 18 karakter dan barang antarlokasi, merawat Oyen, memasak, berdagang, dan menata Studio Kira. Seluruh permainan berjalan offline. Koin hanya berlaku di dalam game.
 
-Dokumen ini mengacu pada pengembangan lokal v0.6.1 di `/FD/kira-world`. Lihat [README](README.md) untuk kontrol dan resep, serta [ART](ART.md) untuk detail ilustrasi tiap lokasi.
+Dokumen ini mengacu pada pengembangan lokal v0.7.0 di `/FD/kira-world`. Lihat [README](README.md) untuk kontrol dan resep, serta [ART](ART.md) untuk detail ilustrasi tiap lokasi.
 
 | Konfigurasi | Nilai |
 | --- | --- |
 | ID aplikasi | `id.gabink.kiraworld` |
-| Versi APK | `0.6.1` dengan `versionCode 9` |
+| Versi APK | `0.7.0` dengan `versionCode 10` |
 | Android | Minimum 8.0 (API 26), target dan compile SDK 35 |
 | Tampilan | WebView layar penuh, orientasi `sensorLandscape` |
 | Karakter | Kira, Bima, Ayu, Danu, Nia, Raka dan 12 teman di `nusantara.js` |
@@ -55,6 +55,13 @@ Dokumen ini mengacu pada pengembangan lokal v0.6.1 di `/FD/kira-world`. Lihat [R
 | 8 | Teras kunang-kunang | `teras.png` | Kunang-kunang, lentera |
 | 9 | Kebun atas | `kebun.png` | Pisang dan kelapa |
 | 10 | Kamar mandi | `mandi.png` | Bak, pancuran, wastafel dan delapan benda di lemari |
+| 11 | Kedai Roti | `kedai.png` | Seret pisang dan telur ke oven, ambil roti dan layani teman |
+
+### Kedai dan progres
+
+[Pengendali kedai](app/src/main/assets/bakery.js) memakai sumber seret `supply` untuk bahan bebas dan `baked` untuk isi oven. Tiga properti opsional pada skema 3 menyimpan isi oven (`oven`), ID pemesan (`customer`) dan jumlah pesanan selesai (`served`). Pesanan dibayar sekali saat pemesan memakan roti di kedai. ID lama tetap sama. Versi lokal menjadi rilis setelah [APK terbit](https://github.com/gabink19/kira-world/releases).
+
+Kamera memakai ukuran layar dari `resize()` saat menghitung batas geser. Transfer lewat peta menghitung barang di atas perabot agar tujuan tetap memuat maksimal 18 benda.
 
 **Saat menambah lokasi**, pertahankan ID lama karena progres menyimpan nomor lokasi. Tambahkan entri sejajar di `rooms`, `backgrounds`, dan `spots` dalam `game.js`. Perbarui rute di `homes.js` serta titik tujuan di `welcome.js`. Semua lokasi memakai latar PNG berasio 2:1. Uji perpindahan dari lokasi terakhir kembali ke lokasi pertama.
 
@@ -92,9 +99,11 @@ node tests/scroll.cjs
 node tests/art.cjs
 node tests/bath.cjs
 node tests/interiors.cjs
+node tests/bakery.cjs
 gradle --no-daemon :app:assembleDebug :app:lintDebug
 ```
 
+- [bakery.cjs](tests/bakery.cjs) memeriksa seret langsung, ketuk, bahan ganda, muat ulang dan pembayaran. Uji juga dengan zoom dan pengurangan gerak di perangkat.
 - [interiors.cjs](tests/interiors.cjs) memeriksa kartu tujuan, sapaan, reaksi TV, urutan membuka 14 tempat, penyimpanan laci dan tinggi lantai.
 - [play.cjs](tests/play.cjs) menguji interaksi sentuh, transaksi, resep, penataan studio, dan pemulihan progres.
 - [screen.cjs](tests/screen.cjs) memeriksa proporsi latar, batas layar, gerak karakter, dan operan bola.
@@ -105,7 +114,7 @@ gradle --no-daemon :app:assembleDebug :app:lintDebug
 
 ## Pembaruan aplikasi
 
-Sejak versi lokal 0.6.1, [Updates.java](app/src/main/java/id/gabink/kiraworld/Updates.java) memeriksa endpoint HTTPS `api.github.com/repos/gabink19/kira-world/releases/latest` tanpa token saat peta awal dibuka. Rilis dan aset harus dapat diakses publik. Aplikasi tidak memerlukan layanan LAN. Skrip lama di tools hanya untuk versi sebelumnya.
+Sejak rilis 0.6.1, [Updates.java](app/src/main/java/id/gabink/kiraworld/Updates.java) memeriksa endpoint HTTPS `api.github.com/repos/gabink19/kira-world/releases/latest` tanpa token saat peta awal dibuka. Rilis dan aset harus dapat diakses publik. Aplikasi tidak memerlukan layanan LAN. Skrip lama di tools hanya untuk versi sebelumnya.
 
 - Gunakan tag stabil `vX.Y.Z` dan aset `Kira-World-X.Y.Z-release.apk`. Aplikasi membatasi ukuran 128 MiB, memeriksa ukuran dan digest SHA-256 GitHub, ID paket, versionName, versionCode dan sertifikat penandatangan.
 - Unduhan berjalan di thread terpisah selama aktivitas aktif. Progres muncul pada tombol peta. File lengkap dipindah ke cache privat secara atomik. Koneksi gagal dapat memakai APK valid yang sudah tersimpan. Android bisa membersihkan cache.

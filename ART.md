@@ -53,3 +53,7 @@ Enam penanda tujuan menggunakan ilustrasi SVG rumah, semangka, pisang, drum, kam
 Lapisan CSS di game.css menempatkan papan kayu pada 76% tinggi latar dan mempertahankan karpet melalui masker. Bingkai, tiang dan balok menggunakan palet bersama untuk Rumah Kira, Joglo dan Rumah Pohon. Ilustrasi dinding tetap memiliki motif per ruang. Pasar dan pantai menggunakan permukaan luar ruang masing-masing.
 
 Pintu mengambil bagian dari latar sesuai koordinat di interiors.js agar motif dan pegangan mengikuti gerakan. Pintu ganda berayun dari kedua sisi, pintu kulkas terbagi atas dan bawah, sedangkan laci bergerak ke depan.
+
+## kedai.png
+
+Ilustrasi asli ImageGen 1774 × 887 untuk Kedai Roti. Dinding ubin hijau toska, lis batik, jendela lengkung dan lampu anyaman membingkai meja kayu. Pusat interaksi horizontal berada di sekitar 20% (pisang), 35% (telur), 59% (oven) dan 80% (kasir). Kaca oven menampilkan bahan atau roti SVG dari items.js. Saat menerima pesanan, teman memiringkan kepala dan melambaikan tangan kanan jika kosong. Animasi baru mengikuti preferensi pengurangan gerak.

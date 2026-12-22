@@ -3,13 +3,13 @@
 // a single screen may contain the end of one room and the start of the next.
 const camera={
  zoom:1,x:0,y:0,width:0,height:0,nextRoom:-1,frame:0,
- get limitX(){return this.width-stage.clientWidth},
- get limitY(){return this.height-stage.clientHeight},
+ get limitX(){return this.width-this.viewport},
+ get limitY(){return this.height-this.viewportHeight},
  resize(zoom=1){
   this.stop();
   const width=stage.clientWidth,height=stage.clientHeight;
   const focus=this.width?(this.x+(this.viewport||width)/2)/this.width:.5;
-  this.viewport=width;this.zoom=zoom;
+  this.viewport=width;this.viewportHeight=height;this.zoom=zoom;
   this.width=Math.max(width,2*height)*zoom;
   this.height=this.width/2;
   for(const layer of [world,el('neighbor')]){

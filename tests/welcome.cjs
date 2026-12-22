@@ -70,7 +70,7 @@ async function run(){
   assert.equal(await page.evaluate(()=>state.wins[0][2]),1);
   console.log('OK intro, map bounds, update, music, TV, matching and order');
   await page.evaluate(()=>{
-   for(let r=0;r<11;r++){
+   for(let r=0;r<rooms.length;r++){
     move(r);
     for(let mode=0;mode<5;mode++){
      startRound(mode);
@@ -91,7 +91,7 @@ async function run(){
    }
   });
   assert.deepEqual(errors,[]);
-  console.log('OK five activities, special action and weather in all 11 rooms');
+  console.log('OK five activities, special action and weather in all 12 rooms');
  }finally{await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,8 +1,14 @@
 # Kira World
 
-Game rumah boneka offline bertema Indonesia untuk Android 8.0 ke atas dengan Android System WebView yang mutakhir. Versi 0.6.1 menghadirkan 18 teman, Oyen, dan 11 lokasi. Tidak ada pembayaran uang sungguhan.
+Game rumah boneka offline bertema Indonesia untuk Android 8.0 ke atas dengan Android System WebView yang mutakhir. Versi pengembangan 0.7.0 menghadirkan 18 teman, Oyen, dan 12 lokasi. Tidak ada pembayaran uang sungguhan.
 
 Ikon aplikasi menampilkan Kira dan Oyen. Studio, Pendopo, Panggung wayang, Teras kunang-kunang dan Kebun atas memakai ilustrasi baru. Ketuk rak cat di Studio untuk mengubah warna perabot atau penyiram di Kebun atas untuk merawat tanaman.
+
+## Kedai Roti
+
+Pilih **Pasar pagi → Kedai Roti**. Seret pisang dari keranjang dan telur dari mangkuk ke oven dalam urutan apa pun. Ketuk oven untuk mengambil kembali bahan atau tarik roti yang sudah matang langsung ke tangan teman. Isinya tersimpan saat kamu pergi.
+
+Ketuk kasir untuk melihat siapa yang ingin memesan. Kalau kedai kosong, panggil teman lalu ketuk kasir lagi. Seret roti ke mulut pemesan untuk mendapat 5 koin. Kamu juga bisa membawa roti ke pasar untuk dijual, menyimpannya di tas, atau berbagi dengan Oyen.
 
 ## Mulai bermain
 
@@ -18,7 +24,7 @@ Pembuka Meidiyan Creative bisa diketuk untuk dilewati. Pilih gedung atau nama ru
 
 ## Keliling Kampung Kira
 
-- Ketuk peta atau nama lokasi untuk melihat enam tempat di kampung. Rumah Joglo menghubungkan Pendopo dan Panggung wayang. Rumah Pohon menghubungkan Teras kunang-kunang dan Kebun atas. Enam lokasi lama tetap terhubung melalui rute semula.
+- Ketuk peta atau nama lokasi untuk melihat enam tempat di kampung. Rumah Joglo menghubungkan Pendopo dan Panggung wayang. Rumah Pohon menghubungkan Teras kunang-kunang dan Kebun atas. Kedai Roti berada di antara kamar mandi dan pasar saat kamu menggeser layar.
 - Seret teman atau barang ke ikon peta di kiri atas. Tanpa mengangkat jari, pilih gambar ruangan lalu lepaskan. Lepas di luar gambar untuk membatalkan. Barang yang dipegang ikut pindah bersama pemiliknya.
 - Ketuk ikon teman lalu pilih Sahabat, Jagoan, Wayang, Hantu ramah atau Cerita rakyat. Seret wajah ke tempat bermain atau ketuk untuk memanggilnya.
 - Ketuk gunungan di panggung untuk memulai pentas, mainkan kendang di pendopo, ketuk kunang-kunang di teras, atau petik pisang di kebun.
@@ -77,6 +83,7 @@ node tests/scroll.cjs
 node tests/art.cjs
 node tests/bath.cjs
 node tests/interiors.cjs
+node tests/bakery.cjs
 python3 -B tests/release.py
 gradle --no-daemon :app:assembleDebug :app:lintDebug
 ```

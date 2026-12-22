@@ -18,6 +18,8 @@ const toys={
  banana:['Pisang',banana],
  sugar:['Gula aren',sweet],
  tea:['Es teh',glass],
+ loaf:['Roti pisang',r(13,42,74,40,10,'#b85831')+p('M8 49Q7 17 34 24Q51 10 66 24Q93 17 92 49Q54 62 8 49Z','#f5a341')+
+  many(3,i=>c(29+21*i,38,9,'#ffe793','#cb7338',3)+dot(29+21*i,38,2,cocoa))+p('M24 67H54','none','#f78c46',5)],
  cake:['Klepon',bowl(leaf)+many(3,i=>g('translate('+(i===2?50:30+i*40)+' '+(i===2?30:54)+')',c(0,0,21,'#94c943')+many(4,j=>p('M'+(-13+j*6)+' -6l4 4','none',white,4))))],
  friedrice:['Nasi goreng',bowl(cocoa)+grains('#d98745')+fried+garnish],
  friednoodles:['Mi goreng',bowl(cocoa)+noodle+garnish],
@@ -70,7 +72,7 @@ Object.assign(toys,{
 recipes.push(['rice','fish','nasiikan'],['melon','sugar','salad']);
 const furnishings=['seat','table','pillow','lamp','pot'];
 const hats=['hat','crown','peci'];
-const readyFood=['rice','banana','tea','cake','coconut','melon','ice',...recipes.map(pair=>pair[2])];
+const readyFood=['loaf','rice','banana','tea','cake','coconut','melon','ice',...recipes.map(pair=>pair[2])];
 const racks={
  fridge:pantry,closet:clothes.map((_,i)=>'dress'+i),shelf:[...playthings,'peci','crown'],
  fruit:['melon','banana','coconut','sugar'],cloth:['hat','peci','dress1','dress5'],snacks:['cake','ice','tea','rice']

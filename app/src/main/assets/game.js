@@ -1,7 +1,7 @@
 'use strict';
 const el=id=>document.getElementById(id);
-const rooms=['Ruang keluarga','Dapur','Kamar tidur','Pasar pagi','Pantai','Studio Kira','Pendopo','Panggung wayang','Teras kunang-kunang','Kebun atas','Kamar mandi'];
-const backgrounds=['ruang','dapur','kamar','pasar','pantai','studio','pendopo','panggung','teras','kebun','mandi'];
+const rooms=['Ruang keluarga','Dapur','Kamar tidur','Pasar pagi','Pantai','Studio Kira','Pendopo','Panggung wayang','Teras kunang-kunang','Kebun atas','Kamar mandi','Kedai Roti'];
+const backgrounds=['ruang','dapur','kamar','pasar','pantai','studio','pendopo','panggung','teras','kebun','mandi','kedai'];
 const backdrop=n=>backgrounds[n]+'.png';
 // Coordinates are percentages of the original 2:1 scenes.
 const spots=[
@@ -16,7 +16,8 @@ const spots=[
  [['flies','Kunang-kunang',20,36,60,16],['light','Lentera kiri',19,18,10,18],['lightRight','Lentera kanan',71,18,10,18]],
  [['tree','Petik kelapa',10,14,11,19],['harvest','Petik pisang',82,24,10,19],['waterCan','Rawat tanaman',29,51,10,17]],
  [['mirror','Cermin',6,10,16,25],['tap','Keran',5,36,18,16],['bathTowel','Ambil handuk',23,21,6,26],
-  ['shower','Pancuran',29,9,11,14],['bath','Bak mandi',28,36,41,37],['flush','Siram toilet',72,38,10,34],['bathbox','Lemari mandi',86,38,12,32]]
+  ['shower','Pancuran',29,9,11,14],['bath','Bak mandi',28,36,41,37],['flush','Siram toilet',72,38,10,34],['bathbox','Lemari mandi',86,38,12,32]],
+ bakerySpots
 ];
 addStorage();
 const saveKey='kira-world-1';
@@ -90,7 +91,7 @@ const sprite=(a,ghost=false)=>avatar(ghost?{...a,pose:'stand'}:a)+
  ['left','right','hat','band'].map(side=>a[side]?'<span class="gear '+side+'" data-pick="hand:'+a.id+':'+side+'" aria-label="'+label(a[side])+'">'+picture(a[side])+'</span>':'').join('');
 function character(a){
  const pose=a.pose==='sleep'&&a.chair?'sleep sideways':a.pose;
- return '<button class="entity actor '+pose+(a.id===state.active?' active':'')+'" data-pick="person:'+a.id+'" aria-label="'+a.name+'" style="'+place(a.x,a.y)+'z-index:'+Math.round(a.y)+'">'+sprite(a)+'</button>';
+ return '<button class="entity actor '+pose+(a.id===state.active?' active':'')+'" data-pick="person:'+a.id+'" aria-label="'+a.name+'" style="'+place(a.x,a.y)+'--blink-delay:-'+(a.id*1.37%5)+'s;z-index:'+Math.round(a.y)+'">'+sprite(a)+'</button>';
 }
 function loose(o){
  const w=shape(o.k);
@@ -101,8 +102,9 @@ function loose(o){
 const star=svg(p('M50 3Q55 44 97 50Q55 55 50 97Q45 55 3 50Q45 44 50 3',white,'#ef9b38',6));
 function sceneContent(n){
  let html=interior(n)+spots[n].map(([id,title,x,y,w,h])=>
-  '<button class="spot" id="'+id+'" aria-label="'+title+'" style="'+place(x,y)+'width:'+w+'%;height:'+h+'%"></button>'+
+  '<button class="spot" id="'+id+'" '+(n===11?bakeryPick(id):'')+'aria-label="'+title+'" style="'+place(x,y)+'width:'+w+'%;height:'+h+'%"></button>'+
   '<div class="spark" style="'+place(x+w*.68,y+2)+'">'+star+'</div>').join('');
+ if(n===11)html+=ovenView();
  if(n===10)html+=bathScene();
  html+=roomFX(n);if(!n)html+=broadcast();
  if(n===1){
@@ -124,7 +126,7 @@ function render(){
   round('prev','left','Sebelumnya','left:.6%')+round('next','right','Berikutnya','right:.6%')+
   round('people','people','Teman','left:1.5%')+round('bag','bag','Tas','right:1.5%')+
   round('decor','house','Perabot','left:10%;top:auto;bottom:3%')+
-  (n===3?'<button id="coins">'+coin+state.coins+'</button>':'')+
+  (n===3||n===11?'<button id="coins">'+coin+state.coins+'</button>':'')+
   (n===1?round('recipes','book','Resep','right:10%;top:auto;bottom:3%'):'')+
   '<button id="tidy" aria-label="Rapikan">'+icon('trash')+'</button>';
  el('bag').dataset.count=state.bag.length;
@@ -296,6 +298,8 @@ function act(id){
  if(racks[id])return openRack(id);
  if(['people','bag','decor'].includes(id))return toggleTray(id);
  switch(id){
+ case 'oven':return openOven();
+ case 'register':return bakeryOrder();
  case 'bath':case 'shower':case 'tap':case 'flush':case 'bathTowel':return bathroom(id);
  case 'more':decorPage=(decorPage+1)%Math.ceil(catalog.length/5);drawTray();return;
  case 'next':case 'prev':rack='';drawRack();return camera.step(id==='next'?1:-1);
@@ -335,7 +339,8 @@ function act(id){
  case 'sink':state.water=!state.water;break;
  case 'float':fishNow();return;
  case 'sea':if(state.cast)return fishNow();say('Seret pancing ke laut, lalu ketuk pelampung saat bergerak.');return;
- case 'coins':case 'sell':say('Jual ikan, gelang, atau masakan dengan menyeretnya ke kasir.');return;
+ case 'coins':if(state.room===11)return bakeryOrder();
+ case 'sell':say('Jual ikan, gelang, atau masakan dengan menyeretnya ke kasir.');return;
  case 'help':
   show('Yuk, main bareng!','<p>Geser ke samping untuk menjelajah. Mau pindah rumah? Bawa temanmu ke ikon peta!</p><p>Seret benda ke tangan, makanan ke mulut, dan pakaian ke badan. Ketuk bola di tangan untuk mengoper. Seret teman ke teman lain untuk menyapa.</p><p>Ketuk rumah kecil di bawah. Cari mainan di halaman 3 dan 4. Di kamar mandi, coba apungkan bebek!</p>'+pill('reset','Atur ulang')+pill('done','Main','heart'));return;
  default:tray='';rack='';
@@ -408,6 +413,7 @@ function source(node){
  case 'loose':return {kind,item:itemBy(ref),k:itemBy(ref).k};
  case 'hand':k=a[side];break;
  case 'stock':k=state.stock[ref][side];break;
+ case 'supply':case 'baked':k=ref;break;
  case 'pan':k=state.pan;break;
  case 'decor':k=catalog[ref];break;
  case 'bag':k=state.bag[ref];break;
@@ -427,6 +433,7 @@ function take(src,replacement=null){
   if(inMarket(src.ref))state.coins--;
   else {state.stock[src.ref][src.side]=replacement;return}
   break;
+ case 'baked':state.oven=null;break;
  case 'pan':state.pan=null;break;
  }
  if(replacement)put(replacement);
@@ -457,6 +464,7 @@ function hit(src,x,y){
   const cell=[...el('cabinet').querySelector('.shelves').children].findIndex(t=>inside(t,x,y));
   return {type:'store',cell,node:el('cabinet')};
  }
+ if(id==='oven'&&['banana','egg'].includes(k))return {type:'bake',node:el(id)};
  if(id==='bath'&&['boat','duck'].includes(k))return {type:'floatToy',node:el(id)};
  if(id==='tap'&&state.tap&&!furnishings.includes(k))return {type:'wash',node:el(id)};
  if(k==='rod'&&id==='sea'||id==='sell'||id==='pan'&&recipes.some(pair=>pair.slice(0,2).includes(k)))return {type:id,node:el(id)};
@@ -504,6 +512,7 @@ function drop(src,x,y,t){
   if(pos<0)return say('Rak sudah penuh. Ambil satu dulu, yuk!');
   take(src);stock[pos]=k;return;
  }
+ case 'bake':return bake(src);
  case 'pan':{
   if(kind==='pan')return;
   if(!state.pan){take(src);state.pan=k;tone();return}
@@ -513,7 +522,7 @@ function drop(src,x,y,t){
  }
  case 'sea':fishNow();return;
  case 'sell':{
-  const price=k==='fish'?3:k==='beads'?4:recipes.some(row=>row[2]===k)?5:0;
+  const price=k==='fish'?3:k==='beads'?4:k==='loaf'||recipes.some(row=>row[2]===k)?5:0;
   if(!price)return say('Kasir menerima ikan, gelang, dan masakan.');
   take(src);state.coins+=price;say('Hore, laku! +'+price+' koin');burst(91,45,'sun');tone([784,988,1175]);return;
  }
@@ -568,6 +577,7 @@ function drop(src,x,y,t){
 }
 function tapSource(src,node){
  const {kind,ref,a,item,k}=src;
+ if(kind==='baked')return openOven();
  if(kind==='hand'&&k==='ball'&&passBall(src))return;
  if(kind==='mood'){current().mood=+ref;tray='';burst(current().x,current().y-39);render();return}
  if(kind==='friend'){state.active=a.id;if(!here(a))stand(a,slot(true));camera.center(a.x,a.y-20);tray='';render();return}
@@ -708,7 +718,10 @@ function finish(ev){
   if(ev.type!=='pointerup'||!dest){render();return}
   const room=Number(dest.dataset.cmd.split(':')[1]);
   if(d.src.kind==='stock'&&inMarket(d.src.ref)&&!state.coins){render();say('Koin habis');return}
-  if(!d.src.a&&d.src.kind!=='loose'&&state.items.filter(o=>o.room===room).length>=18){
+  // Furniture also moves every object resting on it.
+  const incoming=d.src.a||d.src.item?.room===room?0:1+(d.src.item?
+   state.items.filter(o=>o.support===d.src.item.id).length:0);
+  if(incoming&&state.items.filter(o=>o.room===room).length+incoming>18){
    render();say('Ruangan penuh');return;
   }
   move(room);
@@ -735,7 +748,7 @@ function finish(ev){
   if(d.src.kind==='friend')tip(d.src.a);
  }
  if(d.src.a&&t.type==='bath')speak(d.src.a,'Byur! Ambil bebek dari lemari, yuk!');
- if(t.type==='eat')speak(t.b,'Mmm, enak! Terima kasih!');
+ if(t.type==='eat'&&!serveOrder(t.b,d.src.k))speak(t.b,'Mmm, enak! Terima kasih!');
  if(t.type==='dress')speak(t.b,'Wah, aku suka baju ini!');
  if(t.type==='eat')react(t.b,'eat',d.src.k);
  if(t.type==='pan'&&!state.pan)objects.querySelector('[data-kind][style*="left:62%"]')?.classList.add('cooked');

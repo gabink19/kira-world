@@ -47,7 +47,7 @@ async function run(){
   const loose=k=>'[data-kind="'+k+'"]';
   const person=id=>pick('person:'+id);
   const actor=async id=>(await state()).actors[id];
-  const go=async i=>{await tap('#map');if(i<3)await cmd('area:0');await cmd('room:'+i);await page.waitForTimeout(240)};
+  const go=async i=>{await tap('#map');if(i<3)await cmd('area:0');if(i===3)await cmd('area:1');await cmd('room:'+i);await page.waitForTimeout(240)};
   await drag(loose('ball'),95,90);assert.deepEqual((await state()).bag,['ball']);
   await drag(person(0),41,60);assert.equal((await actor(0)).pose,'sit');
   await drag(person(1),72,65,99);assert.equal((await state()).room,1);

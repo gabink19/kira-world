@@ -3,6 +3,18 @@
 // a single screen may contain the end of one room and the start of the next.
 const camera={
  zoom:1,x:0,y:0,width:0,height:0,nextRoom:-1,frame:0,
+ // Keep at most the two adjacent backgrounds ready for the next swipe.
+ nearby:new Map(),
+ warm(){
+  const urls=[-1,1].map(adjacent).filter(n=>n!==null).map(backdrop);
+  for(const url of this.nearby.keys())if(!urls.includes(url))this.nearby.delete(url);
+  for(const url of urls)if(!this.nearby.has(url)){
+   const image=new Image();
+   image.decoding='async';image.src=url;
+   this.nearby.set(url,image);
+   image.decode().catch(()=>this.nearby.delete(url));
+  }
+ },
  get limitX(){return this.width-this.viewport},
  get limitY(){return this.height-this.viewportHeight},
  resize(zoom=1){
@@ -27,26 +39,28 @@ const camera={
  paint(){
   this.bound();
   if(el('prev')){
-  el('prev').disabled=this.x<=0&&adjacent(-1)===null;
-  el('next').disabled=this.x>=this.limitX&&adjacent(1)===null;
+   el('prev').disabled=this.x<=0&&adjacent(-1)===null;
+   el('next').disabled=this.x>=this.limitX&&adjacent(1)===null;
   }
   const next=el('neighbor');
   const direction=this.x<0?-1:this.x>this.limitX?1:0;
+  // Both layers must meet on a physical pixel, even with fractional zoom.
+  const snap=x=>Math.round(x*devicePixelRatio)/devicePixelRatio;
   const translate=x=>'translate3d('+x+'px,'+(-this.y)+'px,0)';
-  world.style.transform=translate(-this.x);
+  world.style.transform=translate(snap(-this.x));
   if(!direction){next.style.visibility='hidden';return}
   const n=adjacent(direction);
   if(n!==this.nextRoom){
    this.nextRoom=n;
-   next.style.backgroundImage='url('+backdrop(n)+')';
    next.classList.toggle('shadow',n===7&&!!state.shadow);
-   const content=sceneContent(n)+state.actors.filter(a=>a.room===n).map(character).join('')+
+   const content='<div class="previewScene" style="background-image:url('+backdrop(n)+')">'+sceneContent(n)+'</div>'+
+    state.actors.filter(a=>a.room===n).map(character).join('')+
     state.items.filter(o=>o.room===n).map(loose).join('');
    next.innerHTML=content.replace(/ id="/g,' data-preview="').replace(/ data-pick="/g,' data-source="').replace(/ data-kind="/g,' data-object="');
    next.querySelectorAll('button').forEach(b=>b.tabIndex=-1);
   }
   next.style.visibility='visible';
-  next.style.transform=translate(direction*this.width-this.x);
+  next.style.transform=translate(direction*Math.floor(this.width*devicePixelRatio)/devicePixelRatio+snap(-this.x));
  },
  // Rebase the coordinates under a finger without moving either background.
  focus(sx){

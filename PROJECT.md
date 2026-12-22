@@ -2,12 +2,12 @@
 
 Kira World adalah game rumah boneka Android bertema Indonesia. Pemain bebas memindahkan 18 karakter dan barang antarlokasi, merawat Oyen, memasak, berdagang, dan menata Studio Kira. Seluruh permainan berjalan offline. Koin hanya berlaku di dalam game.
 
-Dokumen ini mengacu pada pengembangan lokal v0.8.0 di `/FD/kira-world`. Lihat [README](README.md) untuk kontrol dan resep, serta [ART](ART.md) untuk detail ilustrasi tiap lokasi.
+Dokumen ini mengacu pada pengembangan lokal v0.8.1 di `/FD/kira-world`. Lihat [README](README.md) untuk kontrol dan resep, serta [ART](ART.md) untuk detail ilustrasi tiap lokasi.
 
 | Konfigurasi | Nilai |
 | --- | --- |
 | ID aplikasi | `id.gabink.kiraworld` |
-| Versi APK | `0.8.0` dengan `versionCode 11` |
+| Versi APK | `0.8.1` dengan `versionCode 12` |
 | Android | Minimum 8.0 (API 26), target dan compile SDK 35 |
 | Tampilan | WebView layar penuh, orientasi `sensorLandscape` |
 | Karakter | Kira, Bima, Ayu, Danu, Nia, Raka dan 12 teman di `nusantara.js` |
@@ -52,7 +52,7 @@ Dokumen ini mengacu pada pengembangan lokal v0.8.0 di `/FD/kira-world`. Lihat [R
 | 5 | Studio Kira | `studio.png` | Tata perabot, ganti warna, dan letakkan barang di rak |
 | 6 | Pendopo | `pendopo.png` | Kendang, lentera |
 | 7 | Panggung wayang | `panggung.png` | Ketuk gunungan untuk pentas |
-| 8 | Teras kunang-kunang | `teras.png` | Kunang-kunang, lentera |
+| 8 | Teras kunang-kunang | `siang.png` / `teras.png` | Kunang-kunang, lentera |
 | 9 | Kebun atas | `kebun.png` | Pisang dan kelapa |
 | 10 | Kamar mandi | `mandi.png` | Bak, pancuran, wastafel dan delapan benda di lemari |
 | 11 | Kedai Roti | `kedai.png` | Seret pisang dan telur ke oven, ambil roti dan layani teman |
@@ -67,6 +67,12 @@ Dokumen ini mengacu pada pengembangan lokal v0.8.0 di `/FD/kira-world`. Lihat [R
 ### Batas lokasi
 
 Sejak 0.8.0, enam entri `landmarks` di homes.js menentukan urutan kartu dan rute. Setiap ID muncul sekali. `adjacent()` mengembalikan null di ujung. Kamera membatasi posisi saat digeser, diperbesar, diubah ukurannya atau saat pemain membawa benda. Peta tetap bisa memindahkan teman dan barang lintas lokasi. Uji dua arah dan batas luar lewat tests/scroll.cjs, lalu uji membawa benda lewat tests/village.cjs. Versi 0.7.0 sudah terbit sebelum pemisahan lokasi.
+
+### Peta dan perpindahan ruang 0.8.1
+
+Rilis 0.8.0 memisahkan enam lokasi. Pada versi lokal 0.8.1, `camera.warm()` memuat paling banyak dua latar tetangga, tanpa melintasi batas lokasi. Posisi gambar mengikuti piksel fisik. Lapisan `.previewScene` menerima filter yang sama dengan `#scene` dan tidak mengubah warna aktor. Latar ID 8 mengikuti pilihan waktu pemain.
+
+Jalankan `KIRA_CAPTURE=1 node tests/interiors.cjs` untuk memeriksa 13 sambungan, ketinggian lantai dan pencahayaan. Gunakan `node tests/welcome.cjs` untuk menguji pemuatan aset dan tombol peta pada empat ukuran layar. Pada perangkat, uji geser perlahan, zoom, ganti waktu dan lepaskan benda tepat di sambungan.
 
 ### Kedai dan progres
 

@@ -1,5 +1,5 @@
 'use strict';
-const version='0.8.0';
+const version='0.8.1';
 let updateVersion='',checking=false,downloadPercent=-1,offerPending=false;
 function boot(){
  const intro=el('intro'),splash=el('splash');
@@ -17,25 +17,26 @@ function boot(){
  intro.onclick=enter;
  if(splash.complete)begin();
  else {splash.onload=begin;splash.onerror=enter}
- for(const src of ['kampung.png','judul.png']){const image=new Image();image.src=src}
+ for(const src of ['peta.png','judul.png','lencana.png','papan.png']){const image=new Image();image.src=src}
 }
 function welcome(){
  hush();chatRoom=-1;clearUI();stage.classList.add('starting');showMap(true);
 }
-function mapBadge(art){return '<b class="mapBadge">'+art+'</b>'}
+function mapBadge(i){
+ return '<b class="mapBadge" aria-hidden="true"><i style="background-position:'+i%3*50+'% '+Math.floor(i/3)*50+'%"></i></b>';
+}
 function showMap(home=false){
- const badges=[icon('house'),picture('melon'),picture('banana'),picture('drum'),picture('cameraToy'),picture('shell')];
  panel.className='island'+(home?'':' atlas');
- const head=home?'<button data-cmd="check"><span>Periksa update</span></button>':round('close','close','Tutup','');
- panel.innerHTML='<img class="terrain" src="kampung.png" alt="">'+
+ const head=home?'<button data-cmd="check">'+mapBadge(6)+'<span>Periksa update</span></button>':'<button id="close">Tutup</button>';
+ panel.innerHTML='<img class="terrain" src="peta.png" alt="">'+
   '<header><img class="brand" src="judul.png" alt="Kira World">'+head+'</header>'+
   landmarks.map(([name,x,y,ids],i)=>{
    const cmd=ids.length===1?'room:'+ids[0]:'area:'+i;
    return '<button class="landmark place'+i+(ids.includes(state.room)?' current':'')+'" data-cmd="'+cmd+'" aria-label="'+name+'" style="'+place(x,y)+'"><span>'+
-    mapBadge(badges[i])+name+(ids.length>1?icon('right'):'')+'</span></button>';
+    mapBadge(i)+name+(ids.includes(state.room)?mapBadge(7):'')+'</span></button>';
   }).join('')+
   '<div id="destinations" hidden></div>'+
-  (home?'<button class="resume" data-cmd="visit:'+state.room+'">'+mapBadge(face(current()))+'Main lagi · '+rooms[state.room]+icon('play')+'</button><small class="version">v'+version+'</small>':'');
+  (home?'<button class="resume" data-cmd="visit:'+state.room+'">'+mapBadge(8)+'Main lagi · '+rooms[state.room]+'</button><small class="version">v'+version+'</small>':'');
  shade.hidden=false;
  if(home){updateButton();offerUpdate()}
 }
@@ -44,8 +45,8 @@ function chooseArea(i){
  const dest=el('destinations');
  dest.hidden=false;
  dest.innerHTML='<section><h2>'+name+'</h2>'+ids.map(id=>tile('room:'+id,rooms[id],
-  '<img src="'+backdrop(id)+'" alt="">'+mapBadge(icon(id===state.room?'heart':'right')),id===state.room)).join('')+
-  '<button class="areaBack" aria-label="Kembali ke peta" data-cmd="areas">'+icon('close')+'</button></section>';
+  '<img src="'+backdrop(id)+'" alt="">'+mapBadge(id===state.room?7:8),id===state.room)).join('')+
+  '<button class="areaBack" aria-label="Kembali ke peta" data-cmd="areas">Tutup</button></section>';
 }
 function mapTarget(x,y){
  let target=document.elementFromPoint(x,y)?.closest('[data-cmd]');

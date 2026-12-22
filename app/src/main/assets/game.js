@@ -2,7 +2,7 @@
 const el=id=>document.getElementById(id);
 const rooms=['Ruang keluarga','Dapur','Kamar tidur','Pasar pagi','Pantai','Studio Kira','Pendopo','Panggung wayang','Teras kunang-kunang','Kebun atas','Kamar mandi','Kedai Roti','Warung Teh','Rumah Anggrek','Balai Gamelan','Studio Foto','Ruang Lukis','Dermaga','Kios Es'];
 const backgrounds=['ruang','dapur','kamar','pasar','pantai','studio','pendopo','panggung','teras','kebun','mandi','kedai','warung','bunga','gamelan','foto','lukis','dermaga','eskrim'];
-const backdrop=n=>backgrounds[n]+'.png';
+const backdrop=n=>(n===8&&!state.night?'siang':backgrounds[n])+'.png';
 // Coordinates are percentages of the original 2:1 scenes.
 const spots=[
  [['tv','Televisi',9,38,13,18],['sofa','Sofa',31,45,38,27],['music','Gitar',69,38,7,33],['shelf','Rak mainan',77,12,21,58],['story','Wayang',2,8,25,29]],
@@ -138,7 +138,7 @@ function render(){
   '<button id="tidy" aria-label="Rapikan">'+icon('trash')+'</button>';
  el('bag').dataset.count=state.bag.length;
  objects.innerHTML=state.actors.filter(here).map(character).join('')+state.items.filter(here).map(loose).join('');
- camera.nextRoom=-1;camera.paint();
+ camera.nextRoom=-1;camera.paint();camera.warm();
  if(drag?.moved&&drag.code)stage.querySelectorAll('#world [data-pick],#neighbor [data-source]').forEach(node=>{
   if((node.dataset.pick||node.dataset.source)===drag.code)node.classList.add('lifted');
  });

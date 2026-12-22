@@ -46,13 +46,27 @@ async function run(){
   await page.tap('[data-pick="stock:midDrawer:0"]');
   await page.reload();await require('./enter.cjs')(page);
   assert.equal(await page.evaluate(()=>state.stock.midDrawer[0]),null);
-  for(const room of [0,1,2,6,8]){
+  for(const room of await page.evaluate(()=>routes.flatMap(route=>route.slice(0,-1)))){
    await page.evaluate(n=>{move(n);camera.scroll(stage.clientWidth*.49)},room);
    await page.waitForTimeout(420);
    const tops=await page.evaluate(()=>[...document.querySelectorAll('.boards')].map(el=>el.getBoundingClientRect().top));
    assert.equal(tops.length,2);assert.equal(tops[0],tops[1]);
    await shot('link'+room);
+   assert(await page.evaluate(()=>{
+    const a=scene.getBoundingClientRect(),b=document.querySelector('.previewScene').getBoundingClientRect();
+    return Math.abs(a.right-b.left)<=1&&getComputedStyle(scene).filter===getComputedStyle(document.querySelector('.previewScene')).filter;
+   }));
+
   }
+  assert(await page.evaluate(()=>{
+   move(8);camera.resize(1.28);camera.scroll(stage.clientWidth*.49);
+   if(!scene.style.backgroundImage.includes('siang.png'))return false;
+   act('time');
+   const preview=document.querySelector('.previewScene');
+   return scene.style.backgroundImage.includes('teras.png')&&
+    getComputedStyle(scene).filter===getComputedStyle(preview).filter&&
+    Math.abs(scene.getBoundingClientRect().right-preview.getBoundingClientRect().left)<=1;
+  }));
   assert.deepEqual(errors,[]);
   console.log('OK map, greetings, TV chat, storage animations, drawer saves, connected floors');
  }finally{await browser.close()}

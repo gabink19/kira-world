@@ -2,9 +2,9 @@
 body{margin:0;overflow:hidden;display:grid;place-items:center;height:100vh;background:#623b37;color:#532e29;font-family:'Trebuchet MS',sans-serif;font-weight:700;touch-action:none}
 #stage{--u:min(1vw,2vh);font-size:calc(var(--u)*1.85);position:relative;width:100vw;height:100vh;overflow:hidden;isolation:isolate}
 #scene,#objects,#shade,#tools{position:absolute;inset:0}
-#scene{background-size:100% 100%;transition:filter .45s}
-.night #scene{filter:brightness(.61) saturate(.78)}
-.night #scene:after{content:'';position:absolute;inset:0;background:#35257840;pointer-events:none}
+#scene,.previewScene{position:absolute;inset:0;background-size:100% 100%}
+.night :is(#scene,.previewScene){filter:brightness(.61) saturate(.78)}
+.night :is(#scene,.previewScene):after{content:'';position:absolute;inset:0;background:#35257840;pointer-events:none}
 #tools,#objects{pointer-events:none}
 button{font:inherit;color:inherit;border:none;margin:0;padding:0;cursor:pointer;background:none;touch-action:none;pointer-events:auto}
 svg{width:100%;height:100%;display:block;pointer-events:none}
@@ -139,7 +139,6 @@ p{line-height:1.4;margin:.8em auto}
 }
 #world,#neighbor{will-change:transform;overflow:hidden}
 #neighbor *{pointer-events:none!important}
-.night #neighbor{filter:brightness(.61) saturate(.78)}
 #panel{width:min(72%,138vh)}
 #zoom{right:16.5%;background:#c4f2ea}
 #prev,#next{opacity:.82;top:42%}
@@ -251,18 +250,11 @@ p{line-height:1.4;margin:.8em auto}
 #stopDelivery{position:absolute;right:3%;top:5%;width:3em;height:3em;padding:.5em}
 
 /* Keep destination hit boxes attached to the art across landscape ratios. */
-#panel.island{width:100%;height:100%;max-height:none;border:0;border-radius:0;padding:0;box-shadow:none;font-size:min(1.68vw,3.15vh);animation:none;overflow:hidden;background:#bad989}
+#panel.island{width:100%;height:100%;max-height:none;border:0;border-radius:0;padding:0;box-shadow:none;font-size:min(1.68vw,3.15vh);animation:none;overflow:hidden;background:#bec79e}
 .terrain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .island header{position:absolute;inset:.9% 1.6% auto;display:flex;align-items:center;justify-content:space-between;pointer-events:none;z-index:2}
 .island header .brand{display:block;width:min(22vw,36vh);height:auto;filter:drop-shadow(0 .15em .13em #43210f44);transform:rotate(-3deg)}
 #panel.island #close{position:static;width:2.45em;height:2.45em}
-.island header button,.island .resume,.landmark span{background:#fff6da;border:.13em solid #65361f;border-radius:2em;box-shadow:inset 0 -.17em #ffd896,0 .13em #63331c,0 .28em .38em #51241655;padding:.48em 1em .55em;white-space:nowrap}
-.island header button{font-size:.85em}
-.landmark{position:absolute;width:25%;height:30%;transform:translate(-50%,-84%);display:flex;justify-content:center;align-items:end}
-.landmark span{display:flex;gap:.46em;align-items:center;pointer-events:none;transition:scale .16s}
-.landmark i{display:block;width:.72em;height:.72em;background:#1aad82;border:.12em solid #234e3c;border-radius:50%}
-.landmark:active span,.landmark.target span{scale:1.1;background:#ffe573}
-.island .resume{position:absolute;bottom:1.4%;left:50%;transform:translateX(-50%);font-size:.94em;background:#1c7769;color:white;box-shadow:inset 0 -.2em #145e54,0 .13em #563125;border-color:#fff6da}
 .version{position:absolute;bottom:2%;right:2%;font-size:.76em;color:white;text-shadow:0 .1em .18em #163238}
 #destinations{position:absolute;inset:0;background:#3b251f88;display:grid;place-items:center;z-index:4}
 #destinations section{position:relative;display:grid;grid-auto-flow:column;gap:.7em;padding:3.8em 1em 1em;border-radius:1.6em;background:#fff4d9;border:.2em solid;box-shadow:0 .35em #60331b}
@@ -270,7 +262,6 @@ p{line-height:1.4;margin:.8em auto}
 #destinations .tile{width:15em;gap:.5em}
 #destinations img{width:100%;aspect-ratio:2;border-radius:.8em}
 #destinations .target{background:#94edb4;outline:.23em solid white}
-.areaBack{position:absolute;right:-.8em;top:-.8em;width:2.8em;height:2.8em;background:#ff997d;border:.16em solid;border-radius:50%;padding:.52em}
 #neighbor [data-preview=screen]{position:absolute;left:10.1%;top:40%;width:10.9%;height:12.4%;overflow:hidden;background:#8ccae2}
 #neighbor [data-preview=screen] span{position:absolute;inset:0}
 #neighbor [data-preview=screen] span:not(:first-child){display:none}
@@ -307,7 +298,7 @@ p{line-height:1.4;margin:.8em auto}
 .activities .tile:nth-child(3n+2){background:#c2eaff}
 .activities .tile:nth-child(3n){background:#ffd3e6}
 #toast{background:#fff5a9;color:#64331e}
-#stage:not(.night) #scene,#stage:not(.night) #neighbor{filter:saturate(1.12) brightness(1.025)}
+#stage:not(.night) #scene,#stage:not(.night) .previewScene{filter:saturate(.96)}
 #tray.people .groups [aria-pressed=true]{background:#68edd5}
 
 /* One wooden deck, with the illustrated rugs visible through the floor finish. */
@@ -352,37 +343,16 @@ p{line-height:1.4;margin:.8em auto}
 #cabinet.fitted.railRight .rail{right:auto;left:102%}
 
 /* Painted wayfinding signs and character speech. */
-.island .place0{--paint:#ffafa0}.island .place1{--paint:#ffda65}.island .place2{--paint:#a0e97e}
-.island .place3{--paint:#ffc282}.island .place4{--paint:#d5b6ff}.island .place5{--paint:#89e7ef}
-.island .landmark span,.island .resume,.island header button,.areaBack{
- display:flex;align-items:center;gap:.5em;padding:.32em .88em .36em .39em;
- background:linear-gradient(#fffdf0 8%,#fff6d9 60%,var(--paint,#ffcb74));
- border:.14em solid #643725;box-shadow:inset 0 .12em white,inset 0 -.2em #7a350f20,0 .16em #693923,0 .32em .35em #603a2544;
- font-weight:900;color:#502821;transition:scale .16s}
-.mapBadge{flex:none;display:block;width:2.04em;height:2.04em;padding:.21em;background:var(--paint,#fff0aa);border:.12em solid #753a28;border-radius:50%;box-shadow:inset 0 .15em #ffffff96}
-.landmark span>svg,.island .resume>svg{height:1.15em;width:1.15em;margin-left:-.34em;margin-right:-.44em}
-.island .landmark.current span{outline:.18em solid white;background:linear-gradient(white,#b1ffcb)}
-.current .mapBadge:after{content:'';position:absolute;left:1.7em;top:-.05em;width:.6em;height:.6em;border-radius:100%;background:#35cf80;border:.12em solid #235843;box-shadow:0 0 0 .1em white}
-.landmark span{position:relative}
-.island .landmark:active span,.island .landmark.target span{scale:1.08;background:#ffed8a}
-.island .resume{color:white;background:linear-gradient(#21c3a0,#097768);border-color:#fffdf1;bottom:1.9%;padding:.28em 1.3em .32em .36em;text-shadow:0 .11em #185f49}
-.resume .mapBadge{width:2.4em;height:2.4em;padding:0;overflow:hidden}
-.island header button[data-cmd=check]{padding:.5em 1em .6em .56em;--paint:#83e5f6}
-.island header button[data-cmd=check]:before{content:'↻';display:grid;place-items:center;width:1.45em;height:1.45em;background:#007f88;color:white;font-size:1.23em;border-radius:50%;line-height:1}
-.island header #close,.island .areaBack{background:#ff997d;padding:.58em}
 #destinations section{background:linear-gradient(#fffce5,#ffe2ac);box-shadow:0 .33em #744324,0 .8em 1em #3b211f55,inset 0 .22em white}
 #destinations .tile{padding:.38em .38em .65em;box-shadow:0 .21em #af663f;background:#fffaf1}
 #destinations .tile.selected{background:#baffde}
 #destinations .tile img{border:.11em solid #713e2e}
-#destinations .mapBadge{position:absolute;top:-.5em;right:-.42em;background:#ffdd65}
 #destinations .tile.target{background:#90eeac;outline:.23em solid white}
 .island .resume:active,.island header button:active,.island .areaBack:active{scale:.95}
 #speech{position:absolute;transform:translate(-50%,-100%);z-index:166;width:max-content;max-width:min(17em,40vw);padding:.48em .83em .6em;border-radius:1em;background:#fffef6;border:.15em solid #613923;box-shadow:0 .18em #663e2944;pointer-events:none;text-align:center;line-height:1.24;font-size:.94em;animation:talk .2s ease-out}
 #speech strong{display:block;color:#a34337;margin-bottom:.1em}
 #speech:after{content:'';position:absolute;left:var(--tip);bottom:-.47em;width:.72em;height:.72em;background:#fffef6;border:solid #613923;border-width:0 .15em .15em 0;transform:translateX(-50%) rotate(45deg)}
 @keyframes talk{from{scale:.9;opacity:0}}
-#destinations .mapBadge svg{width:100%;height:100%}
-#destinations .mapBadge{top:.75em;right:.75em;box-shadow:0 .12em #65361f55,inset 0 .13em #fff6b6}
 #cabinet.fitted{box-shadow:inset 0 0 0 .18em #ffebb248,0 .24em #663b27,0 .4em .7em #421c153d}
 #cabinet.fitted.fridge{box-shadow:inset 0 0 0 .24em #92dcc2,0 .24em #427360,0 .4em .7em #421c153d}
 #cabinet.fitted.smallRack{border-color:#7c472d;background:linear-gradient(90deg,#885136,#aa653c 9% 91%,#885136)}
@@ -409,3 +379,43 @@ p{line-height:1.4;margin:.8em auto}
  @keyframes riseBread{from{transform:translateY(20%) scale(.45)}75%{transform:scale(1.1)}}
 }
 #prev:disabled,#next:disabled{opacity:0;pointer-events:none}
+
+/* Two stitched button faces and nine individual illustrations. */
+.landmark{position:absolute;width:27%;height:33%;transform:translate(-50%,-85%);display:flex;justify-content:center;align-items:end}
+.island .landmark span,.island .resume,.island header button,.island .areaBack{
+ display:flex;align-items:center;justify-content:center;gap:.45em;white-space:nowrap;
+ background:transparent url(papan.png) center top/100% 200% no-repeat;
+ color:#482f22;font-weight:900;box-shadow:none;border:0;border-radius:0;
+ height:3.3em;padding:.15em 1.2em 0;transition:scale .16s;line-height:1}
+.landmark span{position:relative;min-width:12em;pointer-events:none}
+.landmark:active span,.landmark.target span{scale:1.08}
+.mapBadge,.mapBadge i{display:block;width:1.95em;height:1.95em;flex:none;pointer-events:none}
+.mapBadge i{width:100%;height:100%;background:url(lencana.png) no-repeat;background-size:300% 300%}
+.landmark.current .mapBadge:last-child{position:absolute;right:-.2em;top:.08em;width:1.45em;height:1.45em;filter:drop-shadow(0 1px 1px white)}
+.island .resume{position:absolute;bottom:.25%;left:50%;transform:translateX(-50%);background-position:center bottom;color:#fff9e6;padding:0 1.45em .13em;font-size:.96em}
+.resume .mapBadge{width:1.22em;height:1.22em;filter:brightness(0) invert(1)}
+.island header button{font-size:.88em}
+.island header .mapBadge{width:1.55em;height:1.55em}
+#panel.island #close,.island .areaBack{width:6em;height:3em;font-size:.94em}
+.island .areaBack{position:absolute;right:.4em;top:.15em}
+#destinations .mapBadge{position:absolute;top:.75em;right:.75em;width:1.8em;height:1.8em;background:#fff6e4;border-radius:50%;padding:.28em}
+#destinations section{background:#f7ecd1;box-shadow:0 .25em #76553f}
+.island header .brand{width:min(18vw,30vh);filter:saturate(.65)}
+/* Common ground covers the joins, fading back to the original furnishings. */
+.interior.market{--board:#e9b376;--timber:#b56534;--trim:#efb968;--line:#703d26;--edge:#e6b888}
+.interior.coast{--timber:#b57945;--trim:#efd296;--line:#78432e;--edge:#c1d9cd}
+.interior.coast .beam{display:none}
+.interior.coast .boards{background:radial-gradient(ellipse at 50% 20%,#fff2c4aa,transparent 70%),linear-gradient(#eebb78,#f9d895 40%,#efc581);box-shadow:none}
+.coast .boards:before,.coast .boards:after{display:none}
+.interior:is(.market,.coast) .boards{inset:65% 0 0;mask:linear-gradient(transparent,#000 46%),linear-gradient(90deg,#000,transparent 12% 88%,#000)}
+.interior:is(.market,.coast):before{background:linear-gradient(90deg,var(--edge),transparent 5% 95%,var(--edge))}
+.interior:is(.market,.coast) .pillar{width:1.65%;height:74%}
+.interior.pohon .pillar:before{height:20%;width:350%;border-radius:0;background:radial-gradient(ellipse 55% 26% at 12% 68%,#80ae51 90%,#496830 94%,transparent 100%),radial-gradient(ellipse 65% 36% at 30% 29%,#5a923c 92%,#364f21 96%,transparent 100%);top:-2%}
+
+.interior.coast .pillar{top:-3%;width:8%;height:80%;background:transparent url(kelapa.png) right center/200% 100% no-repeat}
+.interior.coast .pillar.end{transform:none;background-position:left center}
+.interior.coast .pillar:before,.interior.coast .pillar:after{display:none}
+.coast.room17 .pillar:not(.end),.coast.room18 .pillar.end{display:none}
+#destinations .tile{background:transparent url(papan.png) center 12%/100% 245% no-repeat;border:none;box-shadow:none;padding:.85em .8em 1.12em}
+#destinations .tile:is(.selected,.target){background:transparent url(papan.png) center 89%/100% 245% no-repeat;color:white}
+#destinations .mapBadge{top:1.02em;right:1.02em}

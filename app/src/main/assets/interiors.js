@@ -1,8 +1,7 @@
 'use strict';
 // The frame and floor use the same coordinates on both sides of a scroll.
 function interior(n){
- if([3,4,12,17,18].includes(n))return '';
- const style=[6,7,14].includes(n)?'joglo':[8,9,13].includes(n)?'pohon':'kira';
+ const style=[17,4,18].includes(n)?'coast':[11,3,12].includes(n)?'market':[6,7,14].includes(n)?'joglo':[8,9,13].includes(n)?'pohon':'kira';
  return '<div class="interior '+style+' room'+n+'"><div class="boards"></div><div class="beam"></div>'+
   '<div class="pillar"></div><div class="pillar end"></div></div>';
 }

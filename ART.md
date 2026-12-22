@@ -32,7 +32,15 @@ Latar aktif memakai `studio.png`. Ilustrasi lama tersimpan di `art/archive/studi
 
 ## Peta Kampung Kira
 
-`app/src/main/assets/kampung.png` dipakai pada pembuka dan selama bermain. Ilustrasi dibuat dengan ImageGen untuk Kira World. Enam titik tujuan di `landmarks` dalam `welcome.js` mengacu pada posisi tanah di bawah tiap bangunan dalam persen. Nama, indikator lokasi terakhir, dan pilihan ruangan ditampilkan oleh aplikasi.
+Versi 0.8.1 memakai lima ilustrasi ImageGen. Peta lama dipindah ke `art/archive/kampung.png` di luar APK.
+
+| Berkas | Penggunaan |
+| --- | --- |
+| peta.png | Kampung dengan tekstur kertas, warna sage, biru redup dan terakota. Posisi tombol di homes.js. |
+| papan.png | Dua tombol bergaris jahitan. Baris krem untuk pilihan biasa dan hijau tua untuk Main lagi serta ruangan aktif. Teks dirender terpisah. |
+| lencana.png | Sembilan ikon dalam kisi 3 × 3. Enam tujuan, pembaruan, hati dan main. |
+| siang.png | Versi siang dari teras.png. Posisi lampu dan karpet mengikuti gambar malam. |
+| kelapa.png | Dua sisi satu pohon di sambungan pantai. Sisi luar rute tetap terbuka. |
 
 ## Aset v0.5.2
 

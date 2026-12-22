@@ -1,6 +1,6 @@
 # Kira World
 
-Game rumah boneka offline bertema Indonesia untuk Android 8.0 ke atas dengan Android System WebView yang mutakhir. Versi pengembangan 0.8.0 menghadirkan 18 teman, Oyen, dan 19 ruangan di enam lokasi. Tidak ada pembayaran uang sungguhan.
+Game rumah boneka offline bertema Indonesia untuk Android 8.0 ke atas dengan Android System WebView yang mutakhir. Versi pengembangan 0.8.1 menghadirkan 18 teman, Oyen, dan 19 ruangan di enam lokasi. Tidak ada pembayaran uang sungguhan.
 
 Ikon aplikasi menampilkan Kira dan Oyen. Studio, Pendopo, Panggung wayang, Teras kunang-kunang dan Kebun atas memakai ilustrasi baru. Ketuk rak cat di Studio untuk mengubah warna perabot atau penyiram di Kebun atas untuk merawat tanaman.
 
@@ -12,7 +12,7 @@ Ketuk kasir untuk melihat siapa yang ingin memesan. Kalau kedai kosong, panggil 
 
 ## Mulai bermain
 
-Pembuka Meidiyan Creative bisa diketuk untuk dilewati. Pilih gedung atau nama ruangan di peta. Lanjut membuka ruangan terakhir. Tombol Kembali dari dalam ruangan membuka peta awal setelah panel ditutup.
+Pembuka Meidiyan Creative bisa diketuk untuk dilewati. Pilih gedung atau nama ruangan di peta. Tombol Main lagi membuka ruangan terakhir. Tombol Kembali dari dalam ruangan membuka peta awal setelah panel ditutup.
 
 - Ketuk bintang untuk bermain Cari pasangan, Ikuti nada, Pesanan teman, Susun gambar, atau Cari benda. Tiap mode punya 100 level per ruangan. Koin diperoleh saat menuntaskan level baru. Gunakan Antar barang untuk menyeret barang ke teman yang meminta.
 - Setiap ruangan memiliki satu aksi khas. Di kebun, rawat tanaman sampai menghasilkan semangka. Di teras, tangkap lima kunang-kunang. Ketuk Cuaca untuk hujan, bunga, bintang, atau cerah.
@@ -23,6 +23,8 @@ Pembuka Meidiyan Creative bisa diketuk untuk dilewati. Pilih gedung atau nama ru
 - Dari v0.6.0 atau lebih lama, pasang satu kali APK rilis yang sudah memuat updater baru. APK Uji memakai ID berbeda dan tidak bisa diperbarui dengan APK rilis.
 
 ## Keliling Kampung Kira
+
+![Peta Kampung Kira](art/preview/peta.png)
 
 Geser kiri atau kanan untuk menjelajah ruangan dalam satu lokasi. Kamera berhenti di kedua ujung dan panah yang sudah mentok menghilang. Ketuk peta atau nama ruangan untuk pindah lokasi. Kartu ruangan tersusun dari kiri ke kanan sesuai urutan berikut.
 
@@ -43,11 +45,11 @@ Geser kiri atau kanan untuk menjelajah ruangan dalam satu lokasi. Kamera berhent
 
 ## Layar dan kamera
 
-Permainan mengisi layar mendatar. Kamera mempertahankan proporsi ruangan. Sebagian sisi ruangan bisa berada di luar layar. Geser ke kiri atau kanan. Lantai kayu dan bingkai menyambungkan ruang dalam satu rumah. Saat membawa benda di tepi layar, kamera berhenti sebentar ketika ruang berikutnya sudah sejajar. Posisi vertikal tetap terkunci saat bermain, termasuk saat diperbesar. Gunakan kaca pembesar untuk memperbesar atau mengembalikan tampilan. Geser perlahan dan lepaskan untuk berhenti di antara dua ruangan. Ketuk benda di sisi mana pun. Setiap ketukan panah menggeser pandangan 38% lebar layar.
+Permainan mengisi layar mendatar. Kamera mempertahankan proporsi ruangan. Sebagian sisi ruangan bisa berada di luar layar. Geser ke kiri atau kanan. Lantai kayu menyambungkan ruangan dalam satu rumah. Di pantai, ikuti pasir melewati pohon kelapa. Ketuk ikon matahari atau bulan di Teras kunang-kunang untuk melihat perubahan langit. Saat membawa benda di tepi layar, kamera berhenti sebentar ketika ruang berikutnya sudah sejajar. Posisi vertikal tetap terkunci saat bermain, termasuk saat diperbesar. Gunakan kaca pembesar untuk memperbesar atau mengembalikan tampilan. Geser perlahan dan lepaskan untuk berhenti di antara dua ruangan. Ketuk benda di sisi mana pun. Setiap ketukan panah menggeser pandangan 38% lebar layar.
 
 ## Cara bermain
 
-- Peta menampilkan enam tujuan dengan ikon berwarna. Tanda hijau menunjukkan lokasi sekarang. Pilih rumah, lalu ketuk kartu bergambar untuk masuk. Kartu dengan hati menandai ruanganmu.
+- Peta menampilkan enam tujuan dengan ikon berwarna. Hati merah menunjukkan lokasi sekarang. Pilih rumah, lalu ketuk kartu bergambar untuk masuk. Kartu dengan hati menandai ruanganmu.
 - Ketuk teman untuk membaca idenya lewat balon percakapan. Seret teman ke teman lain untuk saling menyapa. Coba nyalakan TV dan perhatikan komentar mereka saat acaranya berganti.
 - Ketuk pintu lemari atau kulkas, tunggu pintunya berayun, lalu seret isinya. Tiga laci dapur bisa ditarik satu per satu. Coba juga laci meja rias, lemari bawah TV, atau tempat penyimpanan di bawah wastafel.
 - Taruh barang di rak yang sedang terbuka. Ketuk tanda silang untuk menutupnya. Isi tiap tempat disimpan terpisah.

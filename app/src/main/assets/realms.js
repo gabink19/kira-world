@@ -19,7 +19,7 @@ function installWorlds(){
 }
 function seedWorld(){
  const n=state.room;
- if(n<firstRealm||state.visitedRealms?.[n])return;
+ if(n<firstRealm||n>=circuitRoom||state.visitedRealms?.[n])return;
  const t=n-firstRealm;
  const layout=n===poolRoom?[[0,15,69],[1,74,61],[2,86,77],[4,30,80],[3,62,96]]:
   [[0,16,75],[1,29,91],[2,60,76],[3,73,92],[4,85,73],[5,42,79]];
@@ -29,9 +29,12 @@ function seedWorld(){
  }
  state.visitedRealms??={};state.visitedRealms[n]=true;
 }
+function realmPosition(n){
+ const tile=n>=circuitRoom?n-circuitRoom+2:(n-firstRealm)%4;
+ return (tile%2*100)+'% '+(tile>=2?100:0)+'%';
+}
 function realmTile(n){
- const tile=(n-firstRealm)%4;
- return 'background-image:url('+backdrop(n)+');background-size:200.5% 200.5%;background-position:'+(tile%2*100)+'% '+(tile>=2?100:0)+'%';
+ return 'background-image:url('+backdrop(n)+');background-size:200.5% 200.5%;background-position:'+realmPosition(n);
 }
 function puzzleImage(n,piece){
  const x=piece%4,y=Math.floor(piece/4);
@@ -41,7 +44,7 @@ function puzzleImage(n,piece){
 let design;
 function openMaker(){
  clearUI();hush();drawTray();drawRack();
- const t=Math.max(0,state.room-firstRealm);
+ const t=state.room>=circuitRoom?0:Math.max(0,state.room-firstRealm);
  design={t,i:0,m:0,f:t%7};
  panel.className='maker';
  show('Bengkel mainan','<div id="benchBody"></div>');

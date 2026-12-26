@@ -1,13 +1,13 @@
-// Check the full level generator and completion rules without rendering 13,500 boards.
+// Check the full level generator and completion rules without rendering 14,500 boards.
 const vm=require('node:vm');
 const assert=require('node:assert/strict');
 const {readFileSync}=require('node:fs');
 const sandbox={icons:{},p:()=>'',dot:()=>'',smile:()=>'',gold:'',ink:'',state:{actors:Array(20).fill({}),coins:0,wins:{}},
  sound(){},tone(){},assert};
 const asset=name=>readFileSync('app/src/main/assets/'+name+'.js','utf8');
-vm.runInNewContext(['playground','models','realms'].map(asset).join('\n')+`
+vm.runInNewContext(['art','items','playground','models','realms','vehicles'].map(asset).join('\n')+`
 const rooms=[],routes=[],backgrounds=[],spots=Array(19),outings=[],chatLines=[],lineIndex=[],cushions={};
-installWorlds();assert.equal(themes.length,27);
+installWorlds();installVehicles();assert.equal(themes.length,29);
 drawRound=playNotes=()=>{};
 won=q=>{gameRound=null};
 for(let room=0;room<themes.length;room++){
@@ -40,7 +40,7 @@ for(let room=0;room<themes.length;room++){
  }
 }
 `,sandbox);
-console.log('OK 13,500 solvable levels, 100 distinct layouts or sequences per mode and room');
+console.log('OK 14,500 solvable levels, 100 distinct layouts or sequences per mode and room');
 
 vm.runInNewContext(['art','items','playground','playthings','models'].map(asset).join('\n')+`
 const labels=new Set(),artwork=new Set();

@@ -1,6 +1,6 @@
 # Kira World
 
-Game rumah boneka offline bertema Indonesia untuk Android 8.0 ke atas dengan Android System WebView yang mutakhir. Versi pengembangan 0.12.0 menghadirkan 20 teman, Oyen, dan 27 ruangan di 14 lokasi. Tidak ada pembayaran uang sungguhan.
+Game rumah boneka offline bertema Indonesia untuk Android 8.0 ke atas dengan Android System WebView yang mutakhir. Versi pengembangan 0.13.0 menghadirkan 20 teman, Oyen, dan 29 ruangan di 16 lokasi. Tidak ada pembayaran uang sungguhan.
 
 Ikon aplikasi menampilkan Kira dan Oyen. Studio, Pendopo, Panggung wayang, Teras kunang-kunang dan Kebun atas memakai ilustrasi baru. Ketuk rak cat di Studio untuk mengubah warna perabot atau penyiram di Kebun atas untuk merawat tanaman.
 
@@ -14,10 +14,40 @@ Ketuk langsung bangunan untuk memilih ruangan. Hati merah menunjukkan lokasimu. 
 | --- | --- |
 | Rumah jingga | Lanjut bermain di ruangan terakhir |
 | Kompas hijau | Jelajahi delapan dunia baru |
+| Mobil ungu | Buka Sirkuit Kira atau Proyek Kira |
 | Teman biru dengan tanda + | Pilih wajah teman untuk langsung menemuinya |
 | Panah ungu | Periksa atau pasang pembaruan |
 
 ![Suasana malam](art/preview/malam.jpg)
+
+## Dunia kendaraan
+
+Ketuk **ikon mobil ungu** di peta Kampung Kira atau Dunia baru. Kedua lokasi bebas dimainkan kapan saja.
+
+![Dua lokasi kendaraan](art/preview/kendaraan.jpg)
+
+### Sirkuit Kira
+
+Ketuk mobil yang diparkir atau tombol **Balapan**. Pilih satu dari 12 mobil di garasi, lalu tekan tombol hijau. Mobil maju sendiri melawan dua pembalap. Ketuk salah satu dari tiga jalur untuk pindah. Bintang menambah kecepatan dan kerucut memperlambat mobil sebentar. Kamu bisa menjeda balapan, mengganti mobil atau main lagi. Pilihan mobil dan rekor bintang tersimpan di perangkat.
+
+![Garasi balap](art/preview/garasi.jpg)
+
+### Proyek Kira
+
+Ketuk kendaraan di proyek atau pilih **Alat berat**. Ikuti panah hijau menuju bintang, lalu ketuk tombol kerja yang menyala. Tidak ada batas waktu. Tanda centang menunjukkan tugas yang pernah kamu selesaikan. Semua tugas bisa diulang.
+
+| Kendaraan | Ayo coba |
+| --- | --- |
+| Ekskavator | Gali tanah lalu isi bak truk |
+| Loader | Sekop pasir dan buat dua tumpukan |
+| Truk jungkit | Muat batu dan angkat bak untuk menurunkannya |
+| Derek | Kait dan susun balok |
+| Buldozer | Dorong lalu ratakan tanah |
+| Molen | Isi, aduk, lalu tuang semen |
+| Pemadat | Padatkan lima bagian jalan |
+| Forklift | Angkat dan susun peti |
+
+![Pilihan alat berat](art/preview/alat.jpg)
 
 ## Dunia baru
 
@@ -52,7 +82,7 @@ Ketuk **tombol perkakas bertanda +** di kanan atas ruangan mana saja. Pilih tema
 
 Ada 128 model bertema, terdiri dari 64 benda dan 64 suvenir bergambar benda tersebut. Delapan gerakan dan tujuh efek memberi 7.168 kombinasi rakitan. Kamu bisa mengetuknya di lantai atau di tangan. Coba efek pelangi untuk mewarnai perabot atau petir untuk menggerakkan mainan lain. Ketuk kado untuk membuka isinya. Seret satu rakitan ke rakitan lain untuk bertukar efek. Bila efek sama, keduanya bertukar gerakan.
 
-Tiap ruangan memuat sampai 18 barang. Sisanya bisa dipindahkan ke ruangan lain atau disimpan di tas. Lima permainan berbintang di 27 ruangan menyediakan total 13.500 level.
+Tiap ruangan memuat sampai 18 barang. Sisanya bisa dipindahkan ke ruangan lain atau disimpan di tas. Lima permainan berbintang di 29 ruangan menyediakan total 14.500 level.
 
 ## Yuk, coba permainan di tiap ruangan!
 
@@ -185,6 +215,7 @@ node tests/bakery.cjs
 node tests/explore.cjs
 node tests/realms.cjs
 node tests/atlas.cjs
+node tests/vehicles.cjs
 python3 -B tests/release.py
 gradle --no-daemon :app:assembleDebug :app:lintDebug
 ```

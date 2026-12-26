@@ -35,6 +35,7 @@ function activityEffect(type){
  const friends=state.actors.filter(here);
  switch(type){
  case 'bakery':closePanel();return bakeryOrder();
+ case 'motors':return openMotors();
  case 'realm':closePanel();return worldMagic();
  case 'foam':closePanel();return bathroom('shower');
  case 'radio':return radioMenu();

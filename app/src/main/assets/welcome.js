@@ -1,5 +1,5 @@
 'use strict';
-const version='0.12.0';
+const version='0.13.0';
 let updateVersion='',checking=false,downloadPercent=-1,offerPending=false;
 function boot(){
  const intro=el('intro'),splash=el('splash');
@@ -17,13 +17,14 @@ function boot(){
  intro.onclick=enter;
  if(splash.complete)begin();
  else {splash.onload=begin;splash.onerror=enter}
- for(const src of ['kampung.png','pulau.png']){const image=new Image();image.src=src}
+ for(const src of ['kampung.png','pulau.png','mesin.png']){const image=new Image();image.src=src}
 }
 function welcome(){
  hush();chatRoom=-1;clearUI();stage.classList.add('starting');showMap(true);
 }
 function mapTarget(x,y){
  let target=document.elementFromPoint(x,y)?.closest('[data-cmd]');
+ if(target?.dataset.cmd==='vehicles'){vehicleMap();return null}
  if(target?.dataset.cmd==='worlds'){worldList();return null}
  if(target?.dataset.cmd.startsWith('area:')){
   chooseArea(+target.dataset.cmd.split(':')[1]);return null;

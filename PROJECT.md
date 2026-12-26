@@ -2,12 +2,12 @@
 
 Kira World adalah game rumah boneka Android bertema Indonesia. Pemain bebas memindahkan 20 karakter dan barang antarlokasi, merawat Oyen, memasak, berdagang, dan menata Studio Kira. Seluruh permainan berjalan offline. Koin hanya berlaku di dalam game.
 
-Dokumen ini mengacu pada pengembangan lokal v0.12.0 di `/FD/kira-world`. Lihat [README](README.md) untuk kontrol dan resep, serta [ART](ART.md) untuk detail ilustrasi tiap lokasi.
+Dokumen ini mengacu pada pengembangan lokal v0.13.0 di `/FD/kira-world`. Lihat [README](README.md) untuk kontrol dan resep, serta [ART](ART.md) untuk detail ilustrasi tiap lokasi.
 
 | Konfigurasi | Nilai |
 | --- | --- |
 | ID aplikasi | `id.gabink.kiraworld` |
-| Versi APK | `0.12.0` dengan `versionCode 16` |
+| Versi APK | `0.13.0` dengan `versionCode 17` |
 | Android | Minimum 8.0 (API 26), target dan compile SDK 35 |
 | Tampilan | WebView layar penuh, orientasi `sensorLandscape` |
 | Karakter | Kiki, Rara, Kira, Bima, Ayu, Danu, Nia, Raka dan 12 teman di `nusantara.js` |
@@ -41,6 +41,7 @@ Dokumen ini mengacu pada pengembangan lokal v0.12.0 di `/FD/kira-world`. Lihat [
 | `models.js` | Kunci, nama dan ilustrasi mainan rakitan |
 | `realms.js`, `realms.css` | Delapan dunia, bengkel, interaksi lingkungan dan renang |
 | `atlas.js`, `atlas.css` | Peta interaktif, ikon SVG, pencarian karakter dan pilihan ruangan |
+| `vehicles.js`, `vehicles.css` | Kendaraan SVG, garasi, balapan dan tugas proyek |
 | [game.js](app/src/main/assets/game.js) | Progres, lokasi, interaksi, aksi saat barang dilepas, dan tampilan permainan |
 
 [game.css](app/src/main/assets/game.css) mengatur tata letak dan gaya antarmuka. Dunia permainan memakai koordinat persentase pada latar 2:1. Tombol antarmuka mengikuti koordinat layar. Saat mengubah posisi objek, uji juga setelah kamera digeser dan diperbesar.
@@ -76,6 +77,14 @@ Dokumen ini mengacu pada pengembangan lokal v0.12.0 di `/FD/kira-world`. Lihat [
 | 24 | Istana Mawar | `pesona.png` kanan atas | Takhta |
 | 25 | Desa Salju | `pesona.png` kiri bawah | Salju |
 | 26 | Lembah Dino | `pesona.png` kanan bawah | Telur |
+
+### Dunia kendaraan 0.13.0
+
+`installVehicles()` menambah rute tunggal 27 dan 28 setelah `installWorlds()`. Kedua rute memakai atlas `mesin.png`. Tombol mobil membuka `vehicleMap()` dari kedua peta, termasuk saat menyeret teman atau barang. Lima mode umum memakai delapan gambar per ruangan dan 100 level per mode, total 14.500 level di 29 ruangan.
+
+`tickRace()` menghitung posisi pemain, dua lawan, bintang dan kerucut berdasarkan waktu animasi. Ketuk jalur untuk berpindah. Waktu berhenti saat jeda atau halaman tersembunyi. Menutup panel membatalkan animasi. `siteTasks` berisi urutan posisi, aksi dan jumlah ketukan tiap alat berat. `drawWork()` menggambar perubahan muatan serta hasil kerja. Data opsional `car`, `bestStars` dan `built` disimpan dalam skema 4. Balapan atau tugas yang ditutup di tengah jalan bisa dimulai lagi dari awal.
+
+Uji dengan `node tests/vehicles.cjs` untuk area sentuh di tiga ukuran layar, pemilihan mobil, perpindahan jalur, jeda, finis, tombol Kembali, delapan tugas dan pemuatan ulang. Di Android, coba pula pindah aplikasi saat balapan dan buka kembali dari latar belakang. Versi pengembangan menjadi rilis setelah [APK terbit di GitHub](https://github.com/gabink19/kira-world/releases).
 
 ### Navigasi peta 0.12.0
 
@@ -154,6 +163,7 @@ node tests/bakery.cjs
 node tests/explore.cjs
 node tests/realms.cjs
 node tests/atlas.cjs
+node tests/vehicles.cjs
 gradle --no-daemon :app:assembleDebug :app:lintDebug
 ```
 

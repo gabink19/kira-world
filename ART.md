@@ -103,3 +103,9 @@ Dua ilustrasi panorama orisinal dibuat dengan ImageGen. Arahan visual menggunaka
 Kedua gambar 1672 × 941 piksel. Jangan memotong tepi saat menampilkan peta agar bidang sentuh tetap selaras. Tombol bundar memakai ikon SVG putih pada bidang warna cerah. Hati lokasi aktif, matahari, bulan dan cahaya malam digambar terpisah. Aset peta terdahulu disimpan di `art/archive/v011/` di luar APK.
 
 Pratinjau dari Chromium tersedia untuk [kampung](art/preview/kampung.jpg), [pulau](art/preview/pulau.jpg), [malam](art/preview/malam.jpg) dan [ruang keluarga](art/preview/ruang.jpg).
+
+## mesin.png · Sirkuit dan Proyek Kira
+
+ImageGen membuat satu ilustrasi orisinal 1774 × 887 piksel dengan empat kuadran. Dua gambar atas menampilkan sirkuit dan proyek dari udara untuk kartu peta. Dua gambar bawah memperlihatkan garasi dan lahan proyek dari depan. Bidang lantai sengaja kosong agar kendaraan bisa dipilih. Gunakan `realmPosition()` untuk menyamakan potongan ruangan dan puzzle.
+
+`vehicles.js` menggambar 12 mobil bernomor dengan empat bentuk bodi serta delapan alat berat memakai SVG berukuran 180 × 100 unit. Muatan, peralatan bergerak, tumpukan, bintang, kerucut dan garis finis digambar terpisah. Lihat pratinjau [peta](art/preview/kendaraan.jpg), [garasi](art/preview/garasi.jpg), [balapan](art/preview/balap.jpg), [alat berat](art/preview/alat.jpg) dan [ekskavator](art/preview/gali.jpg).

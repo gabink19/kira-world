@@ -28,6 +28,7 @@ const spots=[
 ];
 addStorage();
 installWorlds();
+installVehicles();
 spots[2].push(['stool','Bangku rias',60,58,10,15]);
 spots[6].push(['woven','Duduk di tikar',25,72,50,17]);
 spots[8].push(['rug','Duduk di karpet',28,71,44,13]);
@@ -114,6 +115,7 @@ function sceneContent(n){
  let html=(n<firstRealm?interior(n):"")+spots[n].map(([id,title,x,y,w,h,supply])=>
   '<button class="spot" id="'+id+'" '+(supply?'data-pick="supply:'+supply+'" ':n===11?bakeryPick(id):'')+'aria-label="'+title+'" style="'+place(x,y)+'width:'+w+'%;height:'+h+'%"></button>'+
   '<div class="spark" style="'+place(x+w*.68,y+2)+'">'+star+'</div>').join('');
+ if(n===circuitRoom||n===siteRoom)html+=parking(n);
  if(n===11)html+=ovenView();
  if(n===10)html+=bathScene();
  html+=roomFX(n);if(!n)html+=broadcast();
@@ -129,7 +131,7 @@ function render(){
  stage.classList.toggle('night',state.night);
  seedWorld();
  scene.style.backgroundSize=n>=firstRealm?'200.5% 200.5%':'';
- scene.style.backgroundPosition=n>=firstRealm?((n-firstRealm)%2*100)+'% '+((n-firstRealm)%4>=2?100:0)+'%':'';
+ scene.style.backgroundPosition=n>=firstRealm?realmPosition(n):'';
  scene.style.backgroundImage='url('+backdrop(n)+')';
  world.classList.toggle('shadow',n===7&&!!state.shadow);
  scene.innerHTML=sceneContent(n);
@@ -190,7 +192,7 @@ function drawTray(){
   '<button id="dance" aria-label="Menari">♫</button><button id="edit" aria-label="Penampilan">'+svg(shirt(a.dress))+'</button>';
  box.innerHTML=body+'<button id="hide" aria-label="Tutup">'+icon('close')+'</button>';
 }
-function closePanel(){pastime=null;gameRound=null;panel.className='';shade.hidden=true;panel.innerHTML=''}
+function closePanel(){stopMotors();pastime=null;gameRound=null;panel.className='';shade.hidden=true;panel.innerHTML=''}
 function show(title,body){
  say('');panel.innerHTML=round('close','close','Tutup','')+'<h1>'+title+'</h1>'+body;shade.hidden=false;
 }
@@ -347,6 +349,8 @@ function act(id,tapX,tapY){
 }
 function command(text){
  const [cmd,v]=text.split(':'),a=current();
+ if(cmd==='vehicles')return vehicleMap();
+ if(cmd==='motor')return motorAction(v);
  if(cmd==='friends')return findFriends();
  if(cmd==='friendRoom')return followFriend(+v);
  if(cmd==='daylight')return setMapLight();

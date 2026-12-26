@@ -40,6 +40,7 @@ function playIdeas(index=0){
  <div class="miniFoot">Pilih yang kamu suka. ${pill('done','Main bebas','heart')}</div>`);
 }
 function openPlay(){
+ if(state.room>=circuitRoom)return openMotors();
  if(state.room===poolRoom)return goSwim();
  if(state.room>=firstRealm){closePanel();return worldMagic()}
  gameRound=null;tray='';rack='';drawTray();drawRack();hush();

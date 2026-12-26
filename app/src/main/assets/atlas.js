@@ -2,6 +2,7 @@
 'use strict';
 // Single-color glyphs share a 48-unit grid. Open areas show the button color.
 const glyphs={
+ car:'M7 23L12 11H36L41 23M5 24Q5 21 10 21H38Q43 21 43 24V34H5ZM11 34V39M37 34V39M12 27H14M34 27H36',
  home:'M4 23L24 5L44 23H38V42H29V29H19V42H10V23Z',
  compass:'M24 4a20 20 0 1 0 .01 0ZM24 9a15 15 0 1 0 .01 0ZM34 14L28 28L14 34L20 20Z',
  person:'M24 5a11 11 0 1 0 .01 0ZM8 41Q8 27 24 27T40 41Q24 45 8 41Z',
@@ -61,7 +62,7 @@ function showMap(home=false){
  panel.innerHTML='<img class="terrain" src="kampung.png" alt="Peta Kampung Kira">'+
   lights([[14,33],[21.8,34],[25.4,33],[46,29],[60,29],[85.6,22],[17,77],[40,62],[52,62],[47,84],[78,65],[89,63]])+
   '<header>'+first+dotButton('toWorlds','worlds','Dunia baru','compass')+
-  dotButton('toPeople','friends','Cari teman','person','<b>+</b>')+'</header>'+
+  motorShortcut()+dotButton('toPeople','friends','Cari teman','person','<b>+</b>')+'</header>'+
   '<button class="skySwitch" data-cmd="daylight" aria-label="'+(state.night?'Jadikan siang':'Jadikan malam')+'">'+daylight()+'</button>'+
   landmarks.map(([name,x,y,ids],i)=>destination(name,'area:'+i,x,y,29,35,ids.includes(state.room))).join('')+
   (home?dotButton('download','check','Periksa update','check','<span>Periksa update</span>')+'<small class="version">v'+version+'</small>':'')+
@@ -86,7 +87,7 @@ function worldList(){
  dest.innerHTML='<div class="worldCards"><img class="terrain" src="pulau.png" alt="Dunia baru">'+
   lights([[16,38],[38,23],[61,22],[87,32],[82,35],[13,73],[37,72],[59,74],[63,65],[67,75],[92,55]])+
   realms.map((name,i)=>destination(name,'room:'+(firstRealm+i),[14,38,62,86][i%4],i<4?29:67,22.5,34,state.room===firstRealm+i)).join('')+
-  mapBack()+'</div>';
+  mapBack()+motorShortcut()+'</div>';
 }
 function findFriends(){
  const dest=el('destinations');

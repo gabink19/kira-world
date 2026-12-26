@@ -14,7 +14,7 @@ async function run(){
   await page.goto(pathToFileURL(resolve('app/src/main/assets/index.html')).href);
   await page.waitForSelector('#intro.ready');
   await page.waitForTimeout(820);await shot('splash');
-  await page.waitForSelector('.brand');
+  await page.waitForSelector('.island .terrain');
   await page.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())));
   await shot('map');
   await page.tap('.resume');

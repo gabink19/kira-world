@@ -1,0 +1,75 @@
+/* The whole building is the target. Only the selected location gets a marker. */
+.island{--rim:.32em solid #fff;--lift:0 .16em .25em #22425a45}
+.island .terrain,#destinations .terrain{position:absolute;inset:0;width:100%;height:100%;border-radius:0;transition:filter .45s;pointer-events:none}
+.island.evening .terrain{filter:brightness(.64) hue-rotate(12deg) saturate(.83)}
+.island.evening:before,.island.evening .worldCards:before{content:"";position:absolute;inset:0;background:linear-gradient(#233881aa,#7354964d 62%,#41186b22);z-index:1;pointer-events:none}
+.island header{position:absolute;inset:2.1% 1.4% auto;display:flex;align-items:center;gap:1em;z-index:3;pointer-events:none}
+.island .mapDot,#tools .round,#panel #close.round{
+ --paint:#fa7767;display:grid;place-items:center;aspect-ratio:1;background:var(--paint);
+ border:.3em solid #fff;border-radius:50%;padding:.62em;box-shadow:0 .18em .23em #27455040,inset 0 -.16em #1a354a1a;
+ color:#fff;transition:scale .15s
+}
+.island .mapDot{position:relative;width:4.28em;height:4.28em;z-index:3}
+.island .resume{--paint:#ff9c24}
+.island .toWorlds{--paint:#1ed376}
+.island .toPeople{--paint:#1099e6;margin-left:auto}
+.island .toPeople b,#maker:after{position:absolute;display:grid;place-items:center;background:white;border-radius:50%;color:var(--paint);font-size:1.55em;font-weight:1000;width:1em;height:1em;right:-.25em;top:-.22em;line-height:1;pointer-events:none;border:0}
+.mapDot:active,#tools .round:active{scale:.91;transform:none}
+.island .download{position:absolute;right:1.55%;bottom:3%;width:3.17em;height:3.17em;padding:.36em;--paint:#7e75dd;border-width:.22em}
+.download span{position:absolute;right:107%;padding:.48em .8em;border-radius:2em;white-space:nowrap;color:#335476;background:white;font-size:.91em;opacity:0;pointer-events:none}
+.download:is(.busy,:hover,:focus-visible) span{opacity:1}
+.version{position:absolute;font-size:.73em;bottom:1.1%;left:1.3%;color:white;text-shadow:0 .07em .2em #294a57;pointer-events:none}
+.skySwitch{position:absolute;left:62.5%;top:1.3%;width:4.85em;height:4.85em;z-index:2;filter:drop-shadow(0 0 .56em #fff5a6);transition:rotate .3s}
+.skySwitch:active{rotate:35deg}
+.island .landmark{display:grid;position:absolute;transform:translate(-50%,-50%);place-items:center;z-index:1;border-radius:28%}
+.landmark span{pointer-events:none;position:absolute;bottom:4%;font-size:1.05em;font-weight:900;white-space:nowrap;padding:.38em 1em;border-radius:2em;color:#2e5175;background:#fff;opacity:0;box-shadow:0 .16em .24em #1739683d}
+.landmark:is(:focus-visible,:active,.target) span{opacity:1}
+@media(hover:hover){.landmark:hover span,.mapDot:hover span{opacity:1}}
+.landmark i,.mapBadge{display:grid;place-items:center;position:absolute;top:5%;right:14%;width:2.2em;height:2.2em;border-radius:50%;background:#fff;box-shadow:var(--lift);padding:.25em;pointer-events:none}
+.landmark i{animation:floatPin 2.2s ease-in-out infinite}
+@keyframes floatPin{50%{translate:0 -.24em}}
+.landmark.target,.landmark:active{background:#fff4;outline:.22em dashed white}
+#destinations .worldCards{position:absolute;inset:0;background:#8ce6ef;animation:driftIn .26s ease-out}
+@keyframes driftIn{from{transform:translateX(9%);opacity:.55}}
+#destinations .areaBack{position:absolute;left:1.5%;top:2%;--paint:#ff9850}
+#destinations section .areaBack{width:2.94em;height:2.94em;border-width:.24em;left:.65em;top:.48em;padding:.32em}
+#destinations section,#panel:not(.island){border:.3em solid white;background:#e2f5ff;color:#305371;box-shadow:0 .38em 0 #83c4df,0 .65em 1.4em #14376044}
+#destinations .tile,#panel .tile{border:.15em solid white;box-shadow:0 .21em #96c5d5;background:#fff}
+#panel .tile.selected,#destinations .tile.selected{background:#a0f2cb}
+#destinations .tile img{border:none}
+#destinations .mapBadge{top:.7em;right:.65em;width:1.7em;height:1.7em}
+#destinations .findFriends{grid-auto-flow:row;grid-template-columns:repeat(5,1fr);gap:.54em;max-width:97vw}
+#destinations .findFriends .tile{display:flex;font-size:.95em;width:10.4em;justify-content:start;gap:.36em;padding:.3em;line-height:1.05;text-align:left}
+#destinations .findFriends .tile svg{width:3.3em;height:3.3em;flex:none}
+#tools .round,#panel #close.round{padding:.55em;border-width:.24em}
+#tools #map{--paint:#ff9925}
+#tools #time{--paint:#ffc227}
+#tools #play{--paint:#fc6c9e}
+#tools #people{--paint:#169fe5}
+#tools #bag{--paint:#27c97b}
+#tools #audio{--paint:#9272ed}
+#tools #help{--paint:#1baed6}
+#tools #zoom{--paint:#20bbab}
+#tools #maker{--paint:#fa8354}
+#tools #decor{--paint:#f4a02b}
+#tools #recipes{--paint:#ee795b}
+#tools :is(#next,#prev){--paint:#47b4d7;height:2.55em;width:2.55em;top:45%;padding:.23em;opacity:.94}
+#tools :is(#next,#prev):disabled{visibility:hidden;pointer-events:none}
+#tools #location,#tools #explore,#tools #coins,.pill,#tray,#toast{border:.2em solid white;background:#fff;color:#335474;box-shadow:0 .18em .25em #24466642}
+#tools #explore{background:#91f0cb}
+#tools #location svg{display:none}
+#panel .pill{background:#ffdc77}
+#panel .activities .tile:nth-child(3n+1){background:#a9f2d2}
+#panel .activities .tile:nth-child(3n+2){background:#b6e9ff}
+#panel .activities .tile:nth-child(3n){background:#ffcfdf}
+@media(prefers-reduced-motion:reduce){.landmark i,#destinations .worldCards{animation:none}}
+#destinations .tile .mapBadge svg{width:100%;height:100%}
+#destinations .mapBadge{display:block}
+.nightGlow{position:absolute;transform:translate(-50%,-50%);pointer-events:none;opacity:0;z-index:1;transition:opacity .4s;width:6%;height:13%;border-radius:50%;background:radial-gradient(#fff4a788,#ffbf5350 35%,transparent 69%);mix-blend-mode:screen}
+.evening .nightGlow{opacity:1}
+#destinations .areaBack svg{width:100%;height:100%}
+#destinations .findFriends .tile{overflow-wrap:anywhere}
+@media(max-aspect-ratio:1.55){
+ #destinations .findFriends .tile{font-size:.89em}
+ #destinations section.findFriends{gap:.42em}
+}

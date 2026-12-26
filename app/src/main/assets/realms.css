@@ -1,9 +1,5 @@
 #maker{background:#86ebd4}
 #maker:after{content:'+';position:absolute;right:-.12em;bottom:-.16em;width:1.32em;height:1.32em;border-radius:50%;background:white;border:.1em solid #834124}
-.island header [data-cmd="worlds"]{position:absolute;left:50%;top:1%;transform:translateX(-50%);background-color:#fff2ab;border:.16em solid #8b5335;border-radius:2em;background-image:none;box-shadow:0 .22em #9e6136}
-#destinations .worldCards{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);padding:3.9em 1.2em 1.3em;gap:.85em;background:#fff3ce}
-#destinations .worldCards .tile{width:12.9em;padding:.3em .3em .5em;font-size:1em;gap:.36em}
-.vista{display:block;width:100%;aspect-ratio:2;pointer-events:none;border-radius:.84em}
 .puzzleTile{position:absolute;display:block;width:400%;height:200%;pointer-events:none}
 #panel.maker{width:min(86vw,42em);font-size:min(1.92vw,3.66vh);padding:.85em 1.1em 1em}
 .maker h1{margin:0 0 .38em;font-size:1.28em}
@@ -46,8 +42,6 @@
 @keyframes bobbing{50%{translate:0 -3%}}
 @keyframes paddleLeft{from{transform:rotate(55deg)}to{transform:rotate(102deg)}}
 @keyframes paddleRight{from{transform:rotate(-55deg)}to{transform:rotate(-102deg)}}
-#destinations .worldCards .tile{background:#fffaf0;border:.15em solid #84452e;box-shadow:0 .2em #bb703d}
-#destinations .worldCards .tile:is(.selected,.target){background:#8ce8bf;color:#522819}
 #panel.maker{font-size:min(1.89vw,3.48vh)}
 .maker .build h3{font-size:.94em;line-height:1.25em;height:1.25em;white-space:nowrap}
 .item[data-kind^="kit"].target{outline:.22em dashed white;border-radius:50%}

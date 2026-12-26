@@ -38,15 +38,6 @@ function puzzleImage(n,piece){
  if(n<firstRealm)return '<img alt="" src="'+backdrop(n)+'" style="left:-'+x*100+'%;top:-'+y*100+'%">';
  return '<span class="puzzleTile" style="'+realmTile(n)+';left:-'+x*100+'%;top:-'+y*100+'%"></span>';
 }
-function worldList(){
- const dest=el('destinations');
- if(!dest||!dest.hidden)return;
- dest.hidden=false;
- dest.innerHTML='<section class="worldCards"><h2>Dunia baru</h2>'+realms.map((name,i)=>{
-  const n=i+firstRealm;
-  return tile('room:'+n,name,'<span class="vista" style="'+realmTile(n)+'"></span>',state.room===n);
- }).join('')+'<button class="areaBack" data-cmd="areas">Tutup</button></section>';
-}
 let design;
 function openMaker(){
  clearUI();hush();drawTray();drawRack();

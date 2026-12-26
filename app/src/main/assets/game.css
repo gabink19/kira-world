@@ -252,10 +252,6 @@ p{line-height:1.4;margin:.8em auto}
 /* Keep destination hit boxes attached to the art across landscape ratios. */
 #panel.island{width:100%;height:100%;max-height:none;border:0;border-radius:0;padding:0;box-shadow:none;font-size:min(1.68vw,3.15vh);animation:none;overflow:hidden;background:#bec79e}
 .terrain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.island header{position:absolute;inset:.9% 1.6% auto;display:flex;align-items:center;justify-content:space-between;pointer-events:none;z-index:2}
-.island header .brand{display:block;width:min(22vw,36vh);height:auto;filter:drop-shadow(0 .15em .13em #43210f44);transform:rotate(-3deg)}
-#panel.island #close{position:static;width:2.45em;height:2.45em}
-.version{position:absolute;bottom:2%;right:2%;font-size:.76em;color:white;text-shadow:0 .1em .18em #163238}
 #destinations{position:absolute;inset:0;background:#3b251f88;display:grid;place-items:center;z-index:4}
 #destinations section{position:relative;display:grid;grid-auto-flow:column;gap:.7em;padding:3.8em 1em 1em;border-radius:1.6em;background:#fff4d9;border:.2em solid;box-shadow:0 .35em #60331b}
 #destinations h2{position:absolute;top:.55em;left:0;width:100%;margin:0;font-size:1.55em}
@@ -380,27 +376,6 @@ p{line-height:1.4;margin:.8em auto}
 }
 #prev:disabled,#next:disabled{opacity:0;pointer-events:none}
 
-/* Two stitched button faces and nine individual illustrations. */
-.landmark{position:absolute;width:27%;height:33%;transform:translate(-50%,-85%);display:flex;justify-content:center;align-items:end}
-.island .landmark span,.island .resume,.island header button,.island .areaBack{
- display:flex;align-items:center;justify-content:center;gap:.45em;white-space:nowrap;
- background:transparent url(papan.png) center top/100% 200% no-repeat;
- color:#482f22;font-weight:900;box-shadow:none;border:0;border-radius:0;
- height:3.3em;padding:.15em 1.2em 0;transition:scale .16s;line-height:1}
-.landmark span{position:relative;min-width:12em;pointer-events:none}
-.landmark:active span,.landmark.target span{scale:1.08}
-.mapBadge,.mapBadge i{display:block;width:1.95em;height:1.95em;flex:none;pointer-events:none}
-.mapBadge i{width:100%;height:100%;background:url(lencana.png) no-repeat;background-size:300% 300%}
-.landmark.current .mapBadge:last-child{position:absolute;right:-.2em;top:.08em;width:1.45em;height:1.45em;filter:drop-shadow(0 1px 1px white)}
-.island .resume{position:absolute;bottom:.25%;left:50%;transform:translateX(-50%);background-position:center bottom;color:#fff9e6;padding:0 1.45em .13em;font-size:.96em}
-.resume .mapBadge{width:1.22em;height:1.22em;filter:brightness(0) invert(1)}
-.island header button{font-size:.88em}
-.island header .mapBadge{width:1.55em;height:1.55em}
-#panel.island #close,.island .areaBack{width:6em;height:3em;font-size:.94em}
-.island .areaBack{position:absolute;right:.4em;top:.15em}
-#destinations .mapBadge{position:absolute;top:.75em;right:.75em;width:1.8em;height:1.8em;background:#fff6e4;border-radius:50%;padding:.28em}
-#destinations section{background:#f7ecd1;box-shadow:0 .25em #76553f}
-.island header .brand{width:min(18vw,30vh);filter:saturate(.65)}
 /* Common ground covers the joins, fading back to the original furnishings. */
 .interior.market{--board:#e9b376;--timber:#b56534;--trim:#efb968;--line:#703d26;--edge:#e6b888}
 .interior.coast{--timber:#b57945;--trim:#efd296;--line:#78432e;--edge:#c1d9cd}
@@ -416,6 +391,3 @@ p{line-height:1.4;margin:.8em auto}
 .interior.coast .pillar.end{transform:none;background-position:left center}
 .interior.coast .pillar:before,.interior.coast .pillar:after{display:none}
 .coast.room17 .pillar:not(.end),.coast.room18 .pillar.end{display:none}
-#destinations .tile{background:transparent url(papan.png) center 12%/100% 245% no-repeat;border:none;box-shadow:none;padding:.85em .8em 1.12em}
-#destinations .tile:is(.selected,.target){background:transparent url(papan.png) center 89%/100% 245% no-repeat;color:white}
-#destinations .mapBadge{top:1.02em;right:1.02em}

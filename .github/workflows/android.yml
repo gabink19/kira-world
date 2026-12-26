@@ -51,6 +51,7 @@ jobs:
           node tests/bakery.cjs
           node tests/explore.cjs
           node tests/realms.cjs
+          node tests/atlas.cjs
           python3 tests/release.py
       - run: gradle --no-daemon :app:assembleDebug :app:lintDebug
       - uses: actions/upload-artifact@v4

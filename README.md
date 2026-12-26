@@ -1,14 +1,29 @@
 # Kira World
 
-Game rumah boneka offline bertema Indonesia untuk Android 8.0 ke atas dengan Android System WebView yang mutakhir. Versi pengembangan 0.11.0 menghadirkan 20 teman, Oyen, dan 27 ruangan di 14 lokasi. Tidak ada pembayaran uang sungguhan.
+Game rumah boneka offline bertema Indonesia untuk Android 8.0 ke atas dengan Android System WebView yang mutakhir. Versi pengembangan 0.12.0 menghadirkan 20 teman, Oyen, dan 27 ruangan di 14 lokasi. Tidak ada pembayaran uang sungguhan.
 
 Ikon aplikasi menampilkan Kira dan Oyen. Studio, Pendopo, Panggung wayang, Teras kunang-kunang dan Kebun atas memakai ilustrasi baru. Ketuk rak cat di Studio untuk mengubah warna perabot atau penyiram di Kebun atas untuk merawat tanaman.
 
+## Peta Kampung Kira
+
+![Kampung Kira](art/preview/kampung.jpg)
+
+Ketuk langsung bangunan untuk memilih ruangan. Hati merah menunjukkan lokasimu. Ketuk matahari untuk melihat lampu rumah menyala. Ketuk bulan untuk kembali ke siang hari.
+
+| Tombol | Fungsi |
+| --- | --- |
+| Rumah jingga | Lanjut bermain di ruangan terakhir |
+| Kompas hijau | Jelajahi delapan dunia baru |
+| Teman biru dengan tanda + | Pilih wajah teman untuk langsung menemuinya |
+| Panah ungu | Periksa atau pasang pembaruan |
+
+![Suasana malam](art/preview/malam.jpg)
+
 ## Dunia baru
 
-Ketuk **Peta → Dunia baru**, lalu pilih satu dari delapan kartu. Kamu bisa membawa teman atau benda dengan menyeretnya ke ikon peta, mengarahkannya ke **Dunia baru**, lalu melepaskannya di kartu tujuan.
+Ketuk **kompas hijau** atau geser peta ke kiri. Ketuk lokasi yang kamu suka. Geser ke kanan untuk kembali. Kamu bisa membawa teman atau benda dengan menyeretnya ke ikon peta, mengarahkannya ke kompas hijau, lalu melepaskannya di kartu tujuan.
 
-![Delapan tempat baru](art/preview/dunia.jpg)
+![Delapan tempat baru](art/preview/pulau.jpg)
 
 | Dunia | Coba ini |
 | --- | --- |
@@ -31,7 +46,7 @@ Ketuk seluncuran lalu pilih karakter, atau seret wajah dari **Teman** ke air. Ke
 
 ### Bengkel mainan
 
-Ketuk **bintang hijau bertanda +** di kanan atas ruangan mana saja. Pilih tema pada baris atas, bentuk di kiri, lalu gerakan dan efek di kanan. Coba **Acak** atau **Coba** sebelum mengetuk **Buat**.
+Ketuk **tombol perkakas bertanda +** di kanan atas ruangan mana saja. Pilih tema pada baris atas, bentuk di kiri, lalu gerakan dan efek di kanan. Coba **Acak** atau **Coba** sebelum mengetuk **Buat**.
 
 ![Bengkel mainan](art/preview/bengkel.jpg)
 
@@ -81,7 +96,7 @@ Ketuk kasir untuk melihat siapa yang ingin memesan. Kalau kedai kosong, panggil 
 
 ## Mulai bermain
 
-Pembuka Meidiyan Creative bisa diketuk untuk dilewati. Pilih gedung atau nama ruangan di peta. Tombol Main lagi membuka ruangan terakhir. Tombol Kembali dari dalam ruangan membuka peta awal setelah panel ditutup.
+Pembuka Meidiyan Creative bisa diketuk untuk dilewati. Pilih gedung atau nama ruangan di peta. Tombol rumah jingga membuka ruangan terakhir. Tombol Kembali dari dalam ruangan membuka peta awal setelah panel ditutup.
 
 - Ketuk bintang untuk bermain Cari pasangan, Ikuti nada, Pesanan teman, Susun gambar, atau Cari benda. Tiap mode punya 100 level per ruangan. Koin diperoleh saat menuntaskan level baru. Gunakan Antar barang untuk menyeret barang ke teman yang meminta.
 - Setiap ruangan memiliki satu aksi khas. Di kebun, rawat tanaman sampai menghasilkan semangka. Di teras, tangkap lima kunang-kunang. Ketuk Cuaca untuk hujan, bunga, bintang, atau cerah.
@@ -93,7 +108,7 @@ Pembuka Meidiyan Creative bisa diketuk untuk dilewati. Pilih gedung atau nama ru
 
 ## Keliling Kampung Kira
 
-![Peta Kampung Kira](art/preview/peta.png)
+![Tombol di ruang keluarga](art/preview/ruang.jpg)
 
 Geser kiri atau kanan untuk menjelajah ruangan dalam satu lokasi. Kamera berhenti di kedua ujung dan panah yang sudah mentok menghilang. Ketuk peta atau nama ruangan untuk pindah lokasi. Kartu ruangan tersusun dari kiri ke kanan sesuai urutan berikut.
 
@@ -118,22 +133,22 @@ Permainan mengisi layar mendatar. Kamera mempertahankan proporsi ruangan. Sebagi
 
 ## Cara bermain
 
-- Peta utama menampilkan enam tujuan dengan ikon berwarna. Hati merah menunjukkan lokasi sekarang. Pilih rumah, lalu ketuk kartu bergambar untuk masuk. Kartu dengan hati menandai ruanganmu.
+- Peta utama menampilkan enam tempat yang dapat diketuk. Hati merah menunjukkan lokasi sekarang. Pilih rumah, lalu ketuk kartu bergambar untuk masuk. Kartu dengan hati menandai ruanganmu.
 - Ketuk teman untuk membaca idenya lewat balon percakapan. Seret teman ke teman lain untuk saling menyapa. Coba nyalakan TV dan perhatikan komentar mereka saat acaranya berganti.
 - Ketuk pintu lemari atau kulkas, tunggu pintunya berayun, lalu seret isinya. Tiga laci dapur bisa ditarik satu per satu. Coba juga laci meja rias, lemari bawah TV, atau tempat penyimpanan di bawah wastafel.
 - Taruh barang di rak yang sedang terbuka. Ketuk tanda silang untuk menutupnya. Isi tiap tempat disimpan terpisah.
 
 - Di kamar mandi, tarik teman ke bak, nyalakan pancuran, lalu buka lemari kanan. Tarik sabun atau sampo ke wajah, apungkan bebek dan perahu, lalu gunakan handuk untuk keluar.
-- Ketuk tombol rumah di kiri bawah. Buka halaman 3 dan 4 untuk menemukan 10 mainan baru. Tarik ke lantai lalu ketuk untuk memainkan drum, berfoto, atau mencoba mainan lainnya.
+- Ketuk tombol sofa di kiri bawah. Buka halaman 3 dan 4 untuk menemukan 10 mainan baru. Tarik ke lantai lalu ketuk untuk memainkan drum, berfoto, atau mencoba mainan lainnya.
 
 - Ketuk lantai untuk menggerakkan karakter aktif. Seret karakter ke temannya untuk menyapa. Ketuk bola yang sedang dipegang untuk melemparkannya ke teman yang tangannya kosong.
-- Di Studio Kira, buka ikon rumah di bawah dan gunakan panah di daftar perabot untuk melihat pilihan berikutnya. Tarik sofa, karpet, rak, tempat tidur, atau lukisan ke ruangan. Buka daftar perabot lalu ketuk perabot yang bisa diwarnai untuk mengganti warnanya. Seret teman ke sofa atau kasur. Barang yang ditempatkan di rak ikut berpindah bersama rak.
+- Di Studio Kira, buka ikon sofa di bawah dan gunakan panah di daftar perabot untuk melihat pilihan berikutnya. Tarik sofa, karpet, rak, tempat tidur, atau lukisan ke ruangan. Buka daftar perabot lalu ketuk perabot yang bisa diwarnai untuk mengganti warnanya. Seret teman ke sofa atau kasur. Barang yang ditempatkan di rak ikut berpindah bersama rak.
 
 - Geser latar atau gunakan peta. Untuk membawa teman atau barang, tahan di tepi kiri atau kanan di bagian tengah layar sampai ruangan berganti, lalu lepaskan di tujuan.
 - Ketuk tombol teman dan seret wajahnya ke lokasi. Ketuk karakter untuk memilih ekspresi, menari, atau mengubah penampilan. Seret ke sofa, bangku, atau tempat tidur. Ketuk lagi untuk berdiri.
 - Seret barang ke salah satu tangan. Ambil kembali dari tangan untuk mengoper ke teman. Arahkan makanan matang ke mulut. Beri ikan kepada Oyen atau ketuk Oyen agar ia mendekat.
 - Buka lemari lalu seret pakaian ke badan. Pakaian lama kembali ke slot asal. Arahkan caping atau peci ke kepala. Seret barang ke tas untuk menyimpannya dan tarik keluar dari tas untuk memakainya.
-- Ketuk ikon rumah di bawah untuk menambah meja, bangku, lampu, bantal, dan bunga. Letakkan makanan di meja, pindahkan mejanya, atau ketuk lampu. Ketuk gitar untuk memainkan nada.
+- Ketuk ikon sofa di bawah untuk menambah meja, bangku, lampu, bantal, dan bunga. Letakkan makanan di meja, pindahkan mejanya, atau ketuk lampu. Ketuk gitar untuk memainkan nada.
 - Di pantai, arahkan pancing ke laut. Ketuk pelampung saat bergerak untuk menarik ikan. Gabungkan dua kerang untuk membuat gelang. Seret gelang ke teman atau kasir.
 - Di pasar, buka lapak dan seret belanjaan ke luar. Setiap barang berharga satu koin. Seret ikan, gelang, atau masakan ke mesin kasir untuk mendapat 3, 4, atau 5 koin.
 - Di dapur, buka kulkas dan seret dua bahan ke wajan. Gunakan tanda panah melingkar untuk mengisi slot kosong. Ketuk buku untuk melihat resep. Ketuk bahan pertama di wajan untuk mengambilnya kembali.
@@ -169,6 +184,7 @@ node tests/interiors.cjs
 node tests/bakery.cjs
 node tests/explore.cjs
 node tests/realms.cjs
+node tests/atlas.cjs
 python3 -B tests/release.py
 gradle --no-daemon :app:assembleDebug :app:lintDebug
 ```

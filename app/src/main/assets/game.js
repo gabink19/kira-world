@@ -91,7 +91,7 @@ function burst(x,y,k='heart'){
  b.innerHTML=icon(k);world.append(b);setTimeout(()=>b.remove(),1150);
 }
 function round(id,k,title,pos){
- return '<button class="round" id="'+id+'" aria-label="'+title+'" style="'+pos+'">'+icon(k)+'</button>';
+ return '<button class="round" id="'+id+'" aria-label="'+title+'" style="'+pos+'">'+roundArt(id,k)+'</button>';
 }
 const shape=k=>furnitureWidth[k]||({seat:12,table:18,cat:11,pot:10,lamp:10,rod:11,pillow:10}[k]||8);
 upgrade();
@@ -340,13 +340,16 @@ function act(id,tapX,tapY){
  case 'coins':if(state.room===11)return bakeryOrder();
  case 'sell':say('Jual ikan, gelang, atau masakan dengan menyeretnya ke kasir.');return;
  case 'help':
-  show('Yuk, main bareng!','<p>Geser untuk menjelajah ruangan. Ketuk peta untuk pindah tempat. Mau pindah rumah? Bawa temanmu ke ikon peta!</p><p>Seret benda ke tangan, makanan ke mulut, dan pakaian ke badan. Ketuk bola di tangan untuk mengoper. Seret teman ke teman lain untuk menyapa.</p><p>Ketuk Dunia baru di peta. Coba seluncuran di Kolam Renang! Bintang hijau membuka Bengkel. Pilih benda, gerak dan efek, lalu ketuk Buat.</p>'+pill('reset','Atur ulang')+pill('done','Main','heart'));return;
+  show('Yuk, main bareng!','<p>Geser untuk menjelajah ruangan. Ketuk peta untuk pindah tempat. Mau pindah rumah? Bawa temanmu ke ikon peta!</p><p>Seret benda ke tangan, makanan ke mulut, dan pakaian ke badan. Ketuk bola di tangan untuk mengoper. Seret teman ke teman lain untuk menyapa.</p><p>Ketuk kompas hijau atau geser peta ke kiri untuk Dunia baru. Coba seluncuran di Kolam Renang! Tombol perkakas membuka Bengkel. Pilih benda, gerak dan efek, lalu ketuk Buat.</p>'+pill('reset','Atur ulang')+pill('done','Main','heart'));return;
  default:tray='';rack='';
  }
  render();tone();
 }
 function command(text){
  const [cmd,v]=text.split(':'),a=current();
+ if(cmd==='friends')return findFriends();
+ if(cmd==='friendRoom')return followFriend(+v);
+ if(cmd==='daylight')return setMapLight();
  if(cmd==='worlds')return worldList();
  if(cmd==='workshop')return openMaker();
  if(cmd==='make')return buildToy(v);
@@ -660,7 +663,7 @@ function hover(x,y){
  if(drag.atlas){
   const target=mapTarget(sx,sy);
   drag.target=target;target?.classList.add('target');
-  cursor.dataset.tip=target?target.textContent:'Pilih tujuan';
+  cursor.dataset.tip=target?target.getAttribute('aria-label')||target.textContent:'Pilih tujuan';
   return;
  }
  const t=hit(src,x,y);drag.target=t.node;t.node?.classList.add('target');
@@ -766,6 +769,7 @@ function finish(ev){
   }
   activate(d.origin,d.x,d.y);return;
  }
+ if(panel.classList.contains('island'))return switchAtlas(ev.clientX-d.clientX,ev.clientY-d.clientY);
  if(swipePlay(d,ev,true))return;
  if(d.swipe)return;
  if(!d.src||d.src.kind==='mood')return;

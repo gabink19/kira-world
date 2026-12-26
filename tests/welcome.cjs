@@ -21,11 +21,12 @@ async function run(){
   await page.waitForSelector('.island');
   await page.waitForTimeout(230);await shot('island');
   assert(await page.evaluate(async()=>{
-   await Promise.all(['peta','papan','lencana','kelapa','siang'].map(n=>{
+   await Promise.all(['kampung','pulau','kelapa','siang'].map(n=>{
     const image=new Image();image.src=n+'.png';return image.decode();
    }));
-   return [...document.querySelectorAll('.landmark span')].every(b=>
-    getComputedStyle(b).backgroundImage.includes('papan.png')&&getComputedStyle(b.querySelector('i')).backgroundImage.includes('lencana.png'));
+   return document.querySelector('.terrain').src.endsWith('kampung.png')&&
+    document.querySelectorAll('.landmark').length===6&&
+    [...document.querySelectorAll('.mapDot')].every(b=>getComputedStyle(b).borderRadius==='50%');
   }));
   for(const [width,height] of [[960,600],[800,600],[800,360],[844,390]]){
    await page.setViewportSize({width,height});

@@ -2,12 +2,12 @@
 
 Kira World adalah game rumah boneka Android bertema Indonesia. Pemain bebas memindahkan 20 karakter dan barang antarlokasi, merawat Oyen, memasak, berdagang, dan menata Studio Kira. Seluruh permainan berjalan offline. Koin hanya berlaku di dalam game.
 
-Dokumen ini mengacu pada pengembangan lokal v0.11.0 di `/FD/kira-world`. Lihat [README](README.md) untuk kontrol dan resep, serta [ART](ART.md) untuk detail ilustrasi tiap lokasi.
+Dokumen ini mengacu pada pengembangan lokal v0.12.0 di `/FD/kira-world`. Lihat [README](README.md) untuk kontrol dan resep, serta [ART](ART.md) untuk detail ilustrasi tiap lokasi.
 
 | Konfigurasi | Nilai |
 | --- | --- |
 | ID aplikasi | `id.gabink.kiraworld` |
-| Versi APK | `0.11.0` dengan `versionCode 15` |
+| Versi APK | `0.12.0` dengan `versionCode 16` |
 | Android | Minimum 8.0 (API 26), target dan compile SDK 35 |
 | Tampilan | WebView layar penuh, orientasi `sensorLandscape` |
 | Karakter | Kiki, Rara, Kira, Bima, Ayu, Danu, Nia, Raka dan 12 teman di `nusantara.js` |
@@ -40,6 +40,7 @@ Dokumen ini mengacu pada pengembangan lokal v0.11.0 di `/FD/kira-world`. Lihat [
 | `explore.js`, `explore.css` | Permainan per ruangan, resep bergambar, ide main dan stiker |
 | `models.js` | Kunci, nama dan ilustrasi mainan rakitan |
 | `realms.js`, `realms.css` | Delapan dunia, bengkel, interaksi lingkungan dan renang |
+| `atlas.js`, `atlas.css` | Peta interaktif, ikon SVG, pencarian karakter dan pilihan ruangan |
 | [game.js](app/src/main/assets/game.js) | Progres, lokasi, interaksi, aksi saat barang dilepas, dan tampilan permainan |
 
 [game.css](app/src/main/assets/game.css) mengatur tata letak dan gaya antarmuka. Dunia permainan memakai koordinat persentase pada latar 2:1. Tombol antarmuka mengikuti koordinat layar. Saat mengubah posisi objek, uji juga setelah kamera digeser dan diperbesar.
@@ -76,9 +77,13 @@ Dokumen ini mengacu pada pengembangan lokal v0.11.0 di `/FD/kira-world`. Lihat [
 | 25 | Desa Salju | `pesona.png` kiri bawah | Salju |
 | 26 | Lembah Dino | `pesona.png` kanan bawah | Telur |
 
+### Navigasi peta 0.12.0
+
+Peta menggunakan `kampung.png` dan `pulau.png`. Posisi pusat enam area utama di `homes.js` dan delapan area tambahan di `worldList()` menggunakan persentase viewport yang sama dengan gambar. Pergeseran horizontal minimal 12% lebar layar membuka atau menutup peta kedua. Saat menyeret benda, `mapTarget()` menangani perpindahan antarpeta. `followFriend()` membuka lokasi karakter tanpa mengubah posisinya. Waktu mengikuti `state.night` yang tersimpan. Skema simpanan tetap 4.
+
 ### Dunia baru 0.11.0
 
-`installWorlds()` menambah delapan rute mandiri setelah 19 ruangan lama. Setiap dunia memakai satu kuadran atlas. Peta dan puzzle memakai kuadran yang sama. `visitedRealms` di skema 4 menandai ruangan yang sudah menerima mainan awal agar barang tidak digandakan saat masuk kembali.
+`installWorlds()` menambah delapan rute mandiri setelah 19 ruangan lama. Setiap dunia memakai satu kuadran atlas. Puzzle dan latar ruangan memakai kuadran yang sama. `visitedRealms` di skema 4 menandai ruangan yang sudah menerima mainan awal agar barang tidak digandakan saat masuk kembali.
 
 Kunci `kitT_I_M_F` menyimpan indeks tema, model, gerakan dan efek. Katalog lama berisi 58 entri toys serta delapan pakaian. Bengkel menambah 8 × 16 × 8 × 7 kombinasi yang dibentuk saat ditampilkan. Delapan model kedua tiap tema memakai motif delapan model pertama pada suvenir. Pertahankan urutan indeks demi inventaris lama.
 
@@ -100,7 +105,7 @@ Jalankan `KIRA_CAPTURE=1 node tests/interiors.cjs` untuk memeriksa 13 sambungan,
 
 Kamera memakai ukuran layar dari `resize()` saat menghitung batas geser. Transfer lewat peta menghitung barang di atas perabot agar tujuan tetap memuat maksimal 18 benda.
 
-**Saat menambah lokasi**, pertahankan ID lama karena progres menyimpan nomor lokasi. Tambahkan entri sejajar di `rooms`, `backgrounds`, dan `spots` dalam `game.js`. Perbarui rute di `homes.js`, musik di audio.js, dialog di chat.js dan aktivitas di playground.js. Semua lokasi memakai latar PNG berasio 2:1. Uji batas kiri dan kanan setiap lokasi.
+**Saat menambah lokasi**, pertahankan ID lama karena progres menyimpan nomor lokasi. Tambahkan entri sejajar di `rooms`, `backgrounds`, dan `spots` dalam `game.js`. Perbarui rute di `homes.js`, musik di audio.js, dialog di chat.js dan aktivitas di playground.js. Latar ruangan memakai rasio 2:1. Ilustrasi peta memakai rasio sekitar 16:9. Uji batas kiri dan kanan setiap lokasi.
 
 ## Ruang, penyimpanan dan percakapan
 
@@ -148,9 +153,11 @@ node tests/interiors.cjs
 node tests/bakery.cjs
 node tests/explore.cjs
 node tests/realms.cjs
+node tests/atlas.cjs
 gradle --no-daemon :app:assembleDebug :app:lintDebug
 ```
 
+- [atlas.cjs](tests/atlas.cjs) memeriksa area sentuh di tiga ukuran layar, perpindahan peta dengan geser, siang dan malam, pencarian teman dan seret lintas peta.
 - [realms.cjs](tests/realms.cjs) memeriksa peta, perakitan, pertukaran, inventaris, perpindahan, berenang dan pemulihan. `levels.cjs` memvalidasi nama, gambar dan kunci kombinasi.
 - [explore.cjs](tests/explore.cjs) memeriksa 19 aktivitas, enam menu, urutan salah, keluar bebas, stok, ukuran panel, posisi duduk dan pemulihan stiker.
 - [bakery.cjs](tests/bakery.cjs) memeriksa seret langsung, ketuk, bahan ganda, muat ulang dan pembayaran. Uji juga dengan zoom dan pengurangan gerak di perangkat.

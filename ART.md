@@ -95,3 +95,11 @@ Di `art.js`, Kiki (2 tahun) memakai rambut nomor 4 dengan garis V tipis di kepal
 Dua atlas orisinal dari ImageGen. Masing-masing berisi empat latar berdampingan dalam kisi 2 × 2, tanpa teks dan tanpa bingkai. Sudut pandang lurus, garis cokelat, warna pastel, lantai kosong untuk bergerak. `jelajah.png` memuat kota futuristik, kolam tropis, pangkalan bulan dan hutan peri. `pesona.png` memuat akuarium, istana, desa salju dan lembah dino. Pertahankan permukaan air pada 48–82% tinggi kuadran kolam.
 
 `models.js` menggambar 64 benda bertema dalam koordinat SVG 100 × 100 serta delapan jenis suvenir per tema. Lencana kiri menunjukkan gerak, kanan menunjukkan efek. Ukuran grafik dan bidang sentuh memakai proporsi yang sama di ruangan, tangan dan tas. Periksa [peta](art/preview/dunia.jpg), [kota](art/preview/masa-depan.jpg), [bengkel](art/preview/bengkel.jpg) dan [posisi berenang](art/preview/kolam.jpg).
+
+## Peta dan ikon 0.12.0
+
+Dua ilustrasi panorama orisinal dibuat dengan ImageGen. Arahan visual menggunakan perspektif tiga perempat dari atas, tepi cokelat tipis, langit cerah, bukit, jalan melengkung dan kendaraan mini. Peta kampung mempertahankan sawah, rumah joglo, pasar nanas, rumah pohon, studio dan pantai. Pulau kedua memiliki delapan atraksi bertema yang terhubung oleh jalan dan jembatan.
+
+Kedua gambar 1672 × 941 piksel. Jangan memotong tepi saat menampilkan peta agar bidang sentuh tetap selaras. Tombol bundar memakai ikon SVG putih pada bidang warna cerah. Hati lokasi aktif, matahari, bulan dan cahaya malam digambar terpisah. Aset peta terdahulu disimpan di `art/archive/v011/` di luar APK.
+
+Pratinjau dari Chromium tersedia untuk [kampung](art/preview/kampung.jpg), [pulau](art/preview/pulau.jpg), [malam](art/preview/malam.jpg) dan [ruang keluarga](art/preview/ruang.jpg).

@@ -5,7 +5,7 @@ const chatLines=[
  ['Mau pilih baju? Buka lemari di kanan, yuk!','Seret aku ke kasur kalau sudah mengantuk.','Ada apa di laci meja rias, ya?'],
  ['Pisangnya harum sekali. Yuk, lihat kios buah!','Punya ikan? Coba bawa ke kasir.'],
  ['Tarik pancing ke laut. Kita tunggu ikannya, ya!','Coba satukan dua kerang. Bisa jadi gelang, lho!'],
- ['Bantu aku tata studio, yuk! Ketuk ikon rumah kecil.','Buka perabot dan ketuk sofa untuk ganti warna.'],
+ ['Bantu aku tata studio, yuk! Ketuk ikon sofa jingga.','Buka perabot dan ketuk sofa untuk ganti warna.'],
  ['Mau dengar bunyi kendang? Ketuk, yuk!','Coba nyalakan lentera itu!'],
  ['Ketuk gunungan, yuk! Pertunjukan mau mulai.','Kita main kendang bersama, yuk!'],
  ['Lihat, ada kunang-kunang! Coba ketuk di tengah.','Mau lihat kebun? Geser ke kiri, ya!'],

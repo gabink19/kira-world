@@ -14,7 +14,7 @@ async function run(){
   const tap=s=>page.tap(s),cmd=s=>tap('[data-cmd="'+s+'"]');
   await page.goto(pathToFileURL(resolve('app/src/main/assets/index.html')).href);
   await enter(page);await tap('#map');await cmd('worlds');
-  assert.equal(await page.locator('.worldCards .tile').count(),8);
+  assert.equal(await page.locator('.worldCards .landmark').count(),8);
   await cmd('room:19');
   await tap('#maker');
   for(const [width,height] of [[800,600],[840,360],[900,450]]){

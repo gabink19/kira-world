@@ -28,13 +28,14 @@ function activities(){
  const [name,,special]=themes[state.room];
  gameRound=null;tray='';rack='';drawRack();drawTray();
  const wins=state.wins?.[state.room]||[];
- show(name,'<div class="suggestions">'+pill('mini:open',outings[state.room][0],'play')+pill('mini:ideas','Ide main','heart')+'</div><div class="activities">'+modes.map((title,i)=>tile('fun:'+i,title+'<small>'+(wins[i]||0)+' / 100</small>',icon(modeIcons[i]))).join('')+
+ show(name,'<div class="suggestions">'+(state.room>=firstRealm?pill('workshop','Bengkel','play'):pill('mini:open',outings[state.room][0],'play'))+pill('mini:ideas','Ide main','heart')+'</div><div class="activities">'+modes.map((title,i)=>tile('fun:'+i,title+'<small>'+(wins[i]||0)+' / 100</small>',icon(modeIcons[i]))).join('')+
  tile('fun:special',special,icon('sun'))+'</div>'+pill('fun:delivery','Antar barang','bag')+pill('fun:weather','Cuaca','sun')+pill('fun:party','Pesta','heart'));
 }
 function activityEffect(type){
  const friends=state.actors.filter(here);
  switch(type){
  case 'bakery':closePanel();return bakeryOrder();
+ case 'realm':closePanel();return worldMagic();
  case 'foam':closePanel();return bathroom('shower');
  case 'radio':return radioMenu();
  case 'weather':{
@@ -71,10 +72,14 @@ function activityEffect(type){
  }
  closePanel();render();sound('page');
 }
-function roomFX(n){
+function weatherLayer(n){
  let html='';
  const weather=state.weather?.[n];
  if(weather)html='<div class="weather w'+weather+'">'+many(24,i=>'<i style="left:'+((i*37)%100)+'%;animation-delay:-'+(i*.37)+'s">'+(weather===2?'✿':weather===3?'✦':'')+'</i>')+'</div>';
+ return html;
+}
+function roomFX(n){
+ let html=weatherLayer(n);
  if(n===9&&state.growth)html+='<button id="sprout" aria-label="Rawat tanaman" style="'+place(46,39)+'">'+
   picture(['','sugar','pot','melon'][state.growth])+'</button>';
  return html;
@@ -143,7 +148,7 @@ function drawRound(){
   board=q.choices.map((k,i)=>cell(i,picture(k),'',label(k))).join('');break;
  case 3:
   hint='Tukar dua keping sampai gambar tersusun';
-  board=q.parts.map((piece,i)=>cell(i,'<img alt="" src="'+backdrop(q.room)+'" style="left:-'+(piece%4*100)+'%;top:-'+(Math.floor(piece/4)*100)+'%">',i===q.selected?'chosen':'')).join('');break;
+  board=q.parts.map((piece,i)=>cell(i,puzzleImage(q.room,piece),i===q.selected?'chosen':'')).join('');break;
  case 4:
   hint='Temukan '+label(q.order[q.progress])+' '+picture(q.order[q.progress])+' · '+q.progress+' / '+q.size;
   board=q.choices.map((k,i)=>cell(i,picture(k),q.matched.includes(i)?'found':'',label(k))).join('');

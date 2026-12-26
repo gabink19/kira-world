@@ -27,6 +27,7 @@ const spots=[
  [['icebox','Ambil es',11,27,28,35,'ice'],['coco','Ambil kelapa',61,29,27,32,'coconut']]
 ];
 addStorage();
+installWorlds();
 spots[2].push(['stool','Bangku rias',60,58,10,15]);
 spots[6].push(['woven','Duduk di tikar',25,72,50,17]);
 spots[8].push(['rug','Duduk di karpet',28,71,44,13]);
@@ -100,17 +101,17 @@ const sprite=(a,ghost=false)=>avatar(ghost?{...a,pose:'stand'}:a)+
 function character(a){
  const scale=actorScale(a);
  const pose=a.pose==='sleep'&&a.chair?'sleep sideways':a.pose;
- return '<button class="entity actor '+pose+(a.id===state.active?' active':'')+'" data-pick="person:'+a.id+'" aria-label="'+a.name+'" style="'+place(a.x,a.y)+'width:'+11.1*scale+'%;height:'+31*scale+'%;--blink-delay:-'+(a.id*1.37%5)+'s;z-index:'+Math.round(a.y)+'">'+sprite(a)+'</button>';
+ return '<button class="entity actor '+pose+(a.id===state.active?' active':'')+'" data-pick="person:'+a.id+'" aria-label="'+a.name+'" style="'+place(a.x,a.y)+'width:'+11.1*scale+'%;height:'+31*scale+'%;--blink-delay:-'+(a.id*1.37%5)+'s;z-index:'+Math.round(a.y)+'">'+sprite(a)+(a.pose==='swim'?waterRing():'')+'</button>';
 }
 function loose(o){
  const w=shape(o.k);
  const layer={pillow:40,mat:4,view:5,cubby:9,cot:12,couch:13,seat:25,table:32}[o.k]||Math.round(o.y+65);
  const style=place(o.x,o.y)+'width:'+w+'%;height:'+w*2+'%;z-index:'+layer+';--hue:'+palette[o.tint||0]+'deg';
- return '<button data-pick="loose:'+o.id+'" data-kind="'+o.k+'" class="entity item '+(o.on?'glow':'')+'" aria-label="'+label(o.k)+'" style="'+style+'">'+keepsakeArt(o.k,o.pattern)+'</button>';
+ return '<button data-pick="loose:'+o.id+'" data-kind="'+o.k+'" class="entity item '+(o.on?'glow':'')+(o.room===poolRoom&&o.y>=56&&o.y<=81?' drifting':'')+'" aria-label="'+label(o.k)+'" style="'+style+'">'+keepsakeArt(o.k,o.pattern)+'</button>';
 }
 const star=svg(p('M50 3Q55 44 97 50Q55 55 50 97Q45 55 3 50Q45 44 50 3',white,'#ef9b38',6));
 function sceneContent(n){
- let html=interior(n)+spots[n].map(([id,title,x,y,w,h,supply])=>
+ let html=(n<firstRealm?interior(n):"")+spots[n].map(([id,title,x,y,w,h,supply])=>
   '<button class="spot" id="'+id+'" '+(supply?'data-pick="supply:'+supply+'" ':n===11?bakeryPick(id):'')+'aria-label="'+title+'" style="'+place(x,y)+'width:'+w+'%;height:'+h+'%"></button>'+
   '<div class="spark" style="'+place(x+w*.68,y+2)+'">'+star+'</div>').join('');
  if(n===11)html+=ovenView();
@@ -126,6 +127,9 @@ function sceneContent(n){
 function render(){
  const n=state.room;
  stage.classList.toggle('night',state.night);
+ seedWorld();
+ scene.style.backgroundSize=n>=firstRealm?'200.5% 200.5%':'';
+ scene.style.backgroundPosition=n>=firstRealm?((n-firstRealm)%2*100)+'% '+((n-firstRealm)%4>=2?100:0)+'%':'';
  scene.style.backgroundImage='url('+backdrop(n)+')';
  world.classList.toggle('shadow',n===7&&!!state.shadow);
  scene.innerHTML=sceneContent(n);
@@ -135,6 +139,7 @@ function render(){
   round('prev','left','Sebelumnya','left:.6%')+round('next','right','Berikutnya','right:.6%')+
   round('people','people','Teman','left:1.5%')+round('bag','bag','Tas','right:1.5%')+
   round('decor','house','Perabot','left:10%;top:auto;bottom:3%')+
+  round('maker','play','Bengkel mainan','right:24%')+
   (n===3||n===11?'<button id="coins">'+coin+state.coins+'</button>':'')+
   '<button id="explore" aria-label="'+outings[n][0]+'">'+picture(outings[n][1])+'<span>'+outings[n][0]+'</span></button>'+
   (n===1?round('recipes','book','Resep','right:10%;top:auto;bottom:3%'):'')+
@@ -281,11 +286,14 @@ function fishNow(){
  },1650);
  render();
 }
-function act(id,tapX){
+function act(id,tapX,tapY){
  const a=current();
  if(racks[id])return openRack(id);
  if(['people','bag','decor'].includes(id))return toggleTray(id);
  switch(id){
+ case 'maker':return openMaker();
+ case 'magic':return worldMagic();
+ case 'pool':return goSwim(tapX,tapY);
  case 'gong':tone([131,196,262],.25);burst(21,51,'sun');return;
  case 'oven':return openOven();
  case 'register':return bakeryOrder();
@@ -321,7 +329,7 @@ function act(id,tapX){
  case 'pair':{const b=closestFriend(a);if(b)meet(a,b);return}
  case 'dance':tray='';render();react(a,'dance');return;
  case 'edit':case 'mirror':if(!here(a))return toggleTray('people');editor();return;
- case 'woven':case 'rug':case 'stool':case 'sofa':case 'bed':case 'bench':case 'deck':
+ case 'lounger':case 'throne':case 'woven':case 'rug':case 'stool':case 'sofa':case 'bed':case 'bench':case 'deck':
   if(!here(a))return toggleTray('people');tray='';seatAt(a,id,tapX??a.x);break;
  case 'rice':case 'cake':case 'tree':create(id==='tree'?'coconut':id);break;
  case 'recipes':cookBook();return;
@@ -332,13 +340,18 @@ function act(id,tapX){
  case 'coins':if(state.room===11)return bakeryOrder();
  case 'sell':say('Jual ikan, gelang, atau masakan dengan menyeretnya ke kasir.');return;
  case 'help':
-  show('Yuk, main bareng!','<p>Geser untuk menjelajah ruangan. Ketuk peta untuk pindah tempat. Mau pindah rumah? Bawa temanmu ke ikon peta!</p><p>Seret benda ke tangan, makanan ke mulut, dan pakaian ke badan. Ketuk bola di tangan untuk mengoper. Seret teman ke teman lain untuk menyapa.</p><p>Ketuk tombol hijau di samping bintang untuk mencoba permainan di sini. Di menu bintang, pilih Ide main kapan saja.</p>'+pill('reset','Atur ulang')+pill('done','Main','heart'));return;
+  show('Yuk, main bareng!','<p>Geser untuk menjelajah ruangan. Ketuk peta untuk pindah tempat. Mau pindah rumah? Bawa temanmu ke ikon peta!</p><p>Seret benda ke tangan, makanan ke mulut, dan pakaian ke badan. Ketuk bola di tangan untuk mengoper. Seret teman ke teman lain untuk menyapa.</p><p>Ketuk Dunia baru di peta. Coba seluncuran di Kolam Renang! Bintang hijau membuka Bengkel. Pilih benda, gerak dan efek, lalu ketuk Buat.</p>'+pill('reset','Atur ulang')+pill('done','Main','heart'));return;
  default:tray='';rack='';
  }
  render();tone();
 }
 function command(text){
  const [cmd,v]=text.split(':'),a=current();
+ if(cmd==='worlds')return worldList();
+ if(cmd==='workshop')return openMaker();
+ if(cmd==='make')return buildToy(v);
+ if(cmd==='splash'){state.active=+v;stand(current(),{x:35,y:92});return goSwim(35,63,true)}
+ if(cmd==='swimFriends'){clearUI();toggleTray('people');return}
  if(cmd==='area')return chooseArea(+v);
  if(cmd==='areas'){el('destinations').hidden=true;offerUpdate();return}
  if(cmd==='visit')return command('room:'+v);
@@ -445,6 +458,7 @@ function hit(src,x,y){
  const spot=spots[state.room].find(([id,,l,t,w,h])=>x>=l&&x<=l+w&&y>=t&&y<=t+h);
  const id=spot?.[0];
  if(a){
+  if(id==='pool'||id==='magic'&&state.room===poolRoom)return {type:'swim',slide:id==='magic',node:el(id)};
   const buddy=state.actors.find(b=>b!==a&&here(b)&&b.pose==='stand'&&Math.abs(b.x-x)<5&&Math.abs(y-(b.y-19*actorScale(b)))<10);
   if(buddy)return {type:'greet',b:buddy,node:actorNode(buddy)};
   const chair=chairAt(x,y);
@@ -456,6 +470,11 @@ function hit(src,x,y){
   const cell=[...el('cabinet').querySelector('.shelves').children].findIndex(t=>inside(t,x,y));
   return {type:'store',cell,node:el('cabinet')};
  }
+ if(isKit(k)){
+  const mate=state.items.find(o=>here(o)&&o!==src.item&&isKit(o.k)&&Math.abs(o.x-x)<4&&Math.abs(o.y-y-8)<7);
+  if(mate)return {type:'swap',other:mate,node:itemNode(mate)};
+ }
+ if(id==='pool'&&(isKit(k)||['boat','duck','ball'].includes(k)))return {type:'drift',node:el(id)};
  if(id==='oven'&&['banana','egg'].includes(k))return {type:'bake',node:el(id)};
  if(id==='bath'&&['boat','duck'].includes(k))return {type:'floatToy',node:el(id)};
  if(id==='tap'&&state.tap&&!furnishings.includes(k))return {type:'wash',node:el(id)};
@@ -480,6 +499,7 @@ function drop(src,x,y,t){
  const {a,k,kind}=src,{type,b,other}=t;
  if(a){
   state.active=a.id;
+  if(type==='swim'){enterWater(a,x,y);return}
   if(type==='greet')return meet(a,b);
   if(type)seatAt(a,type,x,t.chair);
   else stand(a,{x:clamp(x,9,91),y:clamp(y+15.5*actorScale(a),68,96)});
@@ -487,6 +507,17 @@ function drop(src,x,y,t){
  }
  if(kind==='stock'&&inMarket(src.ref)&&state.coins<1)return say('Koinmu habis. Yuk, jual ikan di pasar!');
  switch(type){
+ case 'swap':{
+  const [t,i,m,f]=readKit(k),[u,j,r,s]=readKit(other.k);
+  const first=kitKey(t,i,f===s?r:m,s),second=kitKey(u,j,f===s?m:r,f);
+  if(kind==='loose')src.item.k=first;
+  else if(kind==='bag')state.bag[+src.ref]=first;
+  else if(kind==='hand')atActor(src.ref)[src.side]=first;
+  else if(kind==='stock')state.stock[src.ref][src.side]=first;
+  else return;
+  other.k=second;burst(other.x,other.y-15);say(f===s?'Tukar gerakan!':'Tukar efek!');return;
+ }
+ case 'drift':return floatInPool(src,x,y);
  case 'tidy':
   if(['stock','decor'].includes(kind))return;
   if(['cat','rod'].includes(k))return say('Simpan di tas atau letakkan kembali.');
@@ -568,11 +599,14 @@ function drop(src,x,y,t){
 function tapSource(src,node){
  const {kind,ref,a,item,k}=src;
  if(kind==='baked')return openOven();
+ if((kind==='loose'||kind==='hand')&&isKit(k)){
+  launchKit(k,node);return toyAction(src);
+ }
  if(kind==='hand'&&k==='ball'&&passBall(src))return;
  if(kind==='mood'){current().mood=+ref;tray='';burst(current().x,current().y-39);render();return}
  if(kind==='friend'){state.active=a.id;if(!here(a))stand(a,slot(true));camera.center(a.x,a.y-20);tray='';render();return}
  if(kind==='person'){
-  if(a.pose!=='stand'){stand(a,{x:a.x,y:88});tray=''}
+  if(a.pose!=='stand'){stand(a,{x:a.x,y:a.pose==='swim'?95:88});tray=''}
   else tray=tray==='mood'&&state.active===a.id?'':'mood';
   state.active=a.id;rack='';render();tip(a);return;
  }
@@ -602,7 +636,7 @@ function tapSource(src,node){
  if(kind==='stock'&&inMarket(ref)&&state.coins<1)return say('Jual ikan untuk mendapatkan koin.');
  if(create(k)){take(src);tray='';tone();render()}
 }
-function activate(target,tapX){
+function activate(target,tapX,tapY){
  if(target.id==='destinations'){target.hidden=true;return}
  if(stage.classList.contains('starting')&&(target===shade||target.closest('#close'))){welcome();return}
  if(target===shade){closePanel();return}
@@ -612,7 +646,7 @@ function activate(target,tapX){
  if(node)return tapSource(source(node),node);
  if(button.id==='close')closePanel();
  else if(button.dataset.cmd)command(button.dataset.cmd);
- else if(shade.hidden)act(button.id,tapX);
+ else if(shade.hidden)act(button.id,tapX,tapY);
 }
 function hover(x,y){
  const {src}=drag;
@@ -633,7 +667,7 @@ function hover(x,y){
  for(const f of state.actors.filter(here)){
   if(f!==src.a)actorNode(f)?.style.setProperty('--look',clamp((x-f.x)*.5,-4,4)+'px');
  }
- const hints={sofa:'Duduk',bench:'Duduk',deck:'Duduk',woven:'Duduk',rug:'Duduk',stool:'Duduk',flush:'Duduk',bed:'Tidur',care:'Pakai',bath:'Mandi',floatToy:'Apungkan',cubby:'Taruh',seat:'Istirahat',greet:'Sapa',band:'Pakai',eat:'Suap',left:'Pegang',right:'Pegang',dress:'Pakai',hat:'Pakai',bag:'Simpan',pan:'Masak',sea:'Pancing',tidy:'Rapikan',sell:'Jual',shell:'Rangkai',wash:'Cuci',store:'Taruh',cat:'Beri makan'};
+ const hints={swap:'Tukar efek',swim:'Berenang',drift:'Apungkan',throne:'Duduk',lounger:'Duduk',sofa:'Duduk',bench:'Duduk',deck:'Duduk',woven:'Duduk',rug:'Duduk',stool:'Duduk',flush:'Duduk',bed:'Tidur',care:'Pakai',bath:'Mandi',floatToy:'Apungkan',cubby:'Taruh',seat:'Istirahat',greet:'Sapa',band:'Pakai',eat:'Suap',left:'Pegang',right:'Pegang',dress:'Pakai',hat:'Pakai',bag:'Simpan',pan:'Masak',sea:'Pancing',tidy:'Rapikan',sell:'Jual',shell:'Rangkai',wash:'Cuci',store:'Taruh',cat:'Beri makan'};
  cursor.dataset.tip=hints[t.type]||'';
  const dir=sy>stage.clientHeight*.79||sy<stage.clientHeight*.15?0:
   sx>stage.clientWidth*.95?1:sx<stage.clientWidth*.05?-1:0;
@@ -730,7 +764,7 @@ function finish(ev){
   if(d.swipe&&!d.origin.closest('button')&&y>67&&!tray&&!rack&&here(current())){
    walk(current(),x,y);return;
   }
-  activate(d.origin,d.x);return;
+  activate(d.origin,d.x,d.y);return;
  }
  if(swipePlay(d,ev,true))return;
  if(d.swipe)return;
@@ -741,6 +775,9 @@ function finish(ev){
  if(d.src.a&&!t.type){
   actorNode(d.src.a)?.classList.add('land');
   if(d.src.kind==='friend')tip(d.src.a);
+ }
+ if(t.type==='swim'){
+  if(t.slide)goSwim(35,63,true);else{bubble(d.src.a.x,d.src.a.y-9*actorScale(d.src.a));sound('wash')}
  }
  if(d.src.a&&t.type==='bath')speak(d.src.a,'Byur! Ambil bebek dari lemari, yuk!');
  if(t.type==='eat'&&!serveOrder(t.b,d.src.k))speak(t.b,'Mmm, enak! Terima kasih!');

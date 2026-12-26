@@ -2,12 +2,12 @@
 
 Kira World adalah game rumah boneka Android bertema Indonesia. Pemain bebas memindahkan 20 karakter dan barang antarlokasi, merawat Oyen, memasak, berdagang, dan menata Studio Kira. Seluruh permainan berjalan offline. Koin hanya berlaku di dalam game.
 
-Dokumen ini mengacu pada pengembangan lokal v0.10.0 di `/FD/kira-world`. Lihat [README](README.md) untuk kontrol dan resep, serta [ART](ART.md) untuk detail ilustrasi tiap lokasi.
+Dokumen ini mengacu pada pengembangan lokal v0.11.0 di `/FD/kira-world`. Lihat [README](README.md) untuk kontrol dan resep, serta [ART](ART.md) untuk detail ilustrasi tiap lokasi.
 
 | Konfigurasi | Nilai |
 | --- | --- |
 | ID aplikasi | `id.gabink.kiraworld` |
-| Versi APK | `0.10.0` dengan `versionCode 14` |
+| Versi APK | `0.11.0` dengan `versionCode 15` |
 | Android | Minimum 8.0 (API 26), target dan compile SDK 35 |
 | Tampilan | WebView layar penuh, orientasi `sensorLandscape` |
 | Karakter | Kiki, Rara, Kira, Bima, Ayu, Danu, Nia, Raka dan 12 teman di `nusantara.js` |
@@ -38,6 +38,8 @@ Dokumen ini mengacu pada pengembangan lokal v0.10.0 di `/FD/kira-world`. Lihat [
 | [chat.js](app/src/main/assets/chat.js) | Balon percakapan, giliran bicara, petunjuk per lokasi dan reaksi |
 | `seating.js` | Permukaan duduk, posisi kosong dan pemulihan pose |
 | `explore.js`, `explore.css` | Permainan per ruangan, resep bergambar, ide main dan stiker |
+| `models.js` | Kunci, nama dan ilustrasi mainan rakitan |
+| `realms.js`, `realms.css` | Delapan dunia, bengkel, interaksi lingkungan dan renang |
 | [game.js](app/src/main/assets/game.js) | Progres, lokasi, interaksi, aksi saat barang dilepas, dan tampilan permainan |
 
 [game.css](app/src/main/assets/game.css) mengatur tata letak dan gaya antarmuka. Dunia permainan memakai koordinat persentase pada latar 2:1. Tombol antarmuka mengikuti koordinat layar. Saat mengubah posisi objek, uji juga setelah kamera digeser dan diperbesar.
@@ -65,6 +67,22 @@ Dokumen ini mengacu pada pengembangan lokal v0.10.0 di `/FD/kira-world`. Lihat [
 | 16 | Ruang Lukis | `lukis.png` | Palet dan lukisan |
 | 17 | Dermaga | `dermaga.png` | Ikan dan pancing |
 | 18 | Kios Es | `eskrim.png` | Es dan kelapa |
+| 19 | Kota Masa Depan | `jelajah.png` kiri atas | Taksi terbang |
+| 20 | Kolam Renang | `jelajah.png` kanan atas | Air, seluncuran, kursi |
+| 21 | Stasiun Bulan | `jelajah.png` kiri bawah | Roket |
+| 22 | Hutan Peri | `jelajah.png` kanan bawah | Kupu-kupu |
+| 23 | Akuarium | `pesona.png` kiri atas | Pakan ikan |
+| 24 | Istana Mawar | `pesona.png` kanan atas | Takhta |
+| 25 | Desa Salju | `pesona.png` kiri bawah | Salju |
+| 26 | Lembah Dino | `pesona.png` kanan bawah | Telur |
+
+### Dunia baru 0.11.0
+
+`installWorlds()` menambah delapan rute mandiri setelah 19 ruangan lama. Setiap dunia memakai satu kuadran atlas. Peta dan puzzle memakai kuadran yang sama. `visitedRealms` di skema 4 menandai ruangan yang sudah menerima mainan awal agar barang tidak digandakan saat masuk kembali.
+
+Kunci `kitT_I_M_F` menyimpan indeks tema, model, gerakan dan efek. Katalog lama berisi 58 entri toys serta delapan pakaian. Bengkel menambah 8 × 16 × 8 × 7 kombinasi yang dibentuk saat ditampilkan. Delapan model kedua tiap tema memakai motif delapan model pertama pada suvenir. Pertahankan urutan indeks demi inventaris lama.
+
+Pose `swim` menyimpan tujuan akhir, termasuk koreksi tinggi untuk Kiki. Animasi memakai koordinat relatif terhadap world. Seret teman ke kolam, ketuk air, lalu uji ulang setelah zoom dan muat ulang.
 
 ### Batas lokasi
 
@@ -129,9 +147,11 @@ node tests/bath.cjs
 node tests/interiors.cjs
 node tests/bakery.cjs
 node tests/explore.cjs
+node tests/realms.cjs
 gradle --no-daemon :app:assembleDebug :app:lintDebug
 ```
 
+- [realms.cjs](tests/realms.cjs) memeriksa peta, perakitan, pertukaran, inventaris, perpindahan, berenang dan pemulihan. `levels.cjs` memvalidasi nama, gambar dan kunci kombinasi.
 - [explore.cjs](tests/explore.cjs) memeriksa 19 aktivitas, enam menu, urutan salah, keluar bebas, stok, ukuran panel, posisi duduk dan pemulihan stiker.
 - [bakery.cjs](tests/bakery.cjs) memeriksa seret langsung, ketuk, bahan ganda, muat ulang dan pembayaran. Uji juga dengan zoom dan pengurangan gerak di perangkat.
 - [interiors.cjs](tests/interiors.cjs) memeriksa kartu tujuan, sapaan, reaksi TV, urutan membuka 14 tempat, penyimpanan laci dan tinggi lantai.

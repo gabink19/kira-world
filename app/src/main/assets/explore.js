@@ -40,6 +40,8 @@ function playIdeas(index=0){
  <div class="miniFoot">Pilih yang kamu suka. ${pill('done','Main bebas','heart')}</div>`);
 }
 function openPlay(){
+ if(state.room===poolRoom)return goSwim();
+ if(state.room>=firstRealm){closePanel();return worldMagic()}
  gameRound=null;tray='';rack='';drawTray();drawRack();hush();
  const room=state.room;
  const q=pastime={room,n:0,marks:[],choices:[],hint:false};
@@ -311,7 +313,7 @@ function playKey(q,i){
 }
 function playChoice(v){
  if(v==='open')return openPlay();
- if(v==='ideas')return playIdeas(trails.findIndex(([,ids])=>ids.includes(state.room)));
+ if(v==='ideas')return playIdeas(Math.max(0,trails.findIndex(([,ids])=>ids.includes(state.room))));
  if(v.startsWith('path'))return playIdeas(+v.slice(4));
  if(v.startsWith('visit')){
   move(+v.slice(5));return openPlay();

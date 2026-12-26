@@ -40,7 +40,7 @@ async function run(){
   assert.deepEqual(await pos(),[0,480]);
   await page.tap('#zoom');await pan(800,-100);
   const after=await pos();await page.waitForTimeout(500);assert.deepEqual(await pos(),after);
-  const paths=[[0,1,2,10],[11,3,12],[8,9,13],[6,7,14],[15,5,16],[17,4,18]];
+  const paths=[[0,1,2,10],[11,3,12],[8,9,13],[6,7,14],[15,5,16],[17,4,18],[19],[20],[21],[22],[23],[24],[25],[26]];
   assert.deepEqual(await page.evaluate(()=>routes),paths);
   for(const path of paths){
    const result=await page.evaluate(ids=>{

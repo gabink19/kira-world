@@ -1,5 +1,5 @@
 'use strict';
-const version='0.10.0';
+const version='0.11.0';
 let updateVersion='',checking=false,downloadPercent=-1,offerPending=false;
 function boot(){
  const intro=el('intro'),splash=el('splash');
@@ -29,7 +29,7 @@ function showMap(home=false){
  panel.className='island'+(home?'':' atlas');
  const head=home?'<button data-cmd="check">'+mapBadge(6)+'<span>Periksa update</span></button>':'<button id="close">Tutup</button>';
  panel.innerHTML='<img class="terrain" src="peta.png" alt="">'+
-  '<header><img class="brand" src="judul.png" alt="Kira World">'+head+'</header>'+
+  '<header><img class="brand" src="judul.png" alt="Kira World"><button data-cmd="worlds">'+mapBadge(8)+'Dunia baru</button>'+head+'</header>'+
   landmarks.map(([name,x,y,ids],i)=>{
    const cmd=ids.length===1?'room:'+ids[0]:'area:'+i;
    return '<button class="landmark place'+i+(ids.includes(state.room)?' current':'')+'" data-cmd="'+cmd+'" aria-label="'+name+'" style="'+place(x,y)+'"><span>'+
@@ -50,6 +50,7 @@ function chooseArea(i){
 }
 function mapTarget(x,y){
  let target=document.elementFromPoint(x,y)?.closest('[data-cmd]');
+ if(target?.dataset.cmd==='worlds'){worldList();return null}
  if(target?.dataset.cmd.startsWith('area:')){
   chooseArea(+target.dataset.cmd.split(':')[1]);return null;
  }

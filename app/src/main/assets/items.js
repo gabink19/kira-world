@@ -36,8 +36,8 @@ const recipes=[
 ];
 const pantry=Object.keys(toys).slice(0,8);
 const playthings=['book','ball','doll','kite'];
-const label=k=>k.startsWith('dress')?clothes[+k.slice(5)]:toys[k][0];
-const picture=k=>svg(k.startsWith('dress')?shirt(+k.slice(5)):toys[k][1]);
+const label=k=>isKit(k)?kitLabel(k):k.startsWith('dress')?clothes[+k.slice(5)]:toys[k][0];
+const picture=k=>svg(isKit(k)?kitArt(k):k.startsWith('dress')?shirt(+k.slice(5)):toys[k][1]);
 
 const fish=p('M27 47L6 27V73L27 57Q56 100 95 50Q61 3 27 47Z','#5ac8cc')+
  p('M54 27Q29 3 34 39M49 71L38 87L37 66','#63b4ea')+dot(73,45,5,ink)+smile(79,52)+p('M50 37q-15 12 0 25M61 35q-15 12 0 30','none',white);

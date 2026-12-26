@@ -1,8 +1,43 @@
 # Kira World
 
-Game rumah boneka offline bertema Indonesia untuk Android 8.0 ke atas dengan Android System WebView yang mutakhir. Versi pengembangan 0.10.0 menghadirkan 20 teman, Oyen, dan 19 ruangan di enam lokasi. Tidak ada pembayaran uang sungguhan.
+Game rumah boneka offline bertema Indonesia untuk Android 8.0 ke atas dengan Android System WebView yang mutakhir. Versi pengembangan 0.11.0 menghadirkan 20 teman, Oyen, dan 27 ruangan di 14 lokasi. Tidak ada pembayaran uang sungguhan.
 
 Ikon aplikasi menampilkan Kira dan Oyen. Studio, Pendopo, Panggung wayang, Teras kunang-kunang dan Kebun atas memakai ilustrasi baru. Ketuk rak cat di Studio untuk mengubah warna perabot atau penyiram di Kebun atas untuk merawat tanaman.
+
+## Dunia baru
+
+Ketuk **Peta → Dunia baru**, lalu pilih satu dari delapan kartu. Kamu bisa membawa teman atau benda dengan menyeretnya ke ikon peta, mengarahkannya ke **Dunia baru**, lalu melepaskannya di kartu tujuan.
+
+![Delapan tempat baru](art/preview/dunia.jpg)
+
+| Dunia | Coba ini |
+| --- | --- |
+| Kota Masa Depan | Terbangkan taksi. Ketuk Robot Kiko untuk mengajak teman menari. |
+| Kolam Renang | Pilih seluncuran, ketuk air untuk berenang, lalu istirahat di kursi pantai. |
+| Stasiun Bulan | Luncurkan roket dan mainkan penjelajah bulan. |
+| Hutan Peri | Panggil kupu-kupu dan coba lentera. |
+| Akuarium | Beri makan ikan di balik kaca. |
+| Istana Mawar | Panggil teman lalu dudukkan di takhta. |
+| Desa Salju | Ketuk Salju untuk memulai atau menghentikan hujan salju. |
+| Lembah Dino | Ketuk telur untuk menetaskan dino kecil. |
+
+![Kota Masa Depan](art/preview/masa-depan.jpg)
+
+### Berenang bersama
+
+Ketuk seluncuran lalu pilih karakter, atau seret wajah dari **Teman** ke air. Ketuk titik lain di air supaya karakter aktif berenang ke sana. Coba apungkan bebek, perahu, bola atau mainan rakitan. Ketuk karakter untuk naik ke tepi kolam.
+
+![Kiki dan Rara di kolam](art/preview/kolam.jpg)
+
+### Bengkel mainan
+
+Ketuk **bintang hijau bertanda +** di kanan atas ruangan mana saja. Pilih tema pada baris atas, bentuk di kiri, lalu gerakan dan efek di kanan. Coba **Acak** atau **Coba** sebelum mengetuk **Buat**.
+
+![Bengkel mainan](art/preview/bengkel.jpg)
+
+Ada 128 model bertema, terdiri dari 64 benda dan 64 suvenir bergambar benda tersebut. Delapan gerakan dan tujuh efek memberi 7.168 kombinasi rakitan. Kamu bisa mengetuknya di lantai atau di tangan. Coba efek pelangi untuk mewarnai perabot atau petir untuk menggerakkan mainan lain. Ketuk kado untuk membuka isinya. Seret satu rakitan ke rakitan lain untuk bertukar efek. Bila efek sama, keduanya bertukar gerakan.
+
+Tiap ruangan memuat sampai 18 barang. Sisanya bisa dipindahkan ke ruangan lain atau disimpan di tas. Lima permainan berbintang di 27 ruangan menyediakan total 13.500 level.
 
 ## Yuk, coba permainan di tiap ruangan!
 
@@ -83,7 +118,7 @@ Permainan mengisi layar mendatar. Kamera mempertahankan proporsi ruangan. Sebagi
 
 ## Cara bermain
 
-- Peta menampilkan enam tujuan dengan ikon berwarna. Hati merah menunjukkan lokasi sekarang. Pilih rumah, lalu ketuk kartu bergambar untuk masuk. Kartu dengan hati menandai ruanganmu.
+- Peta utama menampilkan enam tujuan dengan ikon berwarna. Hati merah menunjukkan lokasi sekarang. Pilih rumah, lalu ketuk kartu bergambar untuk masuk. Kartu dengan hati menandai ruanganmu.
 - Ketuk teman untuk membaca idenya lewat balon percakapan. Seret teman ke teman lain untuk saling menyapa. Coba nyalakan TV dan perhatikan komentar mereka saat acaranya berganti.
 - Ketuk pintu lemari atau kulkas, tunggu pintunya berayun, lalu seret isinya. Tiga laci dapur bisa ditarik satu per satu. Coba juga laci meja rias, lemari bawah TV, atau tempat penyimpanan di bawah wastafel.
 - Taruh barang di rak yang sedang terbuka. Ketuk tanda silang untuk menutupnya. Isi tiap tempat disimpan terpisah.
@@ -133,6 +168,7 @@ node tests/bath.cjs
 node tests/interiors.cjs
 node tests/bakery.cjs
 node tests/explore.cjs
+node tests/realms.cjs
 python3 -B tests/release.py
 gradle --no-daemon :app:assembleDebug :app:lintDebug
 ```

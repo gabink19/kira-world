@@ -89,3 +89,9 @@ Di `art.js`, Kiki (2 tahun) memakai rambut nomor 4 dengan garis V tipis di kepal
 `explore.js` menggambar kompor dua kenop, api, wajan beruap, bahan, spatula, mangkuk dingin, es, stempel bunga, garis rasi dan karya pemain dengan SVG serta CSS. Ilustrasi memakai palet dan garis cokelat dari `art.js`. Periksa pilihan aktif berbingkai hijau, kartu makanan, kontras bayangan dan jangkauan tombol saat layar melebar.
 
 `seating.js` mengukur dudukan pada latar 2:1 dan pada viewBox perabot 100 × 100. Bandingkan posisi kaki Kiki dan Rara dengan [pratinjau duduk](art/preview/duduk.jpg). Pratinjau [dapur](art/preview/dapur.jpg), [ide main](art/preview/ide.jpg) dan [batik](art/preview/batik.jpg) berasal dari permainan di Chromium.
+
+## Dunia baru (0.11.0)
+
+Dua atlas orisinal dari ImageGen. Masing-masing berisi empat latar berdampingan dalam kisi 2 × 2, tanpa teks dan tanpa bingkai. Sudut pandang lurus, garis cokelat, warna pastel, lantai kosong untuk bergerak. `jelajah.png` memuat kota futuristik, kolam tropis, pangkalan bulan dan hutan peri. `pesona.png` memuat akuarium, istana, desa salju dan lembah dino. Pertahankan permukaan air pada 48–82% tinggi kuadran kolam.
+
+`models.js` menggambar 64 benda bertema dalam koordinat SVG 100 × 100 serta delapan jenis suvenir per tema. Lencana kiri menunjukkan gerak, kanan menunjukkan efek. Ukuran grafik dan bidang sentuh memakai proporsi yang sama di ruangan, tangan dan tas. Periksa [peta](art/preview/dunia.jpg), [kota](art/preview/masa-depan.jpg), [bengkel](art/preview/bengkel.jpg) dan [posisi berenang](art/preview/kolam.jpg).

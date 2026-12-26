@@ -1,6 +1,15 @@
 'use strict';
 // IDs follow the six original friends. Keep this order for saved worlds.
 const groups=['Sahabat','Jagoan','Wayang','Hantu ramah','Cerita rakyat'];
+const kikiId=18,raraId=19;
+const actorScale=a=>a.id===kikiId ? .77 :1;
+function addSiblings(){
+ const child={room:2,y:90,color:1,mood:0,pose:'stand',left:null,right:null,hat:null};
+ state.actors.push(
+  {...child,id:kikiId,name:'Kiki',age:2,x:33,hair:4,skin:5,dress:2},
+  {...child,id:raraId,name:'Rara',age:7,x:65,hair:5,skin:1,dress:0}
+ );
+}
 const guests=[
  // name, room, hair, colour, skin, outfit, accent, emblem
  ['Surya Kilat',6,1,0,1,2,'#e84d39','bolt'],

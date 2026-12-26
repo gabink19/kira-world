@@ -62,5 +62,9 @@ function greetRoom(){
  },550);
 }
 function chatPair(a,b){
+ if([a.id,b.id].includes(kikiId)&&[a.id,b.id].includes(raraId)){
+  speak(atActor(kikiId),'Kak Rara, lihat! Kiki bisa jalan!',()=>speak(atActor(raraId),'Pintar, Dik! Ayo jalan sama Kakak!'));
+  return;
+ }
  speak(a,'Hai, '+b.name+'! Mau main bareng?',()=>speak(b,'Mau dong, '+a.name+'!',()=>tip(a)));
 }

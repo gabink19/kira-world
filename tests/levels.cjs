@@ -2,7 +2,7 @@
 const vm=require('node:vm');
 const assert=require('node:assert/strict');
 const {readFileSync}=require('node:fs');
-const sandbox={icons:{},p:()=>'',dot:()=>'',smile:()=>'',gold:'',ink:'',state:{actors:Array(18).fill({}),coins:0,wins:{}},
+const sandbox={icons:{},p:()=>'',dot:()=>'',smile:()=>'',gold:'',ink:'',state:{actors:Array(20).fill({}),coins:0,wins:{}},
  sound(){},tone(){},assert};
 vm.runInNewContext(readFileSync('app/src/main/assets/playground.js','utf8')+`
 drawRound=playNotes=()=>{};

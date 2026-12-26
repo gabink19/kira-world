@@ -79,3 +79,7 @@ Seluruh gambar dibuat dengan ImageGen pada ukuran 1774 × 887. Gunakan komposisi
 | lukis.png | Palet dan lukisan |
 | dermaga.png | Keranjang ikan dan rak pancing |
 | eskrim.png | Es dan kelapa |
+
+## Kiki dan Rara (0.9.0)
+
+Di `art.js`, Kiki (2 tahun) memakai rambut nomor 4 dengan garis V tipis di kepala bulat, kulit #edaa76, kaus bergaris kuning, dan celana pendek. Rara (7 tahun) memakai rambut nomor 5 dengan poni rata dan sepasang kepang berikat merah muda, kulit sawo matang #d88e56, dan baju bunga koral. Potret dan badan menggunakan SVG yang sama. Periksa kedua gaya di menu Sahabat, kamar tidur, dan setelah memakai sisir.

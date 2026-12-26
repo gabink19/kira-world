@@ -48,7 +48,7 @@ function useToy(k,x,y,a){
  if(msgs[k])say((a?a.name+' · ':'')+msgs[k]);
  if(a){
   a.mood=1;
-  if(k==='comb')a.hair=(a.hair+1)%4;
+  if(k==='comb')a.hair=(a.hair+1)%hairCount;
   if(k==='towel'&&a.pose==='bath')stand(a,{x:48,y:92});
  }
  if(['duck','boat','soap','sponge','shampoo','brush','bottle'].includes(k))bubble(x,y-9);

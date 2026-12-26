@@ -1,8 +1,14 @@
 # Kira World
 
-Game rumah boneka offline bertema Indonesia untuk Android 8.0 ke atas dengan Android System WebView yang mutakhir. Versi pengembangan 0.8.1 menghadirkan 18 teman, Oyen, dan 19 ruangan di enam lokasi. Tidak ada pembayaran uang sungguhan.
+Game rumah boneka offline bertema Indonesia untuk Android 8.0 ke atas dengan Android System WebView yang mutakhir. Versi pengembangan 0.9.0 menghadirkan 20 teman, Oyen, dan 19 ruangan di enam lokasi. Tidak ada pembayaran uang sungguhan.
 
 Ikon aplikasi menampilkan Kira dan Oyen. Studio, Pendopo, Panggung wayang, Teras kunang-kunang dan Kebun atas memakai ilustrasi baru. Ketuk rak cat di Studio untuk mengubah warna perabot atau penyiram di Kebun atas untuk merawat tanaman.
+
+## Kiki dan Rara
+
+![Kiki dan Rara](art/preview/kiki-rara.png)
+
+Temui kakak-adik ini di **Rumah Kira → Kamar tidur** atau panggil lewat **Teman → Sahabat**. Kiki, adik laki-laki berusia 2 tahun dengan rambut V tipis, sudah bisa berjalan. Pilih Kiki lalu ketuk lantai. Seret Kiki ke Rara, kakaknya yang berusia 7 tahun dengan poni dan dua kepang, untuk membaca sapaan mereka lewat balon percakapan.
 
 ## Kedai Roti
 

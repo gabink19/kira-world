@@ -140,7 +140,7 @@ async function run(){
    delete s.version;localStorage.setItem('kira-world-1',JSON.stringify(s));
   });
   await page.reload();await enter(page);assert.equal((await actor(0)).right,'kite');assert.deepEqual((await state()).bag,['tea']);
-  assert.equal((await state()).actors.length,18);
+  assert.equal((await state()).actors.length,20);
   assert.deepEqual(errors,[]);
   console.log('OK reset, v0.1 migration, no JS errors');
  }finally{await browser.close()}

@@ -1,16 +1,16 @@
 # Kira World — Panduan proyek
 
-Kira World adalah game rumah boneka Android bertema Indonesia. Pemain bebas memindahkan 18 karakter dan barang antarlokasi, merawat Oyen, memasak, berdagang, dan menata Studio Kira. Seluruh permainan berjalan offline. Koin hanya berlaku di dalam game.
+Kira World adalah game rumah boneka Android bertema Indonesia. Pemain bebas memindahkan 20 karakter dan barang antarlokasi, merawat Oyen, memasak, berdagang, dan menata Studio Kira. Seluruh permainan berjalan offline. Koin hanya berlaku di dalam game.
 
-Dokumen ini mengacu pada pengembangan lokal v0.8.1 di `/FD/kira-world`. Lihat [README](README.md) untuk kontrol dan resep, serta [ART](ART.md) untuk detail ilustrasi tiap lokasi.
+Dokumen ini mengacu pada pengembangan lokal v0.9.0 di `/FD/kira-world`. Lihat [README](README.md) untuk kontrol dan resep, serta [ART](ART.md) untuk detail ilustrasi tiap lokasi.
 
 | Konfigurasi | Nilai |
 | --- | --- |
 | ID aplikasi | `id.gabink.kiraworld` |
-| Versi APK | `0.8.1` dengan `versionCode 12` |
+| Versi APK | `0.9.0` dengan `versionCode 13` |
 | Android | Minimum 8.0 (API 26), target dan compile SDK 35 |
 | Tampilan | WebView layar penuh, orientasi `sensorLandscape` |
-| Karakter | Kira, Bima, Ayu, Danu, Nia, Raka dan 12 teman di `nusantara.js` |
+| Karakter | Kiki, Rara, Kira, Bima, Ayu, Danu, Nia, Raka dan 12 teman di `nusantara.js` |
 
 ## Alur aplikasi
 
@@ -91,12 +91,13 @@ Kamera memakai ukuran layar dari `resize()` saat menghitung batas geser. Transfe
 
 ## Kompatibilitas progres
 
-Game menyimpan JSON di `localStorage` dengan kunci `kira-world-1`. Versi skema data saat ini adalah **3**. Angka ini terpisah dari `versionCode` Android.
+Game menyimpan JSON di `localStorage` dengan kunci `kira-world-1`. Versi skema data saat ini adalah **4**. Angka ini terpisah dari `versionCode` Android.
 
 1. `initial()` menyiapkan empat karakter awal. Jika tersedia, data simpanan menggantikan kondisi awal.
 2. `upgrade()` memindahkan isi `hold` ke tangan kanan, menambahkan Nia dan Raka, serta menyiapkan stok, barang, dan enam koin. Data versi 2 melewati langkah ini.
 3. Migrasi 2 ke 3 menambah 12 teman dan empat benda tanpa mengganti inventaris lama. Urutan ID karakter harus tetap sama.
-4. `save()` menulis progres. Jika penulisan gagal, game memberi tahu pemain bahwa perubahan hanya tersimpan sementara.
+4. Migrasi 3 ke 4 menambahkan Kiki (ID 18) dan Rara (ID 19) di kamar tidur. Tab Sahabat menampilkan keduanya lebih dulu tanpa mengubah urutan data. Skala Kiki 77% berlaku saat tampil, diseret, disapa, dan diberi makanan.
+5. `save()` menulis progres. Jika penulisan gagal, game memberi tahu pemain bahwa perubahan hanya tersimpan sementara.
 
 Pertahankan migrasi bertahap saat memperbarui skema. Mengubah angka pada pemeriksaan awal saja bisa membuat karakter dan barang ditambahkan dua kali. Uji data lama, permainan baru, dan dua kali muat ulang. Pertahankan origin WebView dan kunci penyimpanan agar data lama tetap terbaca.
 
@@ -124,7 +125,7 @@ gradle --no-daemon :app:assembleDebug :app:lintDebug
 - [interiors.cjs](tests/interiors.cjs) memeriksa kartu tujuan, sapaan, reaksi TV, urutan membuka 14 tempat, penyimpanan laci dan tinggi lantai.
 - [play.cjs](tests/play.cjs) menguji interaksi sentuh, transaksi, resep, penataan studio, dan pemulihan progres.
 - [screen.cjs](tests/screen.cjs) memeriksa proporsi latar, batas layar, gerak karakter, dan operan bola.
-- `village.cjs` menguji migrasi versi 2, pembatalan, drag melalui peta, perpindahan rumah, dan pilihan teman.
+- `village.cjs` menguji migrasi versi 2 dan 3, ukuran dan langkah Kiki, dialog kakak-adik, pembatalan, drag melalui peta, perpindahan rumah, dan pilihan teman.
 - `art.cjs` memeriksa pembuka, logo, rasio lima latar baru dan kontrol yang sesuai dengan ilustrasi.
 - `welcome.cjs` menguji progres unduhan, kegagalan jaringan, penundaan tawaran selama bermain dan persetujuan pemasangan melalui simulasi Android.
 - Untuk verifikasi di perangkat, buka APK tanpa jaringan, pindah lokasi sambil membawa barang, tutup dan buka kembali game, lalu periksa posisi barang dan fungsi tombol Kembali.

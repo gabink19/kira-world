@@ -43,10 +43,16 @@ async function run(){
    state.items=state.items.filter(o=>o.room<6);state.version=2;save();
   });
   await page.reload();await enter(page);const migrated=await state();
-  assert.equal(migrated.actors.length,18);assert.equal(migrated.coins,23);
-  assert.equal(migrated.version,3);
+  assert.equal(migrated.actors.length,20);assert.equal(migrated.coins,23);
+  assert.equal(migrated.version,4);
   await page.reload();await enter(page);assert.deepEqual(await state(),migrated);
-  console.log('OK v2, reload');
+  await page.evaluate(()=>{state.actors.length=18;state.version=3;save()});
+  await page.reload();await enter(page);assert.deepEqual(await state(),migrated);
+  assert.deepEqual(migrated.actors.slice(18).map(a=>[a.id,a.name,a.age,a.hair]),[[18,'Kiki',2,4],[19,'Rara',7,5]]);
+  await tap('#people');
+  assert.deepEqual(await page.locator('.roster span').allTextContents(),['Kiki','Rara','Kira','Bima','Ayu','Danu','Nia','Raka']);
+  await tap('#people');
+  console.log('OK v2, v3, reload and siblings');
   await tap('#map');await page.waitForTimeout(320);await shot('peta');
   assert(await page.evaluate(()=>document.querySelectorAll('.landmark').length===6&&[...document.images].every(img=>img.naturalWidth)));
   await tap('#close');
@@ -79,6 +85,14 @@ async function run(){
   });
   await carry('[data-kind="loaf"]',9,7);
   assert.equal((await state()).items.find(o=>o.k==='loaf').room,7);
+  await page.evaluate(()=>move(2));
+  const little=await page.locator(pick('person:18')).boundingBox();
+  const big=await page.locator(pick('person:19')).boundingBox();
+  assert(little.height<big.height);
+  await page.evaluate(()=>walk(atActor(18),40,92));
+  assert.equal((await state()).actors[18].x,40);
+  await page.evaluate(()=>chatPair(atActor(19),atActor(18)));
+  assert.match(await page.locator('#speech').textContent(),/Kak Rara/);
   assert.deepEqual(errors,[]);
   console.log('OK map, cancel, transfer, houses, swipe, roster, persistence');
  }finally{await browser.close()}

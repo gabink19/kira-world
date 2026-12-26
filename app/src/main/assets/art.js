@@ -46,8 +46,15 @@ function shirt(i){
  (skirt?many(5,n=>p('M'+(24+n*12)+' 84l6-7','none',gold,3)):'')+
  p('M36 10Q50 26 64 10L81 17L96 43L78 54L75 44L77 72Q50 78 23 72L25 44L22 54L4 43L19 17Z',f)+motif+p('M36 11Q50 35 64 11',white,ink,3);
 }
-const skins=['#ffcea0','#d88e56','#ad6742','#f7b578','#8c5037'];
+const skins=['#ffcea0','#d88e56','#ad6742','#f7b578','#8c5037','#edaa76'];
 const hairColors=['#50302b','#31232a','#864b32','#b96338'];
+const hairCount=6;
+function braids(h){
+ const plait=p('M20 82Q7 90 16 105L23 104Q28 92 20 82Z',h)+
+  many(4,i=>g('translate('+(i%2?21:16)+' '+(104+i*10)+') rotate('+(i%2?36:-36)+')',e(0,0,8,11,h,ink,3)))+
+  p('M18 142Q7 151 12 159Q24 156 24 144Z',h,ink,3)+r(10,137,19,9,4,pink,ink,3)+dot(14,140,2,white);
+ return plait+g('translate(160 0) scale(-1 1)',plait);
+}
 function avatar(a,faceOnly=false){
  const skin=skins[a.skin],h=hairColors[a.color],hair=a.hair;
  const asleep=a.pose==='sleep', closed=asleep||a.mood===1;
@@ -55,20 +62,23 @@ function avatar(a,faceOnly=false){
  'M17 65Q10 12 80 12Q147 13 143 69Q113 63 98 38L100 60Q80 58 64 39L63 61Q42 65 17 65',
  'M17 71Q0 13 65 14L62 5L84 13L100 4L98 15Q157 18 142 70L127 50L106 58L109 43L65 62L69 48L32 56Z',
  'M18 69Q4 10 80 12Q154 10 142 69Q93 62 84 34Q65 61 18 69',
- 'M17 70Q-1 65 11 43Q3 20 30 20Q43 0 60 13Q75 -4 94 11Q115 0 126 21Q151 19 147 42Q163 63 141 72L130 56Q106 68 96 50Q78 64 64 52Q51 71 34 55Z'
+ 'M17 70Q-1 65 11 43Q3 20 30 20Q43 0 60 13Q75 -4 94 11Q115 0 126 21Q151 19 147 42Q163 63 141 72L130 56Q106 68 96 50Q78 64 64 52Q51 71 34 55Z',
+ 'M56 17Q68 18 80 34Q88 19 104 17Q91 25 82 44Q80 47 78 44Q69 26 56 17Z',
+ 'M17 70Q8 12 80 12Q152 12 143 70L128 60L123 44L121 58Q109 61 96 59L92 46L90 60H67L64 47L61 60Q47 61 37 57L34 45L31 60Z'
  ][hair];
  let back=hair===0?c(24,102,21,h)+c(136,102,21,h)+r(11,86,27,10,5,gold)+r(122,86,27,10,5,gold):hair===2?r(13,21,134,128,43,h):'';
+ if(hair===5)back=braids(h);
  const suit=costume(a);
- let face=back+e(80,68,64,56,h)+c(20,85,12,skin)+c(140,85,12,skin)+
- p('M22 68Q22 22 80 24Q138 22 138 68V88C138 139 22 139 22 88Z',skin)+
- p(fringe,h)+p('M34 32Q47 22 57 23M66 21L73 20','none','#ffffff40',6)+
+ let face=back+(hair===4?'':e(80,68,64,56,h))+c(20,85,12,skin)+c(140,85,12,skin)+
+ (hair===4?e(80,68,64,56,skin):p('M22 68Q22 22 80 24Q138 22 138 68V88C138 139 22 139 22 88Z',skin))+
+ p(fringe,h,ink,hair===4?2:4)+(hair===4?'':p('M34 32Q47 22 57 23M66 21L73 20','none','#ffffff40',6))+
  suit.front+
  [49,111].map(x=>e(x+(x<80?-6:6),98,10,5,'#ff786da8','none')+
  (closed?p('M'+(x-8)+' 86q8 '+(asleep?10:-12)+' 16 0'):a.mood===3?g('translate('+(x-11)+' 73) scale(.22)',heart):`<g class="eye">${e(x,85,6.5,9,'#382025','none')+dot(x-2,82,2.5,white)}</g>`)+
  p('M'+(x-7)+' 70q7 -4 13 0','none',ink,3)).join('')+
  (asleep||a.mood===2?e(80,101,5,6,'#ac4745'):a.mood===1?p('M69 98H91Q89 117 80 114Q71 117 69 98','#f16c6c'):smile(80,99))+
  (a.id<6&&(hair===0||hair===2)?flower(123,49,1.22,white):'');
- if(faceOnly)return svg(face,'0 0 160 155');
+ if(faceOnly)return svg(face,hair===5?'0 0 160 163':'0 0 160 155');
  const limbs=[-1,1].map(dir=>{
   const side=dir<0?'left':'right';
   const x=80+19*dir,hand=80+48*dir;

@@ -83,3 +83,9 @@ Seluruh gambar dibuat dengan ImageGen pada ukuran 1774 × 887. Gunakan komposisi
 ## Kiki dan Rara (0.9.0)
 
 Di `art.js`, Kiki (2 tahun) memakai rambut nomor 4 dengan garis V tipis di kepala bulat, kulit #edaa76, kaus bergaris kuning, dan celana pendek. Rara (7 tahun) memakai rambut nomor 5 dengan poni rata dan sepasang kepang berikat merah muda, kulit sawo matang #d88e56, dan baju bunga koral. Potret dan badan menggunakan SVG yang sama. Periksa kedua gaya di menu Sahabat, kamar tidur, dan setelah memakai sisir.
+
+## Aktivitas dan tempat duduk (0.10.0)
+
+`explore.js` menggambar kompor dua kenop, api, wajan beruap, bahan, spatula, mangkuk dingin, es, stempel bunga, garis rasi dan karya pemain dengan SVG serta CSS. Ilustrasi memakai palet dan garis cokelat dari `art.js`. Periksa pilihan aktif berbingkai hijau, kartu makanan, kontras bayangan dan jangkauan tombol saat layar melebar.
+
+`seating.js` mengukur dudukan pada latar 2:1 dan pada viewBox perabot 100 × 100. Bandingkan posisi kaki Kiki dan Rara dengan [pratinjau duduk](art/preview/duduk.jpg). Pratinjau [dapur](art/preview/dapur.jpg), [ide main](art/preview/ide.jpg) dan [batik](art/preview/batik.jpg) berasal dari permainan di Chromium.

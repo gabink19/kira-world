@@ -28,7 +28,7 @@ function activities(){
  const [name,,special]=themes[state.room];
  gameRound=null;tray='';rack='';drawRack();drawTray();
  const wins=state.wins?.[state.room]||[];
- show(name,'<div class="activities">'+modes.map((title,i)=>tile('fun:'+i,title+'<small>'+(wins[i]||0)+' / 100</small>',icon(modeIcons[i]))).join('')+
+ show(name,'<div class="suggestions">'+pill('mini:open',outings[state.room][0],'play')+pill('mini:ideas','Ide main','heart')+'</div><div class="activities">'+modes.map((title,i)=>tile('fun:'+i,title+'<small>'+(wins[i]||0)+' / 100</small>',icon(modeIcons[i]))).join('')+
  tile('fun:special',special,icon('sun'))+'</div>'+pill('fun:delivery','Antar barang','bag')+pill('fun:weather','Cuaca','sun')+pill('fun:party','Pesta','heart'));
 }
 function activityEffect(type){

@@ -2,12 +2,12 @@
 
 Kira World adalah game rumah boneka Android bertema Indonesia. Pemain bebas memindahkan 20 karakter dan barang antarlokasi, merawat Oyen, memasak, berdagang, dan menata Studio Kira. Seluruh permainan berjalan offline. Koin hanya berlaku di dalam game.
 
-Dokumen ini mengacu pada pengembangan lokal v0.9.0 di `/FD/kira-world`. Lihat [README](README.md) untuk kontrol dan resep, serta [ART](ART.md) untuk detail ilustrasi tiap lokasi.
+Dokumen ini mengacu pada pengembangan lokal v0.10.0 di `/FD/kira-world`. Lihat [README](README.md) untuk kontrol dan resep, serta [ART](ART.md) untuk detail ilustrasi tiap lokasi.
 
 | Konfigurasi | Nilai |
 | --- | --- |
 | ID aplikasi | `id.gabink.kiraworld` |
-| Versi APK | `0.9.0` dengan `versionCode 13` |
+| Versi APK | `0.10.0` dengan `versionCode 14` |
 | Android | Minimum 8.0 (API 26), target dan compile SDK 35 |
 | Tampilan | WebView layar penuh, orientasi `sensorLandscape` |
 | Karakter | Kiki, Rara, Kira, Bima, Ayu, Danu, Nia, Raka dan 12 teman di `nusantara.js` |
@@ -36,6 +36,8 @@ Dokumen ini mengacu pada pengembangan lokal v0.9.0 di `/FD/kira-world`. Lihat [R
 | `playthings.js` | Perlengkapan mandi, mainan dan efeknya |
 | [interiors.js](app/src/main/assets/interiors.js) | Bingkai dan lantai bersama, lokasi 14 pintu atau laci, animasi dan letak rak |
 | [chat.js](app/src/main/assets/chat.js) | Balon percakapan, giliran bicara, petunjuk per lokasi dan reaksi |
+| `seating.js` | Permukaan duduk, posisi kosong dan pemulihan pose |
+| `explore.js`, `explore.css` | Permainan per ruangan, resep bergambar, ide main dan stiker |
 | [game.js](app/src/main/assets/game.js) | Progres, lokasi, interaksi, aksi saat barang dilepas, dan tampilan permainan |
 
 [game.css](app/src/main/assets/game.css) mengatur tata letak dan gaya antarmuka. Dunia permainan memakai koordinat persentase pada latar 2:1. Tombol antarmuka mengikuti koordinat layar. Saat mengubah posisi objek, uji juga setelah kamera digeser dan diperbesar.
@@ -89,6 +91,14 @@ Kamera memakai ukuran layar dari `resize()` saat menghitung batas geser. Transfe
 - `upgrade()` menambah rak yang belum ada di simpanan lama. Slot kosong tetap kosong sampai pengguna memilih isi ulang. ID ruangan lama dan kunci progres dipertahankan.
 - Dialog tidak menyerap sentuhan. Sentuhan berikutnya menghentikan percakapan. Karakter yang tidur tidak ikut berbicara. Uji dengan mengetuk karakter, mempertemukan dua teman, dan mengganti saluran TV.
 
+## Aktivitas dan tempat duduk 0.10.0
+
+`outings` memakai indeks ruangan. `trails` memberi enam pilihan rute tanpa mengunci langkah. `pastime` hanya hidup selama panel dibuka. `swipePlay` memakai pointer milik stage agar seret bahan, usapan dan bidikan tetap bekerja saat panel digambar ulang. `dishes` memakai bahan simulasi terpisah dari `state.pan` dan stok bebas.
+
+Skema tetap 4. `stickers` mencatat penyelesaian per ruangan. `crafts` menyimpan desain terakhir per kegiatan. Benda hasil kreasi memakai `pattern` selama berada di ruangan. Tas, tangan dan rak hanya menyimpan jenis benda sehingga versi yang dikeluarkan dari sana memakai gambar standar. Jika ruangan penuh, stiker tetap diberikan.
+
+`anchor` menyimpan jenis dudukan. `chair` menyimpan ID perabot lepas. Posisi pinggul mengikuti permukaan ditambah koreksi tinggi karakter. `restoreSeats` menerima simpanan lama tanpa anchor. Coba dudukkan Kiki dan Rara pada sofa yang sama, geser sofa, muat ulang dan rapikan sofa. Cek juga bangku rias, tikar, kursi pantai, bak dan kasur.
+
 ## Kompatibilitas progres
 
 Game menyimpan JSON di `localStorage` dengan kunci `kira-world-1`. Versi skema data saat ini adalah **4**. Angka ini terpisah dari `versionCode` Android.
@@ -118,9 +128,11 @@ node tests/art.cjs
 node tests/bath.cjs
 node tests/interiors.cjs
 node tests/bakery.cjs
+node tests/explore.cjs
 gradle --no-daemon :app:assembleDebug :app:lintDebug
 ```
 
+- [explore.cjs](tests/explore.cjs) memeriksa 19 aktivitas, enam menu, urutan salah, keluar bebas, stok, ukuran panel, posisi duduk dan pemulihan stiker.
 - [bakery.cjs](tests/bakery.cjs) memeriksa seret langsung, ketuk, bahan ganda, muat ulang dan pembayaran. Uji juga dengan zoom dan pengurangan gerak di perangkat.
 - [interiors.cjs](tests/interiors.cjs) memeriksa kartu tujuan, sapaan, reaksi TV, urutan membuka 14 tempat, penyimpanan laci dan tinggi lantai.
 - [play.cjs](tests/play.cjs) menguji interaksi sentuh, transaksi, resep, penataan studio, dan pemulihan progres.

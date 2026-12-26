@@ -49,6 +49,7 @@ jobs:
           node tests/bath.cjs
           node tests/interiors.cjs
           node tests/bakery.cjs
+          node tests/explore.cjs
           python3 tests/release.py
       - run: gradle --no-daemon :app:assembleDebug :app:lintDebug
       - uses: actions/upload-artifact@v4

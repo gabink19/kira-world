@@ -1,8 +1,36 @@
 # Kira World
 
-Game rumah boneka offline bertema Indonesia untuk Android 8.0 ke atas dengan Android System WebView yang mutakhir. Versi pengembangan 0.9.0 menghadirkan 20 teman, Oyen, dan 19 ruangan di enam lokasi. Tidak ada pembayaran uang sungguhan.
+Game rumah boneka offline bertema Indonesia untuk Android 8.0 ke atas dengan Android System WebView yang mutakhir. Versi pengembangan 0.10.0 menghadirkan 20 teman, Oyen, dan 19 ruangan di enam lokasi. Tidak ada pembayaran uang sungguhan.
 
 Ikon aplikasi menampilkan Kira dan Oyen. Studio, Pendopo, Panggung wayang, Teras kunang-kunang dan Kebun atas memakai ilustrasi baru. Ketuk rak cat di Studio untuk mengubah warna perabot atau penyiram di Kebun atas untuk merawat tanaman.
+
+## Yuk, coba permainan di tiap ruangan!
+
+Ketuk **tombol hijau di samping bintang**. Gambarnya berubah saat kamu berpindah ruangan. Kamu boleh berhenti kapan saja dengan tombol silang. Tombol **Bantu** menyorot satu pilihan kalau kamu bingung.
+
+Di **Dapur**, ketuk **wajan**. Pilih nasi goreng, mi goreng, sayur bening, kolak pisang, nasi ikan, atau rujak. Ikuti gambar yang menyala dari kiri ke kanan. Ketuk atau seret bahan ke wajan. Usap wajan untuk mengaduk atau membalik, lalu ketuk **Sajikan**. Untuk rujak, gunakan mangkuk tanpa api. Bahan untuk permainan ini sudah tersedia. Isi kulkas dan bahan di wajan saat bermain bebas tetap aman.
+
+![Memasak nasi goreng](art/preview/dapur.jpg)
+
+Pilih **Bintang → Ide main** untuk melihat enam cerita kecil. Ketuk gambar di atas untuk memilih cerita dan kartu untuk langsung bermain. Boleh mulai dari mana saja. Kamu dapat stiker setelah bermain, tanpa batas waktu atau pengurangan koin. Stiker dan karya terakhir tersimpan. Permainan yang ditutup di tengah jalan bisa dimulai lagi dari awal.
+
+| Ide main | Yang bisa kamu coba |
+| --- | --- |
+| Pagi bersama Kiki | Cocokkan baju, usap busa bebek, pilah mainan dan makanan |
+| Piknik Rara | Hitung buah, masak, tuang teh sampai garis |
+| Pesta di Joglo | Tiru tarian Rara, ikuti ketukan, tebak bayangan |
+| Jalan sore | Geser kail ke ikan, lanjutkan pola gelang, susun es |
+| Kebun ajaib | Siram benih hingga berbuah, rangkai buket, sambungkan bintang |
+| Hadiah untuk Oyen | Campur warna, cap batik, hias roti, arahkan kamera ke Oyen |
+
+![Ide main](art/preview/ide.jpg)
+![Cap batik](art/preview/batik.jpg)
+
+## Duduk bersama
+
+Ketuk tempat duduk setelah memilih teman, atau seret teman ke sana. Coba sofa, bangku rias, saung, kursi pantai, tikar pendopo dan karpet teras. Kamu juga bisa menambahkan bangku, bantal, sofa dan karpet sendiri. Jika tempat pilihanmu sudah dipakai, teman akan mencoba tempat kosong di sebelahnya. Ketuk teman untuk berdiri. Saat perabot digeser, teman ikut berpindah.
+
+![Duduk di bangku, sofa dan bantal](art/preview/duduk.jpg)
 
 ## Kiki dan Rara
 
@@ -64,7 +92,7 @@ Permainan mengisi layar mendatar. Kamera mempertahankan proporsi ruangan. Sebagi
 - Ketuk tombol rumah di kiri bawah. Buka halaman 3 dan 4 untuk menemukan 10 mainan baru. Tarik ke lantai lalu ketuk untuk memainkan drum, berfoto, atau mencoba mainan lainnya.
 
 - Ketuk lantai untuk menggerakkan karakter aktif. Seret karakter ke temannya untuk menyapa. Ketuk bola yang sedang dipegang untuk melemparkannya ke teman yang tangannya kosong.
-- Di Studio Kira, buka ikon rumah di bawah dan gunakan panah di daftar perabot untuk melihat pilihan berikutnya. Tarik sofa, karpet, rak, tempat tidur, atau lukisan ke ruangan. Ketuk untuk mengubah warna. Seret teman ke sofa atau kasur. Barang yang ditempatkan di rak ikut berpindah bersama rak.
+- Di Studio Kira, buka ikon rumah di bawah dan gunakan panah di daftar perabot untuk melihat pilihan berikutnya. Tarik sofa, karpet, rak, tempat tidur, atau lukisan ke ruangan. Buka daftar perabot lalu ketuk perabot yang bisa diwarnai untuk mengganti warnanya. Seret teman ke sofa atau kasur. Barang yang ditempatkan di rak ikut berpindah bersama rak.
 
 - Geser latar atau gunakan peta. Untuk membawa teman atau barang, tahan di tepi kiri atau kanan di bagian tengah layar sampai ruangan berganti, lalu lepaskan di tujuan.
 - Ketuk tombol teman dan seret wajahnya ke lokasi. Ketuk karakter untuk memilih ekspresi, menari, atau mengubah penampilan. Seret ke sofa, bangku, atau tempat tidur. Ketuk lagi untuk berdiri.
@@ -104,6 +132,7 @@ node tests/art.cjs
 node tests/bath.cjs
 node tests/interiors.cjs
 node tests/bakery.cjs
+node tests/explore.cjs
 python3 -B tests/release.py
 gradle --no-daemon :app:assembleDebug :app:lintDebug
 ```

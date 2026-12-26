@@ -1,0 +1,91 @@
+#explore{position:absolute;left:24%;top:3%;height:3.4em;width:5.65em;border-radius:1.35em;background:#8de5ce;border:.14em solid;box-shadow:0 .17em #894b2d}
+#explore svg{height:2.1em}
+#explore span{display:block;white-space:nowrap;font-size:.67em}
+#coins{left:1.4%;top:19%}
+.moving #explore{visibility:hidden}
+.suggestions .pill{margin:.05em .35em;padding:.32em .85em;background:#93ebd1}
+#panel:has(.suggestions){width:76%;font-size:min(1.78vw,3.38vh)}
+#panel.workshop{font-size:min(2vw,3.74vh);width:min(84vw,41em);padding:1em 1.2em 1.25em;background:#fff6dc}
+.workshop h1{font-size:1.32em;margin-bottom:.35em}
+.workshop h2{margin:.6em 0;font-size:1.22em}
+.workshop .lead,.miniFoot{color:#794224}
+.workshop .lead{margin:.45em auto}
+.miniRow,.miniFoot,.steps,.cards,.trailTabs,.pantry{display:flex;align-items:center;justify-content:center;gap:.68em}
+.miniFoot{margin-top:.68em;font-size:.93em}
+.miniFoot .pill{margin:.12em;padding:.44em .84em}
+.mb,.socket,.steps i{display:grid;place-items:center;background:#fffdf6;border:.155em solid #884724;border-radius:1.12em;position:relative}
+.mb{padding:.36em;box-shadow:0 .22em #b46432;min-height:3.1em;min-width:3.2em}
+.mb:active{translate:0 .15em;box-shadow:none}
+.mb svg,.miniPic,.socket,.miniRow>svg,.swatch svg{width:4.1em;height:4.1em}
+.mb.picked,.beat,.now{background:#9ef1de;outline:.16em solid #197d75;outline-offset:.12em}
+.socket{border-style:dashed;background:#fff8d9}
+.mb strong,.miniRow>strong{font-size:1.35em}
+.steps{gap:.27em}
+.steps i{width:.82em;height:.82em;border-width:.1em}
+.steps .lit{background:#19bb99}
+.playArea{border:.12em solid #dfae70;border-radius:1.25em;background:radial-gradient(ellipse at 50% 10%,#fff7c9,#ffdda0);height:15.6em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.86em}
+.keepsake{margin:1em auto;width:10em;height:10em;border-radius:50%;background:#ffd862;padding:.9em;box-shadow:0 0 0 .3em white;border:.2em dashed #d78126;animation:pop .32s ease-out}
+.cards .mb{width:8.4em;gap:.22em;padding:.58em .2em;background:#fffdf7}
+.cards small{font-size:.73em;color:#965132}
+.cards b{position:absolute;right:.4em;top:.4em;background:#88edce;border:.1em solid;border-radius:50%;width:1.66em;height:1.66em}
+.trailTabs .mb{border-radius:50%;margin:.3em .1em}
+.trailTabs svg{width:3.1em;height:3.1em}
+.menuGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.85em;margin:1em 1.8em}
+.menuGrid .mb{background:#d4f9e9;padding:.48em}
+.menuGrid svg{width:5.4em;height:5.4em}
+.cooktop{height:12.2em;display:grid;grid-template-columns:1fr 7.2em;grid-template-rows:3em 1fr;align-items:center;background:linear-gradient(#ffffff45 2px,transparent 2px) 0 0/2em 2em,linear-gradient(90deg,#ffffff45 2px,transparent 2px) 0 0/2em 2em,linear-gradient(#9edbd1 72%,#efad61 72% 74%,#ffcf8b 74%);border-radius:1em;border:.15em solid #ab6b42}
+.orderStrip{display:flex;justify-content:center;gap:.4em}
+.orderStrip div{background:#fff7dd;border-radius:.8em;width:2.45em;height:2.45em;padding:.16em}
+.orderStrip .now{background:#ffff91;scale:1.05}
+.orderStrip .used{background:#65d49c;opacity:.6}
+.mb.skillet{grid-row:2;height:8.95em;padding:0;background:none;box-shadow:none;border:0}
+.skillet svg{width:100%;height:100%}
+.cooktop aside{grid-row:1/3;grid-column:2;background:#fff7d9;border-radius:.8em;padding:.46em;margin-right:.55em}
+.cooktop aside>*{display:block;margin:auto}
+.cooktop aside svg{height:3.4em;margin:.2em auto}
+.cooktop small{font-size:.75em}
+.pantry{margin-top:.64em}
+.pantry .mb{min-width:5.4em;font-size:.88em;padding:.2em}
+.pantry svg{width:3.7em;height:3.7em}
+.vapor{animation:mist 1.5s infinite}
+.tossFood{animation:stir .42s ease-out;transform-origin:137px 75px}
+@keyframes mist{from{opacity:.1;transform:translateY(12px)}50%{opacity:.9}to{opacity:0;transform:translateY(-9px)}}
+@keyframes stir{from{transform:translateY(-27px) rotate(-12deg)}to{transform:none}}
+.bigToy{width:7.1em;height:7.1em}
+.outfit{width:6em;height:6em}
+.silhouette{filter:brightness(.23)}
+.dancer{height:8em;width:6em}
+.dancer.pose0{rotate:-13deg}
+.dancer.pose2{rotate:13deg}
+.dancer:not(.pose2) .arm.left{transform:rotate(140deg)}
+.dancer:not(.pose0) .arm.right{transform:rotate(-140deg)}
+.basketSlot{display:flex;justify-content:center;width:7em;padding:.4em;background:#ffc865;border-radius:.3em .3em 1em 1em}
+.basketSlot .miniPic{width:2em;height:2em}
+.faded{opacity:.25}
+.cloth{display:grid;grid-template-columns:repeat(6,1fr);gap:.2em;background:#8e573d;border:.3em solid #8e573d;border-radius:.6em}
+.cloth .mb{border-radius:.15em;border:none;padding:.12em;box-shadow:none}
+.cloth svg{width:3em;height:3em}
+.pot svg{width:6.6em;height:7.5em}
+.sky{position:relative;width:100%;height:100%;border-radius:1em;background:linear-gradient(#2e326c,#6f538c)}
+.sky>div{position:absolute;transform:translate(-50%,-50%)}
+.sky .mb{border-radius:50%;background:#fff6c4}
+.sky .picked{background:gold}
+.duckBath,.decorBase{position:relative;width:14em;height:14em}
+.duckBath>div{position:absolute;inset:2% 8%;display:grid;grid-template-columns:repeat(3,1fr)}
+.duckBath .mb{padding:0;border:none;background:none;box-shadow:none}
+.duckBath .mb svg{width:100%;height:100%}
+.decorBase{width:10em;height:8em}
+.decorBase i{position:absolute;width:3em;height:3em;animation:pop .24s}
+.teaGlass{position:relative;height:10em;width:6em;border:.26em solid;background:#f3fbf8;border-radius:.4em .4em 1.55em 1.55em;overflow:hidden}
+.teaGlass i,.teaGlass b{position:absolute;bottom:0;left:0;width:100%;background:#dc7727}
+.teaGlass b{border-bottom:.24em dashed #3d2023}
+.beat{border-radius:1em}
+.aim{width:93%;height:7.5em;position:relative;border-radius:.9em;background:#8acdda}
+.aim.meadow{background:linear-gradient(#baf1ff 65%,#8dd69f 65%)}
+.aim>div,.aim i{position:absolute;width:20%;inset-block:0;padding:.85em}
+.aim i{border:.28em dashed #fffdf3;border-radius:1em;padding:0}
+.ocean i{border-width:.12em;background:#ffffff48}
+.iceTower{width:5em;height:8.35em;display:flex;flex-direction:column-reverse;align-items:center}
+.iceTower svg{height:2.8em;width:3.8em;flex:none;margin-top:-1.35em}
+.iceTower svg:first-child{margin-top:-.68em}
+@media(max-aspect-ratio:3/2){#explore{font-size:.9em}}
